@@ -10,3 +10,37 @@ taxigreen/
 ├── search_algorithms.py    # Implementações de Dijkstra e A*
 ├── simulator.py            # Simulação dinâmica e alocação de pedidos
 └── config.py               # Parâmetros globais e constantes
+
+
+                 ┌───────────────┐
+                 │   main.py     │
+                 │---------------│
+                 │ + main()      │
+                 └───────┬───────┘
+                         │
+                         ▼
+                 ┌───────────────┐
+                 │  Simulator    │
+                 │(simulator.py) │
+                 │---------------│
+                 │ + generate_order() │
+                 │ + allocate_orders() │
+                 │ + update_vehicles() │
+                 │ + collect_metrics() │
+                 │ + run_simulation()  │
+                 └───────┬─────────────┘
+                         │
+         ┌───────────────┼───────────────┐
+         ▼               ▼               ▼
+┌───────────────┐  ┌───────────────┐  ┌────────────────┐
+│   Vehicle     │  │  CityGraph    │  │ SearchAlgorithms│
+│ (vehicle.py)  │  │(city_graph.py)│  │(search_algorithms.py)│
+│---------------│  │---------------│  │----------------│
+│ + assign_order() ││ + add_node()   │  │ + dijkstra()   │
+│ + move()        ││ + add_edge()   │  │ + a_star()     │
+│ - battery_level ││ + load_from_file()│ │ + bfs() (opt)│
+│ - position      ││ - graph       │  │                │
+│ - current_order ││ - nodes       │  │                │
+│ - completed_orders││               │  │                │
+└───────────────┘  └───────────────┘  └────────────────┘
+
