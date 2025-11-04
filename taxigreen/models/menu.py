@@ -1,10 +1,13 @@
 
 import sys
 import os
+import json
+
 
 # Adiciona o caminho da pasta interface
-sys.path.append(os.path.abspath('../interface'))
-from interface.simulate import simulate_movements
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'interface'))
+
+import simulate
 
 
 def menu():
@@ -27,3 +30,53 @@ def menu():
             adicionar_veiculo()
         elif escolha == "4":
             break
+
+
+
+
+
+
+#FUNÇÕES AUXILIARES
+
+
+VEH_FILE = 'interface/data/vehicles.json'
+
+def load_vehicles():
+    """Carrega a lista de veículos do JSON"""
+    if not os.path.exists(VEH_FILE):
+        return []
+    with open(VEH_FILE, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+def save_vehicles(vehicles):
+    """Guarda a lista de veículos atualizada no JSON"""
+    with open(VEH_FILE, 'w', encoding='utf-8') as f:
+        json.dump(vehicles, f, indent=2, ensure_ascii=False)
+
+def adicionar_veiculo_json():
+    """Adiciona um veículo novo ao vehicles.json"""
+    vehicles = load_vehicles()
+    
+    # Pedir informações ao utilizador
+    tipo = input("Tipo do veículo (EV ou ICE): ").upper()
+    lat = float(input("Latitude inicial: "))
+    lon = float(input("Longitude inicial: "))
+    
+    # Criar ID automático baseado no tipo e número sequencial
+    count = sum(1 for v in vehicles if v['type'] == tipo)
+    veh_id = f"{tipo}{count+1:02d}"  
+    
+    # Criar dicionário do veículo
+    vehicle = {
+        "id": veh_id,
+        "type": tipo,
+        "lat": lat,
+        "lon": lon,
+        "battery": 100 if tipo == "EV" else None,
+        "state": "idle"
+    }
+    
+    vehicles.append(vehicle)
+    save_vehicles(vehicles)
+    
+    print(f"\n✅ Veículo {veh_id} adicionado com sucesso!")
