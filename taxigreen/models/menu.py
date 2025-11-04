@@ -11,7 +11,7 @@ def iniciar_servidor():
     server = HTTPServer(("localhost", 8000), SimpleHTTPRequestHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    print("🌐 Servidor HTTP em http://localhost:8000")
+    print("Servidor HTTP em http://localhost:8000")
 
 
 # Adiciona o caminho da pasta interface
