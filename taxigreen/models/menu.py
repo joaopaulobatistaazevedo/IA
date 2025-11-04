@@ -3,6 +3,16 @@ import sys
 import os
 import json
 
+import threading
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+
+def iniciar_servidor():
+    os.chdir(os.path.join(os.path.dirname(__file__), "..", "interface"))
+    server = HTTPServer(("localhost", 8000), SimpleHTTPRequestHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    print("🌐 Servidor HTTP em http://localhost:8000")
+
 
 # Adiciona o caminho da pasta interface
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'interface'))
@@ -20,14 +30,14 @@ def menu():
 
         if escolha == "1":
             steps = int(input("Número de movimentos: "))
-            simulate_movements(steps)
+            simulate_movements(steps) # POR DEFINIR
 
         elif escolha == "2":
             # função para mostrar mapa POR DEFINIR
             mostrar_mapa()
         elif escolha == "3":
             # função para adicionar veículo ao JSON
-            adicionar_veiculo()
+            adicionar_veiculo_json()
         elif escolha == "4":
             break
 
@@ -37,6 +47,11 @@ def menu():
 
 
 #FUNÇÕES AUXILIARES
+
+def mostrar_mapa():
+    iniciar_servidor()
+    webbrowser.open("http://localhost:8000/mapa.html")
+
 
 
 VEH_FILE = 'interface/data/vehicles.json'
