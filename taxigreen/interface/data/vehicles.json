@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EV01",
+    "type": "EV",
+    "lat": 41.5445,
+    "lon": -8.4201,
+    "battery": 0,
+    "state": "idle"
+  },
+  {
+    "id": "ICE02",
+    "type": "ICE",
+    "lat": 41.561,
+    "lon": -8.396,
+    "battery": null,
+    "state": "idle"
+  },
+  {
+    "id": "EV03",
+    "type": "EV",
+    "lat": 41.548,
+    "lon": -8.419,
+    "battery": 0,
+    "state": "idle"
+  }
+]
