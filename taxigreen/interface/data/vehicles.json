@@ -2,40 +2,40 @@
   {
     "id": "EV01",
     "type": "EV",
-    "lat": 41.535,
-    "lon": -8.42,
-    "battery": 75,
+    "lat": 41.5505,
+    "lon": -8.4266,
+    "battery": 85,
     "state": "idle"
   },
   {
     "id": "EV02",
     "type": "EV",
-    "lat": 41.5454,
-    "lon": -8.426,
-    "battery": 50,
+    "lat": 41.5607,
+    "lon": -8.3989,
+    "battery": 70,
     "state": "idle"
   },
   {
     "id": "EV03",
     "type": "EV",
-    "lat": 41.555,
-    "lon": -8.435,
-    "battery": 20,
+    "lat": 41.542,
+    "lon": -8.432,
+    "battery": 45,
     "state": "idle"
   },
   {
     "id": "ICE01",
     "type": "ICE",
-    "lat": 41.548,
-    "lon": -8.405,
+    "lat": 41.5454,
+    "lon": -8.426,
     "battery": null,
     "state": "idle"
   },
   {
     "id": "ICE02",
     "type": "ICE",
-    "lat": 41.5454,
-    "lon": -8.426,
+    "lat": 41.5539,
+    "lon": -8.4085,
     "battery": null,
     "state": "idle"
   }
