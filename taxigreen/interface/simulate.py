@@ -42,7 +42,7 @@ def move_vehicle_to_node(vehicle, target_node, graph):
         vehicle['lon'] = node['lon']
         print(f"  → {vehicle['id']} movido para {node.get('name', f'Nó {target_node}')}")
 
-def simulate_simple_movement():
+def simulate_movements(steps, delay=1):
     """
     Simulação simples: move veículos aleatoriamente entre nós
     """
@@ -52,31 +52,22 @@ def simulate_simple_movement():
     graph = load_graph()
     node_ids = [n['id'] for n in graph['nodes']]
     
-    while True:
+    for _ in range(steps):
         vehicles = load_vehicles()
-        
-        # Escolher um veículo aleatório
         vehicle = random.choice(vehicles)
-        
-        # Escolher um nó aleatório
         target_node = random.choice(node_ids)
         
-        print(f"\n🚗 Veículo: {vehicle['id']} ({vehicle['type']})")
-        if vehicle['type'] == 'EV':
-            print(f"   Bateria: {vehicle.get('battery', 0)}%")
-        
-        # Mover veículo
         move_vehicle_to_node(vehicle, target_node, graph)
         
-        # Consumir bateria se for elétrico
+        # Atualizar bateria se for EV
         if vehicle['type'] == 'EV':
             vehicle['battery'] = max(0, vehicle.get('battery', 0) - 5)
         
         # Guardar alterações
         save_vehicles(vehicles)
         
-        # Aguardar antes do próximo movimento
-        time.sleep(2)
+        # Delay opcional
+        time.sleep(delay)
 
 # ==== TESTE ====
 if __name__ == '__main__':
