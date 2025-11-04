@@ -12,7 +12,7 @@ class Vehicle:
         self.disponivel = True
         self.passageiros = 0
 
-        self.estado = "idle"   # idle, em_servico, a_carregar, a_abastecer
+        self.estado = "idle"   # idle, em_servico, a_carregar, a_abastecer, a_andar
         self.tempo_operacao_restante = 0
         self.tempo_recarga_restante = 0
         self.tempo_abastecimento_restante = 0
