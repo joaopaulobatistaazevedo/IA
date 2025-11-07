@@ -4,7 +4,7 @@
     "type": "EV",
     "lat": 41.5505,
     "lon": -8.4266,
-    "battery": 82.53816562139903,
+    "battery": 80.53651380694383,
     "state": "idle",
     "node": 1
   },
@@ -13,7 +13,7 @@
     "type": "EV",
     "lat": 41.5607,
     "lon": -8.3989,
-    "battery": 67.963710978395,
+    "battery": 64.65756282798762,
     "state": "idle",
     "node": 4
   },
@@ -22,7 +22,7 @@
     "type": "EV",
     "lat": 41.542,
     "lon": -8.432,
-    "battery": 42.71905438402976,
+    "battery": 38.68703838756,
     "state": "idle",
     "node": 9
   },
@@ -49,7 +49,8 @@
     "type": "EV",
     "lat": 22.0,
     "lon": 445.0,
-    "battery": 100,
-    "state": "idle"
+    "battery": 95.36162204691695,
+    "state": "idle",
+    "node": 4
   }
 ]

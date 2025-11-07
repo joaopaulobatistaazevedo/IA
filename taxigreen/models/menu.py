@@ -4,6 +4,7 @@ import os
 import json
 import webbrowser
 
+from setup_inicial import setup_inicial
 import threading
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 
@@ -22,7 +23,6 @@ def iniciar_servidor():
 # Adiciona o caminho da pasta interface
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'interface'))
 
-import simulate
 
 try:
     from interface.simulate import simulate_movements
@@ -35,26 +35,30 @@ except Exception:
 
 def menu():
     while True:
-        print("1. Simular viagens")
-        print("2. Mostrar mapa")
-        print("3. Adicionar veículo")
-        print("4. Mostrar lista de veículos")
-        print("5. Sair")
+        print("\n=== MENU PRINCIPAL ===")
+        print("1. Setup do programa")
+        print("2. Simular viagens")
+        print("3. Mostrar mapa")
+        print("4. Adicionar veículo")
+        print("5. Mostrar lista de veículos")
+        print("6. Sair")
+
         escolha = input("Escolha: ")
 
         if escolha == "1":
+            setup_inicial()
+        elif escolha == "2":
             steps = int(input("Número de movimentos: "))
             simulate_movements(steps)
-
-        elif escolha == "2":
-            mostrar_mapa()
         elif escolha == "3":
-            # função para adicionar veículo ao JSON
-            adicionar_veiculo_json()
+            mostrar_mapa()
         elif escolha == "4":
-            mostrar_veiculos()
+            adicionar_veiculo_json()
         elif escolha == "5":
+            mostrar_veiculos()
+        elif escolha == "6":
             break
+
 
 
 
