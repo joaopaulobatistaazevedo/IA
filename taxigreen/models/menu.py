@@ -20,6 +20,14 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'interface'))
 
 import simulate
 
+try:
+    from interface.simulate import simulate_movements
+except Exception:
+    try:
+        # Import relativo (quando package é usado de forma diferente)
+        from ..interface.simulate import simulate_movements
+    except Exception:
+        simulate_movements = None
 
 def menu():
     while True:
@@ -32,7 +40,7 @@ def menu():
 
         if escolha == "1":
             steps = int(input("Número de movimentos: "))
-            simulate_movements(steps) # POR DEFINIR
+            simulate_movements(steps)
 
         elif escolha == "2":
             # função para mostrar mapa POR DEFINIR
