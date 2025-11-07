@@ -7,12 +7,16 @@ import webbrowser
 import threading
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass  # Desativa o spam no terminal
+
 def iniciar_servidor():
     os.chdir(os.path.join(os.path.dirname(__file__), "..", "interface"))
-    server = HTTPServer(("localhost", 8000), SimpleHTTPRequestHandler)
+    server = HTTPServer(("localhost", 8000), QuietHandler)  # Usar handler silencioso
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    print("Servidor HTTP em http://localhost:8000")
+    print("Servidor HTTP em http://localhost:8000 (a correr em segundo plano)")
 
 
 # Adiciona o caminho da pasta interface
@@ -43,7 +47,6 @@ def menu():
             simulate_movements(steps)
 
         elif escolha == "2":
-            # função para mostrar mapa POR DEFINIR
             mostrar_mapa()
         elif escolha == "3":
             # função para adicionar veículo ao JSON
@@ -63,13 +66,14 @@ def menu():
 def mostrar_mapa():
     iniciar_servidor()
     webbrowser.open("http://localhost:8000/index.html")
+    input("\nMapa aberto no navegador. Pressione ENTER para voltar ao menu...")
 
 
 def mostrar_veiculos():
     vehicles = load_vehicles()
 
     if not vehicles:
-        print("\n⚠️  Não há veículos registados.\n")
+        print("\n  Não há veículos registados.\n")
         return
 
     print("\n=== 🚕 Veículos registados ===\n")
@@ -91,7 +95,9 @@ def mostrar_veiculos():
 
 
 
-VEH_FILE = 'interface/data/vehicles.json'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+VEH_FILE = os.path.join(BASE_DIR, "..", "interface", "data", "vehicles.json")
+VEH_FILE = os.path.normpath(VEH_FILE)
 
 def load_vehicles():
     """Carrega a lista de veículos do JSON"""
@@ -101,7 +107,7 @@ def load_vehicles():
         return json.load(f)
 
 def save_vehicles(vehicles):
-    """Guarda a lista de veículos atualizada no JSON"""
+    os.makedirs(os.path.dirname(VEH_FILE), exist_ok=True)
     with open(VEH_FILE, 'w', encoding='utf-8') as f:
         json.dump(vehicles, f, indent=2, ensure_ascii=False)
 
@@ -131,4 +137,4 @@ def adicionar_veiculo_json():
     vehicles.append(vehicle)
     save_vehicles(vehicles)
     
-    print(f"\n✅ Veículo {veh_id} adicionado com sucesso!")
+    print(f"\n Veículo {veh_id} adicionado com sucesso!")

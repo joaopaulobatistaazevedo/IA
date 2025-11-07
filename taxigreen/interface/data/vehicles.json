@@ -4,24 +4,27 @@
     "type": "EV",
     "lat": 41.5505,
     "lon": -8.4266,
-    "battery": 85,
-    "state": "idle"
+    "battery": 82.53816562139903,
+    "state": "idle",
+    "node": 1
   },
   {
     "id": "EV02",
     "type": "EV",
     "lat": 41.5607,
     "lon": -8.3989,
-    "battery": 70,
-    "state": "idle"
+    "battery": 67.963710978395,
+    "state": "idle",
+    "node": 4
   },
   {
     "id": "EV03",
     "type": "EV",
     "lat": 41.542,
     "lon": -8.432,
-    "battery": 45,
-    "state": "idle"
+    "battery": 42.71905438402976,
+    "state": "idle",
+    "node": 9
   },
   {
     "id": "ICE01",
@@ -29,7 +32,8 @@
     "lat": 41.5454,
     "lon": -8.426,
     "battery": null,
-    "state": "idle"
+    "state": "idle",
+    "node": 2
   },
   {
     "id": "ICE02",
@@ -37,6 +41,15 @@
     "lat": 41.5539,
     "lon": -8.4085,
     "battery": null,
+    "state": "idle",
+    "node": 6
+  },
+  {
+    "id": "EV04",
+    "type": "EV",
+    "lat": 22.0,
+    "lon": 445.0,
+    "battery": 100,
     "state": "idle"
   }
 ]
