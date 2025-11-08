@@ -16,7 +16,8 @@ try:
         _load_and_normalize_graph,
         ordenar_pedidos,
         escolher_veiculo,
-        _closest_node_from_coords
+        _closest_node_from_coords,
+        a_star_custom
     )
 except Exception:
     # fallback caso estejas a executar de outra forma (compatibilidade)
@@ -24,7 +25,8 @@ except Exception:
         _load_and_normalize_graph,
         ordenar_pedidos,
         escolher_veiculo,
-        _closest_node_from_coords
+        _closest_node_from_coords,
+        a_star_custom
     )
 
 # === Caminhos baseados na localização deste ficheiro ===
