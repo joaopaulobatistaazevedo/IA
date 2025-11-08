@@ -46,18 +46,20 @@ def menu():
         escolha = input("Escolha: ")
 
         if escolha == "1":
-            setup_inicial() #Esta a funcionar
+            setup_inicial()
         elif escolha == "2":
-            steps = int(input("Número de movimentos: "))
-            simulate_movements(steps) #Esta javardado e nao esta a funcionar
+            steps = int(input("Número de movimentos: "))            
+            simulate_movements(steps)
         elif escolha == "3":
-            mostrar_mapa() #Esta a funcionar
+            mostrar_mapa() 
         elif escolha == "4":
-            adicionar_veiculo_json() #Esta a funcionar
+            adicionar_veiculo_json() 
         elif escolha == "5":
-            mostrar_veiculos() #Esta a funcionar
+            mostrar_veiculos() 
         elif escolha == "6":
             break
+        else:
+            print("\nInput inválido, tente novamente!")
 
 
 

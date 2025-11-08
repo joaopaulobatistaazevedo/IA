@@ -1,18 +1,13 @@
-#!/usr/bin/env python3
-"""
-TaxiGreen - Simulação simplificada usando graph_search para atribuição de pedidos
-
-Coloca este ficheiro em interface/simulate.py (substitui o existente).
-"""
 import json
 import time
 import random
 import os
 import math
 
+
 # Importa as funções de procura/loader do models
 try:
-    from models.graph_search import (
+    from ..models.graph_search import (
         _load_and_normalize_graph,
         ordenar_pedidos,
         escolher_veiculo,
@@ -29,16 +24,14 @@ except Exception:
         a_star_custom
     )
 
-# === Caminhos baseados na localização deste ficheiro ===
+#Caminhos baseados na localização deste ficheiro
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 VEH_FILE = os.path.join(DATA_DIR, "vehicles.json")
 GRAPH_FILE = os.path.join(DATA_DIR, "graph.json")
 
-# -----------------------
 # I/O veículos
-# -----------------------
 def load_vehicles():
     """Carrega lista de veículos do ficheiro (lista de dicts)."""
     with open(VEH_FILE, 'r', encoding='utf-8') as f:
@@ -49,9 +42,8 @@ def save_vehicles(vehicles):
     with open(VEH_FILE, 'w', encoding='utf-8') as f:
         json.dump(vehicles, f, indent=2, ensure_ascii=False)
 
-# -----------------------
-# Movimentação simples (mover para nó)
-# -----------------------
+
+# Movimentação simples 
 def move_vehicle_to_node(vehicle, target_node, graph):
     """
     Move um veículo para um nó específico (teleporte simples).
@@ -64,9 +56,9 @@ def move_vehicle_to_node(vehicle, target_node, graph):
         vehicle['node'] = target_node
         print(f"  → {vehicle.get('id')} movido para Nó {target_node}")
 
-# -----------------------
-# Gerar pedido aleatório (exemplo)
-# -----------------------
+
+# Gerar pedido aleatório
+
 def generate_random_request(grafo):
     node_ids = list(grafo.nodes.keys())
     if len(node_ids) < 2:
@@ -82,9 +74,8 @@ def generate_random_request(grafo):
     }
     return pedido
 
-# -----------------------
+
 # Aplica o plano retornado por escolher_veiculo ao veículo
-# -----------------------
 def apply_plan_to_vehicle(vehicle, plan, grafo):
     """
     plan: estrutura retornada por escolher_veiculo
@@ -94,7 +85,7 @@ def apply_plan_to_vehicle(vehicle, plan, grafo):
     if plan is None:
         return False
 
-    # mover até pickup (passar por cada nó do caminho)
+    # mover até pickup
     path1, cost1, bat1 = plan['to_pickup']
     for nid in path1:
         node = grafo.nodes.get(nid)
@@ -107,7 +98,6 @@ def apply_plan_to_vehicle(vehicle, plan, grafo):
         vehicle['battery'] = round(bat1, 2)
     vehicle['state'] = 'with_passenger'  # assumimos que pega o cliente imediatamente
 
-    # mover pickup -> dropoff
     path2, cost2, bat2 = plan['pickup_to_dest']
     for nid in path2:
         node = grafo.nodes.get(nid)
@@ -150,7 +140,7 @@ def debug_check_vehicles_for_request(vehicles, grafo, pedido, minimize_empty_km=
             continue
         print(f"    -> start_node determinado: {start_node}")
 
-        # tentar A* (só até pickup, minimizar km vazios)
+        # tentar A*
         try:
             path, cost, bat_after = a_star_custom(
                 grafo, start_node, pedido['pickup'],
@@ -169,9 +159,8 @@ def debug_check_vehicles_for_request(vehicles, grafo, pedido, minimize_empty_km=
             print(f"    -> caminho OK até pickup: {len(path)} nós, custo≈{cost:.2f}, bateria depois={bat_after}")
 
 
-# -----------------------
+
 # Simulação principal
-# -----------------------
 def simulate_movements(steps, delay=1, requests_per_step=1):
     """
     Simulação: gera pedidos, ordena, escolhe veículo mais adequado e aplica plano.
@@ -182,7 +171,7 @@ def simulate_movements(steps, delay=1, requests_per_step=1):
     print("🚕 TaxiGreen - Simulação (context-aware)")
     print("=" * 60)
 
-    # Carregar o grafo usando o loader (passando o caminho absoluto)
+    # Carregar o grafo usando o loader
     try:
         grafo = _load_and_normalize_graph(GRAPH_FILE)
     except FileNotFoundError as e:
