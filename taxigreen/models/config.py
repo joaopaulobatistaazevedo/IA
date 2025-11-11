@@ -1,0 +1,91 @@
+"""
+TaxiGreen - Configurações Centralizadas
+Todos os parâmetros do sistema num único lugar
+"""
+
+# ===== PARÂMETROS DE VEÍCULOS =====
+MAX_BATTERY = 100.0
+CONSUMPTION_PER_KM_EV = 1.0  # % bateria por km
+CUSTO_EV_PER_KM = 0.10  # €/km
+CUSTO_ICE_PER_KM = 0.25  # €/km
+VELOCIDADE_MEDIA = 40.0  # km/h
+
+# Tempos de reabastecimento
+RECHARGE_TIME = 15.0  # minutos para recarga completa
+REFUEL_TIME = 5.0     # minutos para abastecimento
+
+# Limites de autonomia para decisões automáticas
+BATTERY_LOW_THRESHOLD = 25.0  # % - procurar recarga
+BATTERY_CRITICAL_THRESHOLD = 10.0  # % - recarga obrigatória
+FUEL_LOW_THRESHOLD = 15.0  # % - procurar abastecimento
+
+# ===== PARÂMETROS DE PROCURA =====
+# Penalizações
+PENALIZACAO_BATTERY_SHORTAGE = 50.0
+PENALIZACAO_KM_VAZIO = 2.0  # multiplicador para km sem passageiro
+PENALIZACAO_TEMPO_ESPERA = 1.5  # por minuto de espera
+
+# Prioridades de clientes
+PRIORITY_PREMIUM_MULTIPLIER = 0.5  # 50% mais importante
+PRIORITY_URGENT_MULTIPLIER = 0.3   # 30% mais importante
+
+# Pesos para função objetivo multi-critério
+PESO_CUSTO = 0.3
+PESO_TEMPO = 0.4
+PESO_AMBIENTAL = 0.2
+PESO_SATISFACAO = 0.1
+
+# ===== PARÂMETROS DE SIMULAÇÃO =====
+SIMULATION_SPEED = 1.0  # 1.0 = tempo real, 2.0 = 2x mais rápido
+REQUESTS_PER_HOUR_BASE = 10  # pedidos base por hora
+RUSH_HOUR_MULTIPLIER = 2.5   # multiplicador em hora de ponta
+
+# Horários de ponta (formato 24h)
+RUSH_HOURS = [
+    (7, 9),   # manhã
+    (12, 14), # almoço
+    (17, 20)  # fim do dia
+]
+
+# Distribuição geográfica de pedidos (por zona)
+ZONE_DEMAND_WEIGHTS = {
+    'centro': 0.4,
+    'universidade': 0.25,
+    'comercial': 0.2,
+    'residencial': 0.15
+}
+
+# ===== PARÂMETROS DE AMBIENTE =====
+# Emissões de CO2 (g/km)
+CO2_EV = 0  # considerando electricidade verde
+CO2_ICE = 120
+
+# Condições de tráfego por hora (multiplicador de tempo)
+TRAFFIC_CONDITIONS = {
+    'livre': 1.0,
+    'moderado': 1.3,
+    'congestionado': 1.8,
+    'muito_congestionado': 2.5
+}
+
+# ===== MÉTRICAS DE AVALIAÇÃO =====
+MAX_WAITING_TIME = 15.0  # minutos - tempo máximo aceitável
+TARGET_OCCUPANCY_RATE = 0.75  # 75% - taxa de ocupação ideal
+MAX_EMPTY_KM_RATIO = 0.3  # 30% - máximo de km vazios
+
+# ===== CAMINHOS DE FICHEIROS =====
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "..", "interface", "data")
+DATA_DIR = os.path.normpath(DATA_DIR)
+
+GRAPH_FILE = os.path.join(DATA_DIR, "graph.json")
+VEHICLES_FILE = os.path.join(DATA_DIR, "vehicles.json")
+REQUESTS_FILE = os.path.join(DATA_DIR, "requests.json")
+PATH_FILE = os.path.join(DATA_DIR, "path.json")
+METRICS_FILE = os.path.join(DATA_DIR, "metrics.json")
+SIMULATION_STATE_FILE = os.path.join(DATA_DIR, "simulation_state.json")
+
+# ===== LOGGING =====
+LOG_LEVEL = "INFO"  # DEBUG, INFO, WARNING, ERROR
+LOG_FILE = os.path.join(DATA_DIR, "taxigreen.log")

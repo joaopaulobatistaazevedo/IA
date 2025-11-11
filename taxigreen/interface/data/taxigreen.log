@@ -1,0 +1,82 @@
+[18:38:51] === TaxiGreen Simulation Started ===
+[18:38:51] Initializing fleet with 6 vehicles...
+[18:38:51]   ✓ EV01 (EV) at node 1
+[18:38:51]   ✓ EV02 (EV) at node 4
+[18:38:51]   ✓ EV03 (EV) at node 9
+[18:38:51]   ✓ ICE01 (ICE) at node 2
+[18:38:51]   ✓ ICE02 (ICE) at node 6
+[18:38:51]   ✓ EV04 (EV) at node 4
+[18:38:51] Starting simulation: 0.1h (60 steps)
+[18:38:51] Fleet: 6 vehicles
+[18:38:51] ------------------------------------------------------------
+[18:38:51] [Step 0/60] Time: 0.0h, Requests: 0/0, Occupancy: 0.0%
+[18:38:57] Processing 1 pending requests with 6 available vehicles
+[18:38:57]   ✓ R0001 assigned to EV01
+[18:38:57]     Route: 1 -> 11 -> 3
+[18:38:57]     Cost: €0.47, Time: 5.9min
+[18:38:57]   ✓ R0001 completed by EV01
+[18:39:03] Processing 1 pending requests with 6 available vehicles
+[18:39:03]   ✓ R0002 assigned to EV03
+[18:39:03]     Route: 9 -> 9 -> 1
+[18:39:03]     Cost: €0.18, Time: 2.7min
+[18:39:03]   ✓ R0002 completed by EV03
+[18:39:57] Processing 1 pending requests with 6 available vehicles
+[18:39:57]   ✓ R0003 assigned to EV02
+[18:39:57]     Route: 4 -> 4 -> 8
+[18:39:57]     Cost: €0.23, Time: 3.5min
+[18:39:57]   ✓ R0003 completed by EV02
+[18:40:27] Processing 1 pending requests with 6 available vehicles
+[18:40:27]   ✓ R0004 assigned to ICE02
+[18:40:27]     Route: 6 -> 6 -> 12
+[18:40:27]     Cost: €0.47, Time: 3.0min
+[18:40:27]   ✓ R0004 completed by ICE02
+[18:40:40] Processing 1 pending requests with 6 available vehicles
+[18:40:40]   ✓ R0005 assigned to ICE02
+[18:40:40]     Route: 12 -> 7 -> 4
+[18:40:40]     Cost: €1.30, Time: 6.9min
+[18:40:40]   ✓ R0005 completed by ICE02
+[18:41:52] Processing 1 pending requests with 6 available vehicles
+[18:41:52]   ✓ R0006 assigned to EV04
+[18:41:52]     Route: 4 -> 4 -> 9
+[18:41:52]     Cost: €0.48, Time: 7.4min
+[18:41:52]   ✓ R0006 completed by EV04
+[18:41:52] [Step 30/60] Time: 0.5h, Requests: 6/6, Occupancy: 0.0%
+[18:41:58] Processing 1 pending requests with 6 available vehicles
+[18:41:58]   ✓ R0007 assigned to EV01
+[18:41:58]     Route: 3 -> 12 -> 4
+[18:41:58]     Cost: €0.49, Time: 6.1min
+[18:41:58]   ✓ R0007 completed by EV01
+[18:42:04] Processing 1 pending requests with 6 available vehicles
+[18:42:04]   ✓ R0008 assigned to EV01
+[18:42:04]     Route: 4 -> 5 -> 4
+[18:42:04]     Cost: €0.24, Time: 2.4min
+[18:42:04]   ✓ R0008 completed by EV01
+[18:42:13] 
+=== FINAL METRICS ===
+[18:42:13] Total Requests: 8
+[18:42:13]   Completed: 8 (100.0%)
+[18:42:13]   Rejected: 0 (0.0%)
+[18:42:13] 
+Operational:
+[18:42:13]   Total KM: 25.0 km
+[18:42:13]   Empty KM: 4.0 km (16.0%)
+[18:42:13]   Total Cost: €3.86
+[18:42:13]   CO2 Emissions: 840.0 g
+[18:42:13] 
+Performance:
+[18:42:13]   Avg Wait Time: 0.0 min
+[18:42:13]   Fleet Occupancy: 0.0%
+[18:42:13] 
+=== VEHICLE STATISTICS ===
+[18:42:13] EV01 (EV):
+[18:42:13]   Trips: 3, KM: 9.0, Empty: 3.0, Cost: €1.20
+[18:42:13] EV02 (EV):
+[18:42:13]   Trips: 1, KM: 2.0, Empty: 0.0, Cost: €0.23
+[18:42:13] EV03 (EV):
+[18:42:13]   Trips: 1, KM: 2.0, Empty: 0.0, Cost: €0.18
+[18:42:13] ICE01 (ICE):
+[18:42:13]   Trips: 0, KM: 0.0, Empty: 0.0, Cost: €0.00
+[18:42:13] ICE02 (ICE):
+[18:42:13]   Trips: 2, KM: 7.0, Empty: 1.0, Cost: €1.77
+[18:42:13] EV04 (EV):
+[18:42:13]   Trips: 1, KM: 5.0, Empty: 0.0, Cost: €0.48

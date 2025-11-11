@@ -1,274 +1,453 @@
+"""
+TaxiGreen - Algoritmos de Procura Melhorados
+Implementações completas e otimizadas
+"""
+
 from heapq import heappush, heappop
 from collections import deque
-from types import SimpleNamespace
-import json
+from typing import List, Tuple, Optional, Dict
 import math
-import random
 
-from utilities import (
-    heuristica_euclidiana,
-    heuristica_manhattan,
-    _closest_node_from_coords,
-    reconstruir_caminho,
-    reconstruir_caminho_estado,
-)
+from config import *
+from models.vehicle import VehicleState
+from models.request import RequestState
 
 
-# Parâmetros
-MAX_BATTERY = 100.0
-CONSUMPTION_PER_KM = 1.0
-CUSTO_EV_PER_KM = 0.10
-CUSTO_ICE_PER_KM = 0.25
-TIME_PER_KM = 1.0
-RECHARGE_TIME = 15.0
-PENALIZACAO_BATTERY_SHORTAGE = 10.0
-PENALIZACAO_KM_VAZIO = 1.5
-PRIORITY_PREMIUM = 0.8
-PRIORITY_URGENT = 0.6
+class SearchResult:
+    """Resultado de uma procura de caminho"""
+    def __init__(self, path: List[int], cost: float, battery_after: float, time: float):
+        self.path = path
+        self.cost = cost
+        self.battery_after = battery_after
+        self.time = time  # tempo em minutos
+        self.distance = sum(self._calc_distance_between_nodes(path[i], path[i+1]) 
+                           for i in range(len(path)-1)) if len(path) > 1 else 0.0
+    
+    def _calc_distance_between_nodes(self, n1: int, n2: int) -> float:
+        # Simplificado - assumir ~1km entre nós adjacentes
+        return 1.0
 
 
-# Loader / normalizador do grafo
-def _load_and_normalize_graph(path_or_none=None):
-    """
-    Se path_or_none for None assume 'data/graph.json', caso contrário lê o ficheiro.
-    Retorna SimpleNamespace(nodes={ id: Node })
-    Node: SimpleNamespace(id, lat, lon, charger(bool), vizinhos(dict))
-    """
-    path = path_or_none or 'data/graph.json'
-    with open(path, 'r', encoding='utf-8') as f:
-        raw = json.load(f)
+class Graph:
+    """Representação do grafo da cidade"""
+    def __init__(self, nodes: dict, edges: list):
+        self.nodes = nodes  # {id: {'lat', 'lon', 'name', 'charger', 'fuel'}}
+        self.adjacency = {}  # {node_id: {neighbor_id: {'distance', 'traffic'}}}
+        
+        # Construir adjacências
+        for node_id in nodes:
+            self.adjacency[node_id] = {}
+        
+        for edge in edges:
+            from_id = edge['from']
+            to_id = edge['to']
+            distance = edge.get('distance', 1.0)
+            traffic = edge.get('traffic', 1.0)
+            
+            # Grafo não-direcionado
+            self.adjacency[from_id][to_id] = {'distance': distance, 'traffic': traffic}
+            self.adjacency[to_id][from_id] = {'distance': distance, 'traffic': traffic}
+    
+    def get_neighbors(self, node_id: int) -> Dict[int, dict]:
+        """Retorna vizinhos de um nó"""
+        return self.adjacency.get(node_id, {})
+    
+    def heuristic_euclidean(self, node1: int, node2: int) -> float:
+        """Heurística euclidiana entre dois nós"""
+        n1 = self.nodes.get(node1)
+        n2 = self.nodes.get(node2)
+        if not n1 or not n2:
+            return 0.0
+        
+        lat1, lon1 = n1.get('lat'), n1.get('lon')
+        lat2, lon2 = n2.get('lat'), n2.get('lon')
+        
+        if None in (lat1, lon1, lat2, lon2):
+            return 0.0
+        
+        # Conversão aproximada para km
+        return math.sqrt((lat1-lat2)**2 + (lon1-lon2)**2) * 111  # 1° ≈ 111km
+    
+    def has_charger(self, node_id: int) -> bool:
+        """Verifica se o nó tem carregador"""
+        node = self.nodes.get(node_id, {})
+        return node.get('charger', False)
+    
+    def has_fuel_station(self, node_id: int) -> bool:
+        """Verifica se o nó tem posto de combustível"""
+        node = self.nodes.get(node_id, {})
+        return node.get('fuel', False)
+    
+    def closest_node_to_coords(self, lat: float, lon: float) -> Optional[int]:
+        """Encontra o nó mais próximo de coordenadas"""
+        best_node = None
+        best_dist = float('inf')
+        
+        for node_id, node_data in self.nodes.items():
+            nlat = node_data.get('lat')
+            nlon = node_data.get('lon')
+            if nlat is None or nlon is None:
+                continue
+            
+            dist = math.sqrt((lat - nlat)**2 + (lon - nlon)**2)
+            if dist < best_dist:
+                best_dist = dist
+                best_node = node_id
+        
+        return best_node
 
-    # nodes podem estar em raw['nodes'] ou raw ser já uma lista
-    nodes_list = raw.get('nodes') if isinstance(raw, dict) and raw.get('nodes') else (raw if isinstance(raw, list) else [])
-    nodes = {}
-    for n in nodes_list:
-        nid = n.get('id')
-        if nid is None:
-            continue
-        node = SimpleNamespace()
-        node.id = nid
-        node.lat = n.get('lat') or n.get('y') or None
-        node.lon = n.get('lon') or n.get('x') or None
-        node.charger = bool(n.get('charger', n.get('has_charger', False)))
-        # extrair vizinhos - suportar dict ou lista
-        neighbors = n.get('vizinhos') or n.get('neighbors') or n.get('adj') or n.get('edges') or {}
-        node.vizinhos = {}
-        if isinstance(neighbors, dict):
-            for k, v in neighbors.items():
-                node.vizinhos[k] = v
-        elif isinstance(neighbors, list):
-            for e in neighbors:
-                to = e.get('to') or e.get('id') or e.get('target')
-                if to is None:
-                    continue
-                dist = e.get('distance') or e.get('dist') or e.get('weight') or 0.0
-                traffic = e.get('traffic', 1.0)
-                node.vizinhos[to] = {"distance": float(dist), "traffic": float(traffic)}
-        nodes[nid] = node
 
-    return SimpleNamespace(nodes=nodes)
+# ===== ALGORITMOS DE PROCURA NÃO INFORMADA =====
 
-
-# BFS / DFS 
-def bfs(grafo, start, goal):
-    fila = deque([start])
-    visitados = {start: None}
-    while fila:
-        atual = fila.popleft()
-        if atual == goal:
-            return reconstruir_caminho(visitados, start, goal)
-        node = grafo.nodes.get(atual)
-        if not node:
-            continue
-        for v in node.vizinhos.keys():
-            if v not in visitados:
-                visitados[v] = atual
-                fila.append(v)
+def bfs(graph: Graph, start: int, goal: int) -> Optional[List[int]]:
+    """Breadth-First Search - encontra caminho mais curto em nº de nós"""
+    if start == goal:
+        return [start]
+    
+    queue = deque([(start, [start])])
+    visited = {start}
+    
+    while queue:
+        current, path = queue.popleft()
+        
+        for neighbor in graph.get_neighbors(current):
+            if neighbor in visited:
+                continue
+            
+            new_path = path + [neighbor]
+            
+            if neighbor == goal:
+                return new_path
+            
+            visited.add(neighbor)
+            queue.append((neighbor, new_path))
+    
     return None
 
-def dfs(grafo, start, goal):
-    pilha = [start]
-    visitados = {start: None}
-    while pilha:
-        atual = pilha.pop()
-        if atual == goal:
-            return reconstruir_caminho(visitados, start, goal)
-        node = grafo.nodes.get(atual)
-        if not node:
+
+def dfs(graph: Graph, start: int, goal: int, max_depth: int = 50) -> Optional[List[int]]:
+    """Depth-First Search - com limite de profundidade"""
+    if start == goal:
+        return [start]
+    
+    stack = [(start, [start], 0)]
+    visited = set()
+    
+    while stack:
+        current, path, depth = stack.pop()
+        
+        if depth >= max_depth:
             continue
-        for v in node.vizinhos.keys():
-            if v not in visitados:
-                visitados[v] = atual
-                pilha.append(v)
+        
+        if current in visited:
+            continue
+        visited.add(current)
+        
+        for neighbor in graph.get_neighbors(current):
+            if neighbor in visited:
+                continue
+            
+            new_path = path + [neighbor]
+            
+            if neighbor == goal:
+                return new_path
+            
+            stack.append((neighbor, new_path, depth + 1))
+    
     return None
 
 
-#Dijkstra
-
-def ucs_energy(grafo, start, goal, battery, vehicle_type='EV'):
-    pq = []
-    heappush(pq, (0.0, start, battery))
-    custos = { (start, round(battery,2)): 0.0 }
-    pais = { (start, round(battery,2)): None }
-
+def uniform_cost_search(graph: Graph, start: int, goal: int, 
+                       vehicle_type: str = 'EV', battery: float = 100.0) -> Optional[SearchResult]:
+    """
+    Uniform Cost Search (Dijkstra) - considera custo real com bateria
+    """
+    if start == goal:
+        return SearchResult([start], 0.0, battery, 0.0)
+    
+    # Priority queue: (custo_acumulado, node, bateria, caminho, tempo)
+    pq = [(0.0, start, battery, [start], 0.0)]
+    visited = set()
+    
     while pq:
-        custo_atual, atual, bat = heappop(pq)
-        state = (atual, round(bat,2))
-        if custos.get(state, float('inf')) < custo_atual:
+        cost, current, bat, path, time = heappop(pq)
+        
+        state_key = (current, round(bat, 1))
+        if state_key in visited:
             continue
-        if atual == goal:
-            caminho = reconstruir_caminho_estado(pais, (start, round(battery,2)), state)
-            return caminho, custo_atual, bat
-        node = grafo.nodes.get(atual)
-        if node is None:
-            continue
-        for v, edgeinfo in node.vizinhos.items():
-            if isinstance(edgeinfo, dict):
-                dist = float(edgeinfo.get('distance', 0.0))
-                traffic = float(edgeinfo.get('traffic', 1.0))
-            else:
-                dist = float(edgeinfo)
-                traffic = 1.0
-
-            consumo = dist * CONSUMPTION_PER_KM if vehicle_type == 'EV' else 0.0
-            novo_bat = bat - consumo if vehicle_type == 'EV' else None
-
-            if vehicle_type == 'EV' and novo_bat < 0:
-                if getattr(node, 'charger', False):
-                    bat_recarregado = MAX_BATTERY
-                    novo_bat = bat_recarregado - consumo
-                    tempo_recarga = RECHARGE_TIME
-                    if novo_bat < 0:
-                        continue
-                    novo_custo = custo_atual + dist * CUSTO_EV_PER_KM * traffic + tempo_recarga
+        visited.add(state_key)
+        
+        if current == goal:
+            return SearchResult(path, cost, bat, time)
+        
+        for neighbor, edge_data in graph.get_neighbors(current).items():
+            distance = edge_data['distance']
+            traffic = edge_data['traffic']
+            
+            # Calcular consumo e custo
+            if vehicle_type == 'EV':
+                consumption = distance * CONSUMPTION_PER_KM_EV
+                new_battery = bat - consumption
+                
+                # Se bateria insuficiente, verificar se pode recarregar
+                if new_battery < 0:
+                    if graph.has_charger(current):
+                        new_battery = MAX_BATTERY - consumption
+                        added_time = RECHARGE_TIME
+                        added_cost = 0  # assumir recarga gratuita ou incluída
+                    else:
+                        continue  # Não pode prosseguir
                 else:
-                    continue
-            else:
-                custo_km = dist * (CUSTO_EV_PER_KM if vehicle_type == 'EV' else CUSTO_ICE_PER_KM)
-                tempo = dist * TIME_PER_KM * traffic
-                novo_custo = custo_atual + custo_km + tempo
+                    added_time = 0
+                    added_cost = 0
+                
+                edge_cost = distance * CUSTO_EV_PER_KM
+            else:  # ICE
+                new_battery = bat  # combustível não muda em UCS simples
+                edge_cost = distance * CUSTO_ICE_PER_KM
+                added_time = 0
+                added_cost = 0
+            
+            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic  # minutos
+            new_cost = cost + edge_cost + added_cost
+            new_time = time + travel_time + added_time
+            new_path = path + [neighbor]
+            
+            heappush(pq, (new_cost, neighbor, new_battery, new_path, new_time))
+    
+    return None
 
-            estado = (v, round(novo_bat,2) if vehicle_type == 'EV' else None)
-            if novo_custo < custos.get(estado, float('inf')):
-                custos[estado] = novo_custo
-                pais[estado] = state
-                heappush(pq, (novo_custo, v, novo_bat if vehicle_type == 'EV' else None))
 
-    return None, float('inf'), 0.0
+# ===== ALGORITMOS DE PROCURA INFORMADA =====
 
-
-# A*
-def a_star_custom(grafo, start, goal, battery, vehicle_type='EV', client_priority=1.0, minimize_empty_km=False):
-    def heuristic_node(node_id, current_battery):
-        h_dist = heuristica_euclidiana(grafo.nodes.get(node_id), grafo.nodes.get(goal))
+def a_star(graph: Graph, start: int, goal: int,
+           vehicle_type: str = 'EV', battery: float = 100.0,
+           minimize_empty_km: bool = False) -> Optional[SearchResult]:
+    """
+    A* - procura informada com heurística admissível
+    """
+    if start == goal:
+        return SearchResult([start], 0.0, battery, 0.0)
+    
+    def heuristic(node: int, bat: float) -> float:
+        """Heurística: distância estimada + penalização de bateria baixa"""
+        h_dist = graph.heuristic_euclidean(node, goal)
+        
         if vehicle_type == 'EV':
-            est_batt_short = max(0.0, h_dist - (current_battery / CONSUMPTION_PER_KM))
-            return h_dist + est_batt_short * PENALIZACAO_BATTERY_SHORTAGE
+            # Estimar se bateria será suficiente
+            km_restantes = h_dist
+            bateria_necessaria = km_restantes * CONSUMPTION_PER_KM_EV
+            shortage = max(0, bateria_necessaria - bat)
+            return h_dist + shortage * PENALIZACAO_BATTERY_SHORTAGE
         else:
             return h_dist
-
-    open_pq = []
-    heappush(open_pq, (heuristic_node(start, battery), 0.0, start, battery))
-    came_from = { (start, round(battery,2)): None }
-    gscore = { (start, round(battery,2)): 0.0 }
-
-    while open_pq:
-        f_score, g_cost, atual, bat = heappop(open_pq)
-        estado = (atual, round(bat,2))
-        if atual == goal:
-            caminho = reconstruir_caminho_estado(came_from, (start, round(battery,2)), estado)
-            return caminho, g_cost, bat
-        node = grafo.nodes.get(atual)
-        if node is None:
+    
+    # Priority queue: (f_score, g_score, node, bateria, caminho, tempo)
+    start_h = heuristic(start, battery)
+    pq = [(start_h, 0.0, start, battery, [start], 0.0)]
+    visited = {}  # {(node, bat): g_score}
+    
+    while pq:
+        f_score, g_cost, current, bat, path, time = heappop(pq)
+        
+        state_key = (current, round(bat, 1))
+        
+        # Se já visitámos este estado com custo menor, skip
+        if state_key in visited and visited[state_key] <= g_cost:
             continue
-        for v, edgeinfo in node.vizinhos.items():
-            if isinstance(edgeinfo, dict):
-                dist = float(edgeinfo.get('distance', 0.0))
-                traffic = float(edgeinfo.get('traffic', 1.0))
-            else:
-                dist = float(edgeinfo)
-                traffic = 1.0
-
-            consumo = dist * CONSUMPTION_PER_KM if vehicle_type == 'EV' else 0.0
-            novo_bat = bat - consumo if vehicle_type == 'EV' else None
-
-            custo_km = dist * (CUSTO_EV_PER_KM if vehicle_type == 'EV' else CUSTO_ICE_PER_KM)
-            tempo = dist * TIME_PER_KM * traffic
-            vazio_multiplier = PENALIZACAO_KM_VAZIO if minimize_empty_km else 1.0
-            g_tentativo = g_cost + custo_km * vazio_multiplier + tempo
-
-            if vehicle_type == 'EV' and novo_bat < 0:
-                if getattr(node, 'charger', False):
-                    bat_recarregado = MAX_BATTERY
-                    novo_bat = bat_recarregado - consumo
-                    g_tentativo += RECHARGE_TIME
-                    if novo_bat < 0:
+        visited[state_key] = g_cost
+        
+        if current == goal:
+            return SearchResult(path, g_cost, bat, time)
+        
+        for neighbor, edge_data in graph.get_neighbors(current).items():
+            distance = edge_data['distance']
+            traffic = edge_data['traffic']
+            
+            # Calcular novo estado
+            if vehicle_type == 'EV':
+                consumption = distance * CONSUMPTION_PER_KM_EV
+                new_battery = bat - consumption
+                
+                if new_battery < BATTERY_CRITICAL_THRESHOLD:
+                    if graph.has_charger(current):
+                        new_battery = MAX_BATTERY - consumption
+                        recharge_time = RECHARGE_TIME
+                    else:
                         continue
                 else:
-                    continue
+                    recharge_time = 0
+                
+                edge_cost = distance * CUSTO_EV_PER_KM
+            else:
+                new_battery = bat
+                edge_cost = distance * CUSTO_ICE_PER_KM
+                recharge_time = 0
+            
+            # Penalizar km vazios se pedido
+            if minimize_empty_km:
+                edge_cost *= PENALIZACAO_KM_VAZIO
+            
+            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic
+            new_g_cost = g_cost + edge_cost
+            new_time = time + travel_time + recharge_time
+            new_path = path + [neighbor]
+            
+            new_state = (neighbor, round(new_battery, 1))
+            
+            if new_state not in visited or new_g_cost < visited[new_state]:
+                h = heuristic(neighbor, new_battery)
+                new_f_score = new_g_cost + h
+                heappush(pq, (new_f_score, new_g_cost, neighbor, new_battery, new_path, new_time))
+    
+    return None
 
-            estado_novo = (v, round(novo_bat,2) if vehicle_type == 'EV' else None)
-            if g_tentativo < gscore.get(estado_novo, float('inf')):
-                gscore[estado_novo] = g_tentativo
-                came_from[estado_novo] = estado
-                h = heuristic_node(v, novo_bat if vehicle_type == 'EV' else 0.0) * client_priority
-                f = g_tentativo + h
-                heappush(open_pq, (f, g_tentativo, v, novo_bat if vehicle_type == 'EV' else None))
 
-    return None, float('inf'), 0.0
+def greedy_best_first(graph: Graph, start: int, goal: int) -> Optional[List[int]]:
+    """Greedy Best-First Search - apenas heurística"""
+    if start == goal:
+        return [start]
+    
+    pq = [(graph.heuristic_euclidean(start, goal), start, [start])]
+    visited = set()
+    
+    while pq:
+        _, current, path = heappop(pq)
+        
+        if current in visited:
+            continue
+        visited.add(current)
+        
+        if current == goal:
+            return path
+        
+        for neighbor in graph.get_neighbors(current):
+            if neighbor not in visited:
+                h = graph.heuristic_euclidean(neighbor, goal)
+                new_path = path + [neighbor]
+                heappush(pq, (h, neighbor, new_path))
+    
+    return None
 
 
-# Escolher melhor veículo para um pedido
-def escolher_veiculo(vehicles, grafo, pedido, minimize_empty_km=False):
-    best = None
-    best_score = float('inf')
+# ===== PROCURA PARA ALOCAÇÃO DE VEÍCULOS =====
+
+def find_best_vehicle_for_request(
+    vehicles: List[VehicleState],
+    request: RequestState,
+    graph: Graph,
+    current_traffic: str = 'moderado'
+) -> Tuple[Optional[VehicleState], Optional[dict]]:
+    """
+    Encontra o melhor veículo para atender um pedido
+    Retorna: (veículo, plano) onde plano = {'to_pickup': SearchResult, 'to_dest': SearchResult}
+    """
+    best_vehicle = None
     best_plan = None
-
-    client_priority = 1.0
-    if pedido.get('premium'):
-        client_priority *= PRIORITY_PREMIUM
-    if pedido.get('urgent'):
-        client_priority *= PRIORITY_URGENT
-
-    for v in vehicles:
-        if v.get('state') != 'idle':
+    best_score = float('inf')
+    
+    # Fatores de prioridade do cliente
+    priority_mult = 1.0 / request.get_priority_score()
+    
+    for vehicle in vehicles:
+        if vehicle.estado not in ['idle', 'em_rota']:
             continue
-
-        start_node = v.get('node')
-        if start_node is None:
-            start_node = _closest_node_from_coords(grafo, v.get('lat'), v.get('lon'))
-        battery = v.get('battery') if v.get('type') == 'EV' else None
-
-
-        path_to_pickup, cost_to_pickup, bat_after = a_star_custom(
-            grafo, start_node, pedido['pickup'],
-            battery if battery is not None else 0.0,
-            vehicle_type=v.get('type', 'EV'),
-            client_priority=client_priority,
-            minimize_empty_km=minimize_empty_km
+        
+        # Verificar capacidade
+        if vehicle.capacidade < request.passageiros:
+            continue
+        
+        # Caminho até pickup
+        to_pickup = a_star(
+            graph,
+            vehicle.node_atual,
+            request.origem,
+            vehicle.tipo,
+            vehicle.autonomia,
+            minimize_empty_km=True
         )
-        if path_to_pickup is None:
+        
+        if not to_pickup:
             continue
-
-        path_with_passenger, cost_with_passenger, bat_after_trip = a_star_custom(
-            grafo, pedido['pickup'], pedido['dropoff'],
-            bat_after if battery is not None else 0.0,
-            vehicle_type=v.get('type', 'EV'),
-            client_priority=client_priority,
+        
+        # Caminho de pickup para destino
+        to_dest = a_star(
+            graph,
+            request.origem,
+            request.destino,
+            vehicle.tipo,
+            to_pickup.battery_after,
             minimize_empty_km=False
         )
-        if path_with_passenger is None:
+        
+        if not to_dest:
             continue
-
-        score = cost_to_pickup + cost_with_passenger
-        if v.get('type') == 'EV':
-            score = score - (bat_after_trip * 0.001)  
+        
+        # Calcular score multi-critério
+        total_cost = to_pickup.cost + to_dest.cost
+        total_time = to_pickup.time + to_dest.time
+        empty_km = to_pickup.distance
+        
+        # Preferência ambiental
+        env_score = 0.0
+        if request.preferencia_ambiental and vehicle.tipo == 'ICE':
+            env_score = 50.0  # penalizar ICE para pedidos eco
+        
+        # Score ponderado
+        score = (
+            PESO_CUSTO * total_cost +
+            PESO_TEMPO * total_time +
+            PESO_AMBIENTAL * env_score +
+            PENALIZACAO_KM_VAZIO * empty_km
+        ) / priority_mult
+        
         if score < best_score:
             best_score = score
-            best = v
+            best_vehicle = vehicle
             best_plan = {
-                'to_pickup': (path_to_pickup, cost_to_pickup, bat_after),
-                'pickup_to_dest': (path_with_passenger, cost_with_passenger, bat_after_trip)
+                'to_pickup': to_pickup,
+                'to_dest': to_dest,
+                'score': score,
+                'total_cost': total_cost,
+                'total_time': total_time
             }
+    
+    return best_vehicle, best_plan
 
-    return best, best_plan
+
+# ===== FUNÇÃO AUXILIAR PARA TESTE =====
+
+def test_algorithms():
+    """Testa os algoritmos com um grafo simples"""
+    # Criar grafo de teste
+    nodes = {
+        1: {'lat': 0.0, 'lon': 0.0, 'name': 'A', 'charger': False},
+        2: {'lat': 1.0, 'lon': 0.0, 'name': 'B', 'charger': True},
+        3: {'lat': 1.0, 'lon': 1.0, 'name': 'C', 'charger': False},
+        4: {'lat': 0.0, 'lon': 1.0, 'name': 'D', 'charger': False},
+    }
+    edges = [
+        {'from': 1, 'to': 2, 'distance': 1.0, 'traffic': 1.0},
+        {'from': 2, 'to': 3, 'distance': 1.0, 'traffic': 1.0},
+        {'from': 3, 'to': 4, 'distance': 1.0, 'traffic': 1.0},
+        {'from': 4, 'to': 1, 'distance': 1.0, 'traffic': 1.0},
+        {'from': 1, 'to': 3, 'distance': 1.4, 'traffic': 1.0},
+    ]
+    
+    graph = Graph(nodes, edges)
+    
+    print("=== Teste de Algoritmos ===")
+    print(f"BFS (1→3): {bfs(graph, 1, 3)}")
+    print(f"DFS (1→3): {dfs(graph, 1, 3)}")
+    
+    ucs_result = uniform_cost_search(graph, 1, 3)
+    if ucs_result:
+        print(f"UCS (1→3): {ucs_result.path}, custo={ucs_result.cost:.2f}")
+    
+    astar_result = a_star(graph, 1, 3, battery=50.0)
+    if astar_result:
+        print(f"A* (1→3): {astar_result.path}, custo={astar_result.cost:.2f}, bat={astar_result.battery_after:.1f}")
+
+
+if __name__ == '__main__':
+    test_algorithms()

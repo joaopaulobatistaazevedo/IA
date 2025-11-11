@@ -1,44 +1,58 @@
-class Vehicle:
-    def __init__(self, id, tipo, autonomia_max, custo_km,tempo_reabastecimento, capacidade,velocidade, posicao):
-        self.id = id
-        self.tipo = tipo  # 'eletrico' ou 'combustao'
-        self.autonomia_max = autonomia_max  # autonomia total
-        self.autonomia_atual = autonomia_max  # muda ao longo da simulação
-        self.custo_km = custo_km
-        self.tempo_reabastecimento = tempo_reabastecimento 
-        self.capacidade = capacidade
-        self.velocidade = velocidade
-        self.posicao = posicao  # id do local (nó do grafo)
-        self.disponivel = True
-        self.passageiros = 0
+"""
+TaxiGreen - Representação do Estado do Sistema
+Define a estrutura completa do estado para procura
+"""
 
-        self.estado = "idle"   # idle, em_servico, a_carregar, a_abastecer, a_andar
-        self.tempo_operacao_restante = 0
-        self.tempo_recarga_restante = 0
-        self.tempo_abastecimento_restante = 0
+from dataclasses import dataclass
+from typing import Optional
 
 
-        # estatísticas
-        self.km_percorridos = 0
-        self.pedidos_feitos = 0
-        
-        
-        
-    def custo_operacao(self, distancia: float) -> float:
-        return distancia * self.custo_km
+@dataclass
+class VehicleState:
+    """Estado de um veículo"""
+    id: str
+    tipo: str  # 'EV' ou 'ICE'
+    node_atual: int
+    lat: float
+    lon: float
+    autonomia: float  # % para EV, litros para ICE
+    capacidade: int
+    passageiros_atuais: int = 0
+    estado: str = 'idle'  # idle, em_rota, com_passageiro, a_carregar
+    destino: Optional[int] = None
+    pedido_atribuido: Optional[str] = None
     
-
-    #preciso da distância
-    def consumir(self, distancia):
-        self.autonomia_atual -= distancia
-        self.km_percorridos += distancia
-
-        if self.autonomia_atual < 0:
-            self.autonomia_atual = 0
-
-
-    def precisa_recarregar(self):
-        return self.tipo == "eletrico" and self.autonomia_atual < self.autonomia_max * 0.25
-
-    def precisa_abastecer(self):
-        return self.tipo == "combustao" and self.autonomia_atual < self.autonomia_max * 0.10
+    # Estatísticas
+    km_percorridos: float = 0.0
+    km_vazios: float = 0.0
+    pedidos_completados: int = 0
+    tempo_operacao: float = 0.0  # minutos
+    custo_total: float = 0.0
+    co2_emitido: float = 0.0
+    
+    def precisa_recarga(self) -> bool:
+        """Verifica se precisa de recarga/abastecimento"""
+        from config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
+        if self.tipo == 'EV':
+            return self.autonomia < BATTERY_LOW_THRESHOLD
+        else:
+            return self.autonomia < FUEL_LOW_THRESHOLD
+    
+    def to_dict(self) -> dict:
+        return {
+            'id': self.id,
+            'type': self.tipo,
+            'lat': self.lat,
+            'lon': self.lon,
+            'battery': self.autonomia if self.tipo == 'EV' else None,
+            'node': self.node_atual,
+            'state': self.estado,
+            'passengers': self.passageiros_atuais,
+            'stats': {
+                'km_total': round(self.km_percorridos, 2),
+                'km_empty': round(self.km_vazios, 2),
+                'requests': self.pedidos_completados,
+                'cost': round(self.custo_total, 2),
+                'co2': round(self.co2_emitido, 2)
+            }
+        }

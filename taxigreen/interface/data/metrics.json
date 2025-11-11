@@ -1,0 +1,15 @@
+{
+  "total_requests": 8,
+  "completed": 8,
+  "rejected": 0,
+  "total_km": 25.0,
+  "empty_km": 4.0,
+  "empty_ratio": 0.16,
+  "total_cost": 3.86,
+  "total_co2": 840.0,
+  "avg_wait": 0.0,
+  "occupancy": 0.0,
+  "time": 37.83,
+  "hour": 8,
+  "traffic": "congestionado"
+}
