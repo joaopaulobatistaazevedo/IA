@@ -6,7 +6,7 @@ from models.config import DATA_DIR, GRAPH_FILE, VEHICLES_FILE, PATH_FILE, METRIC
 def setup():
     """Configura o sistema pela primeira vez"""
     
-    print("\n=== 🔧 Setup Inicial ===")
+    print("\n=== Setup Inicial ===")
     
     # Verificar se já existe
     if os.path.exists(GRAPH_FILE) and os.path.exists(VEHICLES_FILE):
@@ -17,7 +17,7 @@ def setup():
     
     # Criar diretório data
     os.makedirs(DATA_DIR, exist_ok=True)
-    print(f"✓ Diretório criado: {DATA_DIR}")
+    print(f" Diretório criado: {DATA_DIR}")
     
     # ==== GRAFO DA CIDADE DE BRAGA ====
     nodes = [
@@ -58,7 +58,7 @@ def setup():
     
     with open(GRAPH_FILE, 'w', encoding='utf-8') as f:
         json.dump(graph, f, indent=2, ensure_ascii=False)
-    print(f"✓ Grafo criado: {len(nodes)} nós, {len(edges)} arestas")
+    print(f" Grafo criado: {len(nodes)} nós, {len(edges)} arestas")
     
     # ==== FROTA INICIAL ====
     vehicles = [
@@ -80,5 +80,5 @@ def setup():
     with open(METRICS_FILE, 'w', encoding='utf-8') as f:
         json.dump({}, f)
     
-    print("✓ Ficheiros auxiliares criados")
-    print("\n🎉 Setup completo! Sistema pronto a usar.\n")
+    print(" Ficheiros auxiliares criados")
+    print("\n Setup completo! Sistema pronto a usar.\n")

@@ -3,13 +3,14 @@ import os
 import json
 import webbrowser
 
-from interface.server import iniciar_servidor_http
+from interface.server import iniciar_servidor_http, abrir_mapa
+from models.fleet import adicionar_veiculo, listar_veiculos
 from models.setup_inicial import setup
 
 def menu_principal():
     """Menu principal do sistema"""
     print("\n" + "="*60)
-    print(" "*20 + "🚕 TaxiGreen")
+    print(" "*20 + " TaxiGreen")
     print(" "*10 + "Sistema Inteligente de Gestão de Frota")
     print("="*60)
     
@@ -41,134 +42,30 @@ def menu_principal():
         elif escolha == '6':
             ver_metricas()
         elif escolha == '7':
-            print("\n👋 Até breve!")
+            print("\n Até breve!")
             break
         else:
-            print("\n❌ Opção inválida! Tente novamente.")
+            print("\n Opção inválida! Tente novamente.")
+
+
 
 
 def mostrar_mapa():
     """Abre visualização do mapa no browser"""
-    print("\n=== 🗺️  Visualização do Mapa ===")
-    iniciar_servidor_http()
-    webbrowser.open("http://localhost:8000/index.html")
+    print("\n===  Visualização do Mapa ===")
+    abrir_mapa()
     input("\nMapa aberto no browser. Pressione ENTER para voltar ao menu...")
-
-
-def adicionar_veiculo():
-    """Adiciona novo veículo à frota"""
-    from models.config import VEHICLES_FILE
-    
-    print("\n=== Adicionar Veículo ===")
-    
-    # Carregar veículos existentes
-    if not os.path.exists(VEHICLES_FILE):
-        print("❌ Erro: Execute o Setup primeiro!")
-        return
-    
-    with open(VEHICLES_FILE, 'r', encoding='utf-8') as f:
-        vehicles = json.load(f)
-    
-    # Pedir dados
-    try:
-        tipo = input("Tipo (EV/ICE): ").upper()
-        if tipo not in ['EV', 'ICE']:
-            print("Tipo inválido!")
-            return
-        
-        lat = float(input("Latitude: "))
-        lon = float(input("Longitude: "))
-        capacity = int(input("Capacidade [4]: ") or "4")
-        
-        # Gerar ID
-        count = sum(1 for v in vehicles if v['type'] == tipo)
-        veh_id = f"{tipo}{count+1:02d}"
-        
-        # Criar veículo
-        new_vehicle = {
-            "id": veh_id,
-            "type": tipo,
-            "lat": lat,
-            "lon": lon,
-            "battery": 100.0,
-            "state": "idle",
-            "capacity": capacity
-        }
-        
-        vehicles.append(new_vehicle)
-        
-        # Salvar
-        with open(VEHICLES_FILE, 'w', encoding='utf-8') as f:
-            json.dump(vehicles, f, indent=2, ensure_ascii=False)
-        
-        print(f"\n✓ Veículo {veh_id} adicionado com sucesso!")
-        
-    except ValueError:
-        print("❌ Valores inválidos!")
-
-
-def listar_veiculos():
-    """Lista todos os veículos da frota"""
-    from models.config import VEHICLES_FILE
-    
-    print("\n=== 📋 Frota de Veículos ===")
-    
-    if not os.path.exists(VEHICLES_FILE):
-        print("❌ Nenhum veículo registado. Execute o Setup primeiro!")
-        return
-    
-    with open(VEHICLES_FILE, 'r', encoding='utf-8') as f:
-        vehicles = json.load(f)
-    
-    if not vehicles:
-        print("Frota vazia.")
-        return
-    
-    print(f"\nTotal: {len(vehicles)} veículos\n")
-    
-    for v in vehicles:
-        print(f"{'='*50}")
-        print(f"ID:        {v.get('id')}")
-        print(f"Tipo:      {v.get('type')}")
-        print(f"Posição:   ({v.get('lat'):.4f}, {v.get('lon'):.4f})")
-        print(f"Estado:    {v.get('state', 'idle')}")
-        print(f"Capacidade: {v.get('capacity', 4)} passageiros")
-        
-        if v.get('type') == 'EV':
-            battery = v.get('battery', 100)
-            print(f"Bateria:   {battery:.1f}%", end='')
-            if battery < 25:
-                print(" ⚠️  BAIXA")
-            elif battery < 50:
-                print(" ⚡")
-            else:
-                print(" ✓")
-        else:
-            print(f"Combustível: {v.get('battery', 100):.1f}%")
-        
-        # Estatísticas (se existirem)
-        if 'stats' in v:
-            stats = v['stats']
-            print(f"\nEstatísticas:")
-            print(f"  KM total:   {stats.get('km_total', 0):.1f}")
-            print(f"  KM vazios:  {stats.get('km_empty', 0):.1f}")
-            print(f"  Viagens:    {stats.get('requests', 0)}")
-            print(f"  Custo:      €{stats.get('cost', 0):.2f}")
-            print(f"  CO₂:        {stats.get('co2', 0):.1f}g")
-    
-    print(f"\n{'='*50}\n")
-    input("Pressione ENTER para continuar...")
 
 
 def ver_metricas():
     """Visualiza métricas da última simulação"""
     from models.config import METRICS_FILE, SIMULATION_STATE_FILE
     
-    print("\n=== 📊 Métricas do Sistema ===")
+    print("\n=== Métricas do Sistema ===")
     
     # Tentar carregar métricas
     if not os.path.exists(METRICS_FILE):
-        print("❌ Nenhuma simulação executada ainda.")
+        print(" Nenhuma simulação executada ainda.")
         print("Execute uma simulação primeiro (opção 2).")
         input("\nPressione ENTER para continuar...")
         return
@@ -236,7 +133,7 @@ def ver_metricas():
                     print()
         
     except Exception as e:
-        print(f"❌ Erro ao carregar métricas: {e}")
+        print(f" Erro ao carregar métricas: {e}")
     
     input("\nPressione ENTER para continuar...")
 
@@ -246,11 +143,11 @@ def executar_simulacao_automatica():
     from models.simulate import SimulationEngine
     from models.config import GRAPH_FILE, VEHICLES_FILE
     
-    print("\n=== 🚕 Simulação Automática ===")
+    print("\n=== Simulação Automática ===")
     
     # Verificar se setup foi feito
     if not os.path.exists(VEHICLES_FILE):
-        print("❌ Erro: Execute o Setup (opção 1) primeiro!")
+        print(" Erro: Execute o Setup (opção 1) primeiro!")
         return
     
     # Carregar veículos
@@ -281,11 +178,11 @@ def executar_simulacao_automatica():
     sim.initialize_fleet(vehicles_data)
     
     # Executar
-    print("\n🚀 Iniciando simulação...\n")
+    print("\n Iniciando simulação...\n")
     try:
         sim.run(real_time=real_time)
     except KeyboardInterrupt:
-        print("\n\n⏸️  Simulação interrompida pelo utilizador")
+        print("\n\n Simulação interrompida pelo utilizador")
         sim.print_final_report()
     
     input("\nPressione ENTER para continuar...")

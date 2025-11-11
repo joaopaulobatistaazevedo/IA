@@ -1,29 +1,42 @@
-
 import threading
-import sys
 import os
-
-# Adicionar paths necessários
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(BASE_DIR, 'models'))
-sys.path.insert(0, os.path.join(BASE_DIR, 'interface'))
-
-
+import webbrowser
 from http.server import SimpleHTTPRequestHandler, HTTPServer
-
+import socket
 
 class QuietHandler(SimpleHTTPRequestHandler):
-    """Handler HTTP silencioso (sem spam no terminal)"""
+    """Handler HTTP silencioso que suprime logs e erros do browser"""
+    
     def log_message(self, format, *args):
         pass
+
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError, socket.error):
+            pass
+
 
 
 def iniciar_servidor_http():
     """Inicia servidor HTTP para visualização"""
     interface_dir = os.path.dirname(__file__)
+    if not os.path.exists(interface_dir):
+        print(f" Diretório da interface não encontrado: {interface_dir}")
+        return None
+
     os.chdir(interface_dir)
-    
+
     server = HTTPServer(("localhost", 8000), QuietHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    print("✓ Servidor HTTP: http://localhost:8000")
+
+    print(" Servidor HTTP em execução: http://localhost:8000")
+    return server
+
+
+def abrir_mapa():
+    """Inicia o servidor e abre o mapa no navegador"""
+    server = iniciar_servidor_http()
+    if server:
+        webbrowser.open("http://localhost:8000/index.html")
