@@ -1,0 +1,183 @@
+/* Reset e configuração base */
+body, html { 
+    margin: 0; 
+    padding: 0; 
+    height: 100%; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#map { 
+    height: 100%; 
+    width: 100%;
+}
+
+/* Painel de informações */
+.info-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 280px;
+    max-width: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Cabeçalho do painel */
+.panel-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    padding: 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+}
+
+.logo {
+    font-size: 32px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.panel-header h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.5px;
+}
+
+/* Seções do painel */
+.panel-section {
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+    border-radius: 0 0 16px 16px;
+}
+
+.panel-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Itens da legenda */
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.legend-item:hover {
+    background: rgba(16, 185, 129, 0.05);
+    transform: translateX(4px);
+}
+
+.legend-item span {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+}
+
+/* Ícones */
+.legend-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.legend-icon-small {
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Elementos visuais da legenda */
+.legend-node {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #3b82f6;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+.legend-line {
+    display: inline-block;
+    width: 40px;
+    height: 4px;
+    background: linear-gradient(90deg, #6b7280 0%, #9ca3af 100%);
+    margin-right: 12px;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.legend-path {
+    display: inline-block;
+    width: 40px;
+    height: 6px;
+    background: linear-gradient(90deg, #1f2937 0%, #374151 100%);
+    margin-right: 12px;
+    border-radius: 3px;
+    box-shadow: 0 3px 6px rgba(31, 41, 55, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .info-panel {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+/* Melhorias para os popups do Leaflet */
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+    margin: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.leaflet-popup-content b {
+    color: #10b981;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 8px;
+}

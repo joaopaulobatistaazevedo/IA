@@ -1,219 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaxiGreen - Mapa de Braga</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <style>
-        body, html { 
-            margin: 0; 
-            padding: 0; 
-            height: 100%; 
-            font-family: Arial, sans-serif;
-        }
-        #map { height: 100%; }
-
-        .info-panel {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-            z-index: 1000;
-            min-width: 200px;
-        }
-        .info-panel h3 {
-            margin: 0 0 10px 0;
-            font-size: 16px;
-            color: #333;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            margin: 8px 0;
-            font-size: 14px;
-        }
-        .legend-icon {
-            width: 30px;
-            height: 30px;
-            margin-right: 10px;
-        }
-    </style>
 </head>
 <body>
     <div id="map"></div>
     
     <div class="info-panel">
-        <h3>🚕 TaxiGreen</h3>
-        <div class="legend-item">
-            <span style="display: inline-block; width: 12px; height: 12px; background: #3388ff; border-radius: 50%; margin-right: 8px;"></span>
-            Locais
+        <div class="panel-header">
+            <span class="logo">🚕</span>
+            <h3>TaxiGreen</h3>
         </div>
-        <div class="legend-item">
-            <span style="display: inline-block; width: 30px; height: 3px; background: #000; margin-right: 8px;"></span>
-            Rotas
+        
+        <div class="panel-section">
+            <h4>Veículos</h4>
+            <div class="legend-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" class="legend-icon">
+                <span>Táxi Elétrico</span>
+            </div>
+            <div class="legend-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2736/2736700.png" class="legend-icon">
+                <span>Táxi Combustão</span>
+            </div>
         </div>
-        <div class="legend-item">
-            <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" class="legend-icon">
-            Táxi Elétrico
-        </div>
-        <div class="legend-item">
-            <img src="https://cdn-icons-png.flaticon.com/512/2736/2736700.png" class="legend-icon">
-            Táxi Combustão
+
+        <div class="panel-section">
+            <h4>Rede de Transporte</h4>
+            <div class="legend-item">
+                <span class="legend-node"></span>
+                <span>Pontos de Interesse</span>
+            </div>
+            <div class="legend-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/10478/10478202.png" class="legend-icon-small">
+                <span>Estação de Recarga</span>
+            </div>
+            <div class="legend-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/1364/1364830.png" class="legend-icon-small">
+                <span>Posto de Combustível</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-line"></span>
+                <span>Rotas Disponíveis</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-path"></span>
+                <span>Rota Ativa</span>
+            </div>
         </div>
     </div>
 
-    <script>
-        // Configurar mapa centrado em Braga
-        const map = L.map('map').setView([41.5505, -8.4200], 13);
-        
-        // Base map
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors',
-            maxZoom: 19
-        }).addTo(map);
-
-        // Ícones
-    const iconEV = L.icon({
-        iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448339.png',
-        iconSize: [40, 40],
-        iconAnchor: [20, 40],
-        popupAnchor: [0, -40]
-    });
-    
-    const iconICE = L.icon({
-        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2736/2736700.png',
-        iconSize: [40, 40],
-        iconAnchor: [20, 40],
-        popupAnchor: [0, -40]
-    });
-
-    // ✅ NOVOS ÍCONES
-    const iconCharger = L.icon({
-        iconUrl: "https://cdn-icons-png.flaticon.com/512/10478/10478202.png",
-        iconSize: [34, 34],
-        iconAnchor: [17, 34],
-        popupAnchor: [0, -34]
-    });
-
-    const iconFuel = L.icon({
-        iconUrl: "https://cdn-icons-png.flaticon.com/512/1364/1364830.png",
-        iconSize: [34, 34],
-        iconAnchor: [17, 34],
-        popupAnchor: [0, -34]
-    });
-
-    // ✅ ESTAÇÕES — podes atualizar para JSON externo, se quiseres
-    const rechargeStations = [
-        { id: "R1", name: "Posto Mobilidade - UM", lat: 41.5613, lon: -8.3965 },
-        { id: "R2", name: "Estação EV Braga Parque", lat: 41.5608, lon: -8.4012 },
-        { id: "R3", name: "Carregador Altice Forum", lat: 41.5498, lon: -8.4079 }
-    ];
-
-    const fuelStations = [
-        { id: "F1", name: "Galp - Lamaçães", lat: 41.5547, lon: -8.4060 },
-        { id: "F2", name: "BP - Celeiros",  lat: 41.5584, lon: -8.4354 },
-        { id: "F3", name: "Prio - Dume",    lat: 41.5767, lon: -8.4074 }
-    ];
-
-    let vehicleMarkers = {};
-    let nodeMarkers = [];
-    let edgeLayers = [];
-    let pathLayer = null;
-
-    // ---- Grafo apenas 1x ----
-    fetch('/data/graph.json')
-        .then(r => r.json())
-        .then(data => {
-
-            // ARESTAS – mais visíveis
-            data.edges.forEach(e => {
-                const nodeA = data.nodes.find(n => n.id === e.from);
-                const nodeB = data.nodes.find(n => n.id === e.to);
-                
-                if (nodeA && nodeB) {
-                    const line = L.polyline(
-                        [[nodeA.lat, nodeA.lon], [nodeB.lat, nodeB.lon]],
-                        {
-                            color: '#000',
-                            weight: 3,
-                            opacity: 0.9
-                        }
-                    ).addTo(map);
-                    edgeLayers.push(line);
-                }
-            });
-
-            // NÓS
-            data.nodes.forEach(n => {
-                const marker = L.circleMarker([n.lat, n.lon], {
-                    radius: 8,
-                    fillColor: '#3388ff',
-                    color: '#fff',
-                    weight: 2,
-                    opacity: 1,
-                    fillOpacity: 0.9
-                }).bindPopup(`<b>${n.name}</b><br>Nó ${n.id}`)
-                .addTo(map);
-                
-                nodeMarkers.push(marker);
-            });
-        });
-
-    // ✅ ADICIONAR ESTAÇÕES
-    rechargeStations.forEach(st => {
-        L.marker([st.lat, st.lon], { icon: iconCharger })
-        .bindPopup(`<b>${st.name}</b><br>⚡ Estação de recarga<br>ID: ${st.id}`)
-        .addTo(map);
-    });
-
-    fuelStations.forEach(st => {
-        L.marker([st.lat, st.lon], { icon: iconFuel })
-        .bindPopup(`<b>${st.name}</b><br>⛽ Posto de combustível<br>ID: ${st.id}`)
-        .addTo(map);
-    });
-
-    // ---- Atualização veículos + caminho ----
-    function updateMap() {
-        fetch('/data/vehicles.json?t=' + Date.now())
-            .then(r => r.json())
-            .then(vehicles => {
-                vehicles.forEach(v => {
-                    const icon = (v.type === 'EV') ? iconEV : iconICE;
-                    
-                    if (vehicleMarkers[v.id]) {
-                        vehicleMarkers[v.id].setLatLng([v.lat, v.lon]);
-                    } else {
-                        vehicleMarkers[v.id] = L.marker([v.lat, v.lon], { icon })
-                            .addTo(map);
-                    }
-                });
-            });
-
-        fetch('/data/path.json?t=' + Date.now())
-            .then(r => r.json())
-            .then(coords => {
-                if (pathLayer) {
-                    map.removeLayer(pathLayer);
-                    pathLayer = null;
-                }
-                
-                if (coords && coords.length > 1) {
-                    const latlngs = coords.map(p => [p.lat, p.lon]);
-                    pathLayer = L.polyline(latlngs, {
-                        color: '#111',
-                        weight: 6,
-                        opacity: 0.95
-                    }).addTo(map);
-                }
-            });
-    }
-
-    setInterval(updateMap, 1000);
-    updateMap();
-</script>
+    <script src="map.js"></script>
 </body>
 </html>
