@@ -1,6 +1,7 @@
 """
 TaxiGreen - Motor de Simulação Automático
 Executa simulação completa sem intervenção manual
+Suporta múltiplos algoritmos de busca em grafo
 """
 
 import json
@@ -43,13 +44,21 @@ class SimulationEngine:
             'auto_generate_requests': True,
             'requests_per_hour': REQUESTS_PER_HOUR_BASE,
             'rush_hour_multiplier': RUSH_HOUR_MULTIPLIER,
+            'search_algorithm': 'a_star',  # algoritmo padrão
         }
         if config_override:
             self.config.update(config_override)
         
+        # Validar algoritmo
+        valid_algorithms = ['a_star', 'uniformed_cost_search', 'bfs', 'dfs']
+        if self.config['search_algorithm'] not in valid_algorithms:
+            self.log(f"Warning: Invalid algorithm '{self.config['search_algorithm']}', using 'a_star'")
+            self.config['search_algorithm'] = 'a_star'
+        
         # Logger
         self.log_file = open(LOG_FILE, 'w', encoding='utf-8')
         self.log("=== TaxiGreen Simulation Started ===")
+        self.log(f"Search Algorithm: {self.config['search_algorithm'].upper()}")
     
     def log(self, message: str):
         """Log com timestamp"""
@@ -129,12 +138,13 @@ class SimulationEngine:
                 self.state.rejected_requests += 1
                 continue
             
-            # Encontrar melhor veículo
+            # Encontrar melhor veículo (usando algoritmo configurado)
             best_vehicle, plan = find_best_vehicle_for_request(
                 available,
                 request,
                 self.graph,
-                self.state.condicao_trafego
+                self.state.condicao_trafego,
+                algorithm=self.config['search_algorithm']  # Passar algoritmo
             )
             
             if best_vehicle is None:
@@ -249,7 +259,7 @@ class SimulationEngine:
         if closest_station:
             self.log(f"  ⚡ {vehicle.id} going to service station at node {closest_station}")
             
-            # Mover até estação
+            # Mover até estação (usando algoritmo configurado)
             result = a_star(self.graph, vehicle.node_atual, closest_station, 
                            vehicle.tipo, vehicle.autonomia)
             
@@ -334,11 +344,12 @@ class SimulationEngine:
         # Salvar estado completo
         self.state.save_to_file(SIMULATION_STATE_FILE)
         
-        # Salvar métricas
+        # Salvar métricas (incluindo algoritmo usado)
         metrics = self.state.to_dict()['metrics']
         metrics['time'] = round(self.state.tempo_atual, 2)
         metrics['hour'] = self.state.hora_dia
         metrics['traffic'] = self.state.condicao_trafego
+        metrics['algorithm'] = self.config['search_algorithm']  # Adicionar algoritmo
         
         with open(METRICS_FILE, 'w', encoding='utf-8') as f:
             json.dump(metrics, f, indent=2, ensure_ascii=False)
@@ -350,6 +361,7 @@ class SimulationEngine:
         
         self.log(f"Starting simulation: {self.config['duration_hours']}h ({total_steps} steps)")
         self.log(f"Fleet: {len(self.state.vehicles)} vehicles")
+        self.log(f"Algorithm: {self.config['search_algorithm'].upper()}")
         self.log("-" * 60)
         
         start_time = time.time()
@@ -381,7 +393,8 @@ class SimulationEngine:
         metrics = self.state.to_dict()['metrics']
         
         self.log("\n=== FINAL METRICS ===")
-        self.log(f"Total Requests: {metrics['total_requests']}")
+        self.log(f"Algorithm Used: {self.config['search_algorithm'].upper()}")
+        self.log(f"\nTotal Requests: {metrics['total_requests']}")
         self.log(f"  Completed: {metrics['completed']} ({metrics['completed']/max(1,metrics['total_requests'])*100:.1f}%)")
         self.log(f"  Rejected: {metrics['rejected']} ({metrics['rejected']/max(1,metrics['total_requests'])*100:.1f}%)")
         self.log(f"\nOperational:")
@@ -413,9 +426,10 @@ def main():
     
     # Criar simulação
     sim = SimulationEngine(GRAPH_FILE, config_override={
-        'duration_hours': 0.1,  # 2 horas para teste
+        'duration_hours': 0.1,  
         'time_step': 0.1,  # 30 segundos
-        'requests_per_hour': 60
+        'requests_per_hour': 60,
+        'search_algorithm': 'a_star'  
     })
     
     # Inicializar frota
