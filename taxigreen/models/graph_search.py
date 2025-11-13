@@ -336,17 +336,25 @@ def find_best_vehicle_for_request(
     vehicles: List[VehicleState],
     request: RequestState,
     graph: Graph,
-    current_traffic: str = 'moderado'
+    current_traffic: str = 'moderado',
+    algorithm: str = 'a_star' 
 ) -> Tuple[Optional[VehicleState], Optional[dict]]:
-    """
-    Encontra o melhor veículo para atender um pedido
-    Retorna: (veículo, plano) onde plano = {'to_pickup': SearchResult, 'to_dest': SearchResult}
-    """
+
+    
+    search_functions = {
+        'a_star': a_star,
+        'uniform_cost_search': uniform_cost_search,
+        'bfs': bfs,
+        'dfs': dfs
+    }
+
+    search_func = search_functions.get(algorithm, a_star)
+    
     best_vehicle = None
     best_plan = None
     best_score = float('inf')
     
-    # Fatores de prioridade do cliente
+
     priority_mult = 1.0 / request.get_priority_score()
     
     for vehicle in vehicles:
@@ -357,8 +365,7 @@ def find_best_vehicle_for_request(
         if vehicle.capacidade < request.passageiros:
             continue
         
-        # Caminho até pickup
-        to_pickup = a_star(
+        to_pickup = search_func(
             graph,
             vehicle.node_atual,
             request.origem,
@@ -370,8 +377,7 @@ def find_best_vehicle_for_request(
         if not to_pickup:
             continue
         
-        # Caminho de pickup para destino
-        to_dest = a_star(
+        to_dest = search_func(
             graph,
             request.origem,
             request.destino,
