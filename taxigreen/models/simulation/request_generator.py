@@ -1,0 +1,45 @@
+import random
+from datetime import datetime
+from models.request import RequestState
+
+class RequestGenerator:
+
+    def __init__(self, config, state, nodes_dict):
+        self.config = config
+        self.state = state
+        self.nodes = nodes_dict
+
+    def generate_random_request(self):
+        origem, destino = random.sample(list(self.nodes.keys()), 2)
+        prioridade = self._determine_priority()
+
+        return RequestState(
+            id=f"R{self.state.total_requests + 1:04d}",
+            origem=origem,
+            destino=destino,
+            passageiros=random.randint(1, 3),
+            timestamp=datetime.now(),
+            prioridade=prioridade,
+            preferencia_ambiental=random.random() < 0.30,
+            status='pending'
+        )
+
+    def calculate_requests_for_step(self):
+        req_min = self.config['requests_per_hour'] / 60
+        if self.state.is_rush_hour():
+            req_min *= self.config['rush_hour_multiplier']
+
+        p = req_min * self.config['time_step']
+        return 1 if random.random() < p else 0
+
+    def _determine_priority(self):
+        is_rush = self.state.is_rush_hour()
+        urgent = 0.08 if is_rush else 0.05
+        premium = 0.15 if is_rush else 0.10
+        r = random.random()
+
+        if r < urgent:
+            return "urgent"
+        elif r < urgent + premium:
+            return "premium"
+        return "normal"

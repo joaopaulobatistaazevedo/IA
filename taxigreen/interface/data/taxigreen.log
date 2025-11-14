@@ -1,22 +1,37 @@
-[11:50:37] ============================================================
-[11:50:37] TaxiGreen Simulation Engine v2.0
-[11:50:37] ============================================================
-[11:50:37] 
+[15:12:58] === TaxiGreen Started ===
+[15:12:58] 
 Initializing fleet: 7 vehicles
-[11:50:37] ------------------------------------------------------------
-[11:50:37]   ✓ EV01 (EV) - Node 20
-[11:50:37]   ✓ EV02 (EV) - Node 33
-[11:50:37]   ✓ EV03 (EV) - Node 3
-[11:50:37]   ✓ EV04 (EV) - Node 19
-[11:50:37]   ✓ ICE01 (ICE) - Node 17
-[11:50:37]   ✓ ICE02 (ICE) - Node 11
-[11:50:37]   ✓ ICE03 (ICE) - Node 32
-[11:50:37] ------------------------------------------------------------
-[11:50:37] 
-Starting simulation
-[11:50:37] Duration: 1.0h
-[11:50:37] Fleet: 7 vehicles
-[11:50:37] Start: 08:00
-[11:50:37] ============================================================
-
-[11:50:37] [Step 0/60] Time: 0.0h | Requests: 0/0 | Occupancy: 0.0%
+[15:12:58] ------------------------------------------------------------
+[15:12:58]   ✓ EV01 (EV) - Node 3
+[15:12:58]   ✓ EV02 (EV) - Node 3
+[15:12:58]   ✓ EV03 (EV) - Node 31
+[15:12:58]   ✓ EV04 (EV) - Node 18
+[15:12:58]   ✓ ICE01 (ICE) - Node 32
+[15:12:58]   ✓ ICE02 (ICE) - Node 7
+[15:12:58]   ✓ ICE03 (ICE) - Node 18
+[15:12:58] ------------------------------------------------------------
+[15:12:58] Starting simulation: 0.1h (60 steps)
+[15:12:58] Fleet: 7 vehicles
+[15:12:58] Algorithm: A_STAR
+[15:12:58] ------------------------------------------------------------
+[15:12:58] 
+Processing 1 requests | 7 vehicles available
+[15:12:58]   ✓ R0001 → EV04
+[15:12:58]   ✓ R0001 COMPLETED
+[15:12:58] Progress: 0.0% (0/60)
+[15:13:10] 
+Processing 1 requests | 7 vehicles available
+[15:13:10]   ✓ R0002 → EV04
+[15:13:10]   ✓ R0002 COMPLETED
+[15:13:34] 
+Processing 1 requests | 7 vehicles available
+[15:13:34]   ✓ R0003 → EV01
+[15:13:34]   ✓ R0003 COMPLETED
+[15:13:40] 
+Processing 1 requests | 7 vehicles available
+[15:13:40]   ✓ R0004 → EV02
+[15:13:40]   ✓ R0004 COMPLETED
+[15:14:05] 
+Processing 1 requests | 7 vehicles available
+[15:14:05]   ✓ R0005 → EV03
+[15:14:05]   ✓ R0005 COMPLETED

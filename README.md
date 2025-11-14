@@ -5,6 +5,19 @@ Projeto de Inteligência Artifical
 taxigreen/
 │
 ├── main.py # Ponto de entrada: executa a simulação
+|simulation/
+        |
+        │
+        ├── simulation_engine.py        # Coordena toda a simulação
+        ├── graph_loader.py             # Carrega o grafo da cidade
+        ├── fleet_manager.py            # Gestão da frota
+        ├── request_generator.py        # Geração de pedidos
+        ├── request_processor.py        # Processamento / matching
+        ├── route_executor.py           # Execução de rotas e atualização dos veículos
+        ├── maintenance_manager.py      # Manutenção / recarga / abastecimento
+        ├── state_persistence.py        # Salvar estado + métricas
+        └── report.py                   # Relatório final
+        
 ├── city_graph.py # Representação da cidade (grafo)
 ├── vehicle.py # Definição dos veículos e comportamento básico
 ├── search_algorithms.py # Implementações de Dijkstra e A\*
