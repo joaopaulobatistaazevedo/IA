@@ -48,8 +48,6 @@ def menu_principal():
             print("\n Opção inválida! Tente novamente.")
 
 
-
-
 def mostrar_mapa():
     """Abre visualização do mapa no browser"""
     print("\n===  Visualização do Mapa ===")
@@ -63,7 +61,6 @@ def ver_metricas():
     
     print("\n=== Métricas do Sistema ===")
     
-    # Tentar carregar métricas
     if not os.path.exists(METRICS_FILE):
         print(" Nenhuma simulação executada ainda.")
         print("Execute uma simulação primeiro (opção 2).")
@@ -74,7 +71,6 @@ def ver_metricas():
         with open(METRICS_FILE, 'r', encoding='utf-8') as f:
             metrics = json.load(f)
         
-        # Mostrar métricas principais
         print(f"\n{'─'*60}")
         print("MÉTRICAS OPERACIONAIS")
         print(f"{'─'*60}")
@@ -111,7 +107,6 @@ def ver_metricas():
         
         print(f"\n{'─'*60}\n")
         
-        # Perguntar se quer ver detalhes por veículo
         if input("Ver estatísticas por veículo? (s/N): ").lower() == 's':
             if os.path.exists(SIMULATION_STATE_FILE):
                 with open(SIMULATION_STATE_FILE, 'r', encoding='utf-8') as f:
@@ -129,13 +124,40 @@ def ver_metricas():
                     print(f"  KM total:   {stats.get('km_total', 0):.1f}")
                     print(f"  KM vazios:  {stats.get('km_empty', 0):.1f}")
                     print(f"  Custo:      €{stats.get('cost', 0):.2f}")
-                    print(f"  CO₂:        {stats.get('co2', 0):.0f}g")
+                    print(f"  CO2:        {stats.get('co2', 0):.0f}g")
                     print()
         
     except Exception as e:
         print(f" Erro ao carregar métricas: {e}")
     
     input("\nPressione ENTER para continuar...")
+
+
+def selecionar_algoritmo():
+    """Permite ao utilizador escolher o algoritmo de pesquisa"""
+    algoritmos = {
+        '1': ('a_star', 'A* (A-Star)'),
+        '2': ('uniformed_cost_search', 'Uniform Cost Search'),
+        '3': ('bfs', 'Breadth-First Search (BFS)'),
+        '4': ('dfs', 'Depth-First Search (DFS)')
+    }
+    
+    print("\n" + "─"*60)
+    print("ESCOLHA O ALGORITMO DE PESQUISA")
+    print("─"*60)
+    for key, (_, nome) in algoritmos.items():
+        print(f"{key}. {nome}")
+    print("─"*60)
+    
+    while True:
+        escolha = input("\nEscolha o algoritmo (1-4): ").strip()
+        
+        if escolha in algoritmos:
+            algo_id, algo_nome = algoritmos[escolha]
+            print(f"\n✓ Algoritmo selecionado: {algo_nome}")
+            return algo_id
+        else:
+            print(" Opção inválida! Escolha entre 1 e 4.")
 
 
 def executar_simulacao_automatica():
@@ -148,14 +170,20 @@ def executar_simulacao_automatica():
     # Verificar se setup foi feito
     if not os.path.exists(VEHICLES_FILE):
         print(" Erro: Execute o Setup (opção 1) primeiro!")
+        input("\nPressione ENTER para continuar...")
         return
     
     # Carregar veículos
     with open(VEHICLES_FILE, 'r', encoding='utf-8') as f:
         vehicles_data = json.load(f)
     
+    # Selecionar algoritmo ANTES da configuração
+    algoritmo = selecionar_algoritmo()
+    
     # Configuração da simulação
-    print("\nConfiguração:")
+    print("\n" + "─"*60)
+    print("CONFIGURAÇÃO DA SIMULAÇÃO")
+    print("─"*60)
     try:
         duration = float(input("Duração (horas) [2]: ") or "2")
         time_step = float(input("Passo de tempo (minutos) [0.5]: ") or "0.5")
@@ -163,22 +191,24 @@ def executar_simulacao_automatica():
         real_time_input = input("Simulação em tempo real? (s/N): ")
         real_time = real_time_input.lower() == 's'
     except ValueError:
-        print("Valores inválidos. Usando defaults.")
+        print(" Valores inválidos. Vou usar defaults.")
         duration, time_step, requests_rate, real_time = 2, 0.5, 15, False
-    
-    # Criar simulação
+
     sim = SimulationEngine(GRAPH_FILE, {
         'duration_hours': duration,
         'time_step': time_step,
         'requests_per_hour': requests_rate,
-        'auto_generate_requests': True
+        'auto_generate_requests': True,
+        'search_algorithm': algoritmo  
     })
     
     # Inicializar frota
     sim.initialize_fleet(vehicles_data)
     
     # Executar
-    print("\n Iniciando simulação...\n")
+    print("\n" + "─"*60)
+    print(" A iniciar simulação...")
+    print("─"*60 + "\n")
     try:
         sim.run(real_time=real_time)
     except KeyboardInterrupt:

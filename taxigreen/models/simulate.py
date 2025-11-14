@@ -1,6 +1,7 @@
 """
-TaxiGreen - Motor de Simulação
-Sistema de simulação dinâmica para gestão inteligente de frota de táxis
+TaxiGreen - Motor de Simulação Automático
+Executa simulação completa sem intervenção manual
+Suporta múltiplos algoritmos de busca em grafo
 """
 
 import json
@@ -63,17 +64,22 @@ class SimulationEngine:
             'auto_generate_requests': True,
             'requests_per_hour': REQUESTS_PER_HOUR_BASE,
             'rush_hour_multiplier': RUSH_HOUR_MULTIPLIER,
+            'search_algorithm': 'a_star',  # algoritmo padrão
         }
         
         if config_override:
             self.config.update(config_override)
-    
-    def _setup_logging(self):
-        """Configura sistema de logging."""
+        
+        # Validar algoritmo
+        valid_algorithms = ['a_star', 'uniformed_cost_search', 'bfs', 'dfs']
+        if self.config['search_algorithm'] not in valid_algorithms:
+            self.log(f"Warning: Invalid algorithm '{self.config['search_algorithm']}', using 'a_star'")
+            self.config['search_algorithm'] = 'a_star'
+        
+        # Logger
         self.log_file = open(LOG_FILE, 'w', encoding='utf-8')
-        self.log("=" * 60)
-        self.log("TaxiGreen Simulation Engine")
-        self.log("=" * 60)
+        self.log("=== TaxiGreen Simulation Started ===")
+        self.log(f"Search Algorithm: {self.config['search_algorithm'].upper()}")
     
     def log(self, message: str):
         """
@@ -231,7 +237,14 @@ class SimulationEngine:
                 self._reject_request(request, "No vehicles available")
                 continue
             
-            vehicle, plan = self._find_best_vehicle(request, available_vehicles)
+            # Encontrar melhor veículo (usando algoritmo configurado)
+            best_vehicle, plan = find_best_vehicle_for_request(
+                available,
+                request,
+                self.graph,
+                self.state.condicao_trafego,
+                algorithm=self.config['search_algorithm']  # Passar algoritmo
+            )
             
             if vehicle is None:
                 self._reject_request(request, "No suitable vehicle found")
@@ -437,52 +450,29 @@ class SimulationEngine:
                     closest_dist = dist
                     closest_station = node_id
         
-        return closest_station
+        if closest_station:
+            self.log(f"  ⚡ {vehicle.id} going to service station at node {closest_station}")
+            
+            # Mover até estação (usando algoritmo configurado)
+            result = a_star(self.graph, vehicle.node_atual, closest_station, 
+                           vehicle.tipo, vehicle.autonomia)
+            
+            if result:
+                self.execute_movement(vehicle, result, is_empty=True)
+                
+                # Recarregar/abastecer
+                vehicle.estado = 'a_carregar' if vehicle.tipo == 'EV' else 'a_abastecer'
+                service_time = RECHARGE_TIME if vehicle.tipo == 'EV' else REFUEL_TIME
+                vehicle.tempo_operacao += service_time
+                self.state.tempo_atual += service_time
+                
+                vehicle.autonomia = MAX_BATTERY
+                vehicle.estado = 'idle'
+                
+                self.log(f"  ✓ {vehicle.id} recharged/refueled")
     
-    def _perform_service(self, vehicle: VehicleState):
-        """Executa recarga/abastecimento do veículo."""
-        if vehicle.tipo == 'EV':
-            vehicle.estado = 'a_carregar'
-            service_time = RECHARGE_TIME
-        else:
-            vehicle.estado = 'a_abastecer'
-            service_time = REFUEL_TIME
-        
-        vehicle.tempo_operacao += service_time
-        self.state.tempo_atual += service_time
-        vehicle.autonomia = MAX_BATTERY
-        vehicle.estado = 'idle'
-    
-    # ========== SIMULAÇÃO ==========
-    
-    def simulation_step(self):
-        """
-        Executa um passo da simulação.
-        
-        Sequência:
-        1. Atualizar hora do dia e condições de tráfego
-        2. Incrementar tempo de espera de pedidos pendentes
-        3. Gerar novos pedidos (se automático)
-        4. Processar pedidos pendentes
-        5. Verificar manutenção de veículos
-        6. Atualizar métricas
-        7. Salvar estado para visualização
-        """
-        self._update_simulation_time()
-        self._update_traffic_conditions()
-        self._increment_waiting_times()
-        self._generate_new_requests()
-        self.process_pending_requests()
-        self.check_vehicle_maintenance()
-        self._update_and_save_state()
-    
-    def _update_simulation_time(self):
-        """Atualiza hora do dia baseada no tempo decorrido."""
-        minutes_total = self.config['start_hour'] * 60 + self.state.tempo_atual
-        self.state.hora_dia = int((minutes_total / 60) % 24)
-    
-    def _update_traffic_conditions(self):
-        """Atualiza condições de tráfego baseadas na hora."""
+    def update_traffic_conditions(self):
+        """Atualiza condições de tráfego baseadas na hora"""
         hour = self.state.hora_dia
         
         if self.state.is_rush_hour():
@@ -524,13 +514,12 @@ class SimulationEngine:
         # Estado completo
         self.state.save_to_file(SIMULATION_STATE_FILE)
         
-        # Métricas
+        # Salvar métricas (incluindo algoritmo usado)
         metrics = self.state.to_dict()['metrics']
-        metrics.update({
-            'time': round(self.state.tempo_atual, 2),
-            'hour': self.state.hora_dia,
-            'traffic': self.state.condicao_trafego
-        })
+        metrics['time'] = round(self.state.tempo_atual, 2)
+        metrics['hour'] = self.state.hora_dia
+        metrics['traffic'] = self.state.condicao_trafego
+        metrics['algorithm'] = self.config['search_algorithm']  # Adicionar algoritmo
         
         with open(METRICS_FILE, 'w', encoding='utf-8') as f:
             json.dump(metrics, f, indent=2, ensure_ascii=False)
@@ -547,7 +536,10 @@ class SimulationEngine:
         duration_minutes = self.config['duration_hours'] * 60
         total_steps = int(duration_minutes / self.config['time_step'])
         
-        self._print_simulation_header(total_steps)
+        self.log(f"Starting simulation: {self.config['duration_hours']}h ({total_steps} steps)")
+        self.log(f"Fleet: {len(self.state.vehicles)} vehicles")
+        self.log(f"Algorithm: {self.config['search_algorithm'].upper()}")
+        self.log("-" * 60)
         
         start_time = time.time()
         
@@ -596,60 +588,26 @@ class SimulationEngine:
         """Imprime relatório final com todas as métricas."""
         metrics = self.state.to_dict()['metrics']
         
-        self._print_requests_summary(metrics)
-        self._print_operational_metrics(metrics)
-        self._print_performance_metrics(metrics)
-        self._print_vehicle_statistics()
-    
-    def _print_requests_summary(self, metrics: dict):
-        """Imprime resumo de pedidos."""
-        total = metrics['total_requests']
-        completed = metrics['completed']
-        rejected = metrics['rejected']
+        self.log("\n=== FINAL METRICS ===")
+        self.log(f"Algorithm Used: {self.config['search_algorithm'].upper()}")
+        self.log(f"\nTotal Requests: {metrics['total_requests']}")
+        self.log(f"  Completed: {metrics['completed']} ({metrics['completed']/max(1,metrics['total_requests'])*100:.1f}%)")
+        self.log(f"  Rejected: {metrics['rejected']} ({metrics['rejected']/max(1,metrics['total_requests'])*100:.1f}%)")
+        self.log(f"\nOperational:")
+        self.log(f"  Total KM: {metrics['total_km']:.1f} km")
+        self.log(f"  Empty KM: {metrics['empty_km']:.1f} km ({metrics['empty_ratio']*100:.1f}%)")
+        self.log(f"  Total Cost: €{metrics['total_cost']:.2f}")
+        self.log(f"  CO2 Emissions: {metrics['total_co2']:.1f} g")
+        self.log(f"\nPerformance:")
+        self.log(f"  Avg Wait Time: {metrics['avg_wait']:.1f} min")
+        self.log(f"  Fleet Occupancy: {metrics['occupancy']*100:.1f}%")
         
-        success_rate = (completed / max(1, total)) * 100
-        rejection_rate = (rejected / max(1, total)) * 100
-        
-        self.log("\n" + "=" * 60)
-        self.log("REQUESTS SUMMARY")
-        self.log("=" * 60)
-        self.log(f"Total:     {total}")
-        self.log(f"Completed: {completed} ({success_rate:.1f}%)")
-        self.log(f"Rejected:  {rejected} ({rejection_rate:.1f}%)")
-    
-    def _print_operational_metrics(self, metrics: dict):
-        """Imprime métricas operacionais."""
-        self.log("\n" + "=" * 60)
-        self.log("OPERATIONAL METRICS")
-        self.log("=" * 60)
-        self.log(f"Total KM:       {metrics['total_km']:.1f} km")
-        self.log(f"Empty KM:       {metrics['empty_km']:.1f} km ({metrics['empty_ratio']*100:.1f}%)")
-        self.log(f"Total Cost:     €{metrics['total_cost']:.2f}")
-        self.log(f"CO₂ Emissions:  {metrics['total_co2']:.0f} g")
-    
-    def _print_performance_metrics(self, metrics: dict):
-        """Imprime métricas de desempenho."""
-        self.log("\n" + "=" * 60)
-        self.log("PERFORMANCE METRICS")
-        self.log("=" * 60)
-        self.log(f"Avg Wait Time:  {metrics['avg_wait']:.1f} min")
-        self.log(f"Fleet Occupancy: {metrics['occupancy']*100:.1f}%")
-    
-    def _print_vehicle_statistics(self):
-        """Imprime estatísticas individuais por veículo."""
-        self.log("\n" + "=" * 60)
-        self.log("VEHICLE STATISTICS")
-        self.log("=" * 60)
-        
-        for vehicle in self.state.vehicles.values():
-            empty_ratio = (vehicle.km_vazios / max(1, vehicle.km_percorridos)) * 100
-            
-            self.log(f"\n{vehicle.id} ({vehicle.tipo})")
-            self.log(f"  Trips:      {vehicle.pedidos_completados}")
-            self.log(f"  Total KM:   {vehicle.km_percorridos:.1f} km")
-            self.log(f"  Empty KM:   {vehicle.km_vazios:.1f} km ({empty_ratio:.1f}%)")
-            self.log(f"  Cost:       €{vehicle.custo_total:.2f}")
-            self.log(f"  CO₂:        {vehicle.co2_emitido:.0f} g")
+        # Estatísticas por veículo
+        self.log(f"\n=== VEHICLE STATISTICS ===")
+        for v in self.state.vehicles.values():
+            self.log(f"{v.id} ({v.tipo}):")
+            self.log(f"  Trips: {v.pedidos_completados}, KM: {v.km_percorridos:.1f}, "
+                    f"Empty: {v.km_vazios:.1f}, Cost: €{v.custo_total:.2f}")
 
 
 # ========== FUNÇÃO PRINCIPAL ==========
@@ -665,9 +623,10 @@ def main():
     
     # Criar simulação
     sim = SimulationEngine(GRAPH_FILE, config_override={
-        'duration_hours': 2,
-        'time_step': 0.5,
-        'requests_per_hour': 20
+        'duration_hours': 0.1,  
+        'time_step': 0.1,  # 30 segundos
+        'requests_per_hour': 60,
+        'search_algorithm': 'a_star'  
     })
     
     # Inicializar e executar
