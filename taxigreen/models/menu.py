@@ -162,7 +162,7 @@ def selecionar_algoritmo():
 
 def executar_simulacao_automatica():
     """Executa simulação automática com motor de IA"""
-    from models.simulation.engine import SimulationEngine
+    from models.simulation.simulation_engine import SimulationEngine
     from models.config import GRAPH_FILE, VEHICLES_FILE
     
     print("\n=== Simulação Automática ===")

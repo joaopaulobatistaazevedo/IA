@@ -1,6 +1,6 @@
 {
-  "total_requests": 0,
-  "completed": 0,
+  "total_requests": 5,
+  "completed": 5,
   "rejected": 0,
   "total_km": 0.0,
   "empty_km": 0.0,
@@ -8,8 +8,5 @@
   "total_cost": 0.0,
   "total_co2": 0.0,
   "avg_wait": 0.0,
-  "occupancy": 0.0,
-  "time": 0.0,
-  "hour": 8,
-  "traffic": "congestionado"
+  "occupancy": 0.0
 }
