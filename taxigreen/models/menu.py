@@ -139,7 +139,8 @@ def selecionar_algoritmo():
         '1': ('a_star', 'A* (A-Star)'),
         '2': ('uniformed_cost_search', 'Uniform Cost Search'),
         '3': ('bfs', 'Breadth-First Search (BFS)'),
-        '4': ('dfs', 'Depth-First Search (DFS)')
+        '4': ('dfs', 'Depth-First Search (DFS)'),
+        '5': ('greedy_best_first', 'Greedy Best First'),
     }
     
     print("\n" + "─"*60)
@@ -150,14 +151,14 @@ def selecionar_algoritmo():
     print("─"*60)
     
     while True:
-        escolha = input("\nEscolha o algoritmo (1-4): ").strip()
+        escolha = input("\nEscolha o algoritmo (1-5): ").strip()
         
         if escolha in algoritmos:
             algo_id, algo_nome = algoritmos[escolha]
             print(f"\n✓ Algoritmo selecionado: {algo_nome}")
             return algo_id
         else:
-            print(" Opção inválida! Escolha entre 1 e 4.")
+            print(" Opção inválida! Escolha entre 1 e 5.")
 
 
 def executar_simulacao_automatica():
