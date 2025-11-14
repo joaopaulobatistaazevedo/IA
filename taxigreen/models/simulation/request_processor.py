@@ -33,6 +33,27 @@ class RequestProcessor:
             if vehicle is None:
                 self.reject(req, "No suitable vehicle")
                 continue
+            coords_plan = []
+            for node_id in plan:
+                node = self.graph.nodes.get(node_id)  # ajustar conforme estrutura do graph
+                if node:
+                    coords_plan.append({'lat': node.lat, 'lon': node.lon})
+
+            vehicle.route = coords_plan  # guarda rota para frontend
+            vehicle.pedido_atribuido = req.id
+            vehicle.estado = 'em_rota'
+            req.status = 'assigned'
+            req.assigned_vehicle = vehicle.id
+
+            # Atualizar rota "destacada" global (frontend pede /data/path.json sem params)
+            self.state.active_path = coords_plan
+
+            # Persistir estado (opcional / recomendado)
+            try:
+                from simulation.state_persistence import StatePersistence
+                StatePersistence(self.state).save()
+            except Exception as e:
+                self.log(f"Warning: erro ao salvar estado após atribuição: {e}")
 
             yield req, vehicle, plan  # devolve para o route executor
             available.remove(vehicle)

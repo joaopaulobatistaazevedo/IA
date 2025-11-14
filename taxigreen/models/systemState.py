@@ -19,6 +19,7 @@ class SystemState:
     tempo_atual: float = 0.0  # minutos desde início da simulação
     hora_dia: int = 8  # hora do dia (0-23)
     condicao_trafego: str = 'moderado'
+    active_path: List[Dict[str, float]] = field(default_factory=list)
     
     # Métricas agregadas
     total_requests: int = 0
@@ -71,6 +72,7 @@ class SystemState:
             'traffic': self.condicao_trafego,
             'vehicles': [v.to_dict() for v in self.vehicles.values()],
             'requests': [r.to_dict() for r in self.requests.values()],
+            'active_path': self.active_path,
             'metrics': {
                 'total_requests': self.total_requests,
                 'completed': self.completed_requests,

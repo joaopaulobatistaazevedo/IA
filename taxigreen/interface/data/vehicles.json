@@ -2,107 +2,184 @@
   {
     "id": "EV01",
     "type": "EV",
-    "lat": 41.548,
-    "lon": -8.438,
-    "battery": 76.9,
-    "node": 23,
+    "lat": 41.5454,
+    "lon": -8.426,
+    "battery": 73.2,
+    "node": 2,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.559,
+        "lon": -8.425
+      },
+      {
+        "lat": 41.555,
+        "lon": -8.435
+      },
+      {
+        "lat": 41.551,
+        "lon": -8.431
+      },
+      {
+        "lat": 41.5454,
+        "lon": -8.426
+      }
+    ],
     "stats": {
-      "km_total": 32.0,
-      "km_empty": 10.0,
-      "requests": 7,
-      "cost": 3.14,
+      "km_total": 16.0,
+      "km_empty": 4.0,
+      "requests": 4,
+      "cost": 1.54,
       "co2": 0.0
     }
   },
   {
     "id": "EV02",
     "type": "EV",
-    "lat": 41.558,
-    "lon": -8.402,
-    "battery": 33.29999999999998,
-    "node": 9,
+    "lat": 41.5607,
+    "lon": -8.3989,
+    "battery": 59.80000000000001,
+    "node": 7,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.565,
+        "lon": -8.405
+      },
+      {
+        "lat": 41.558,
+        "lon": -8.402
+      },
+      {
+        "lat": 41.5607,
+        "lon": -8.3989
+      }
+    ],
     "stats": {
-      "km_total": 6.0,
-      "km_empty": 2.0,
-      "requests": 2,
-      "cost": 0.54,
+      "km_total": 16.0,
+      "km_empty": 3.0,
+      "requests": 3,
+      "cost": 1.27,
       "co2": 0.0
     }
   },
   {
     "id": "EV03",
     "type": "EV",
-    "lat": 41.558,
-    "lon": -8.402,
-    "battery": 41.10000000000001,
-    "node": 9,
+    "lat": 41.5498,
+    "lon": -8.4079,
+    "battery": 33.69999999999998,
+    "node": 28,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.539,
+        "lon": -8.432
+      },
+      {
+        "lat": 41.543,
+        "lon": -8.428
+      },
+      {
+        "lat": 41.542,
+        "lon": -8.418
+      },
+      {
+        "lat": 41.5539,
+        "lon": -8.4085
+      },
+      {
+        "lat": 41.5498,
+        "lon": -8.4079
+      }
+    ],
     "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
+      "km_total": 17.0,
+      "km_empty": 4.0,
+      "requests": 4,
+      "cost": 1.36,
       "co2": 0.0
     }
   },
   {
     "id": "EV04",
     "type": "EV",
-    "lat": 41.552,
-    "lon": -8.44,
-    "battery": 40.000000000000014,
-    "node": 22,
+    "lat": 41.5505,
+    "lon": -8.4266,
+    "battery": 54.0,
+    "node": 1,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.548,
+        "lon": -8.438
+      },
+      {
+        "lat": 41.552,
+        "lon": -8.44
+      },
+      {
+        "lat": 41.555,
+        "lon": -8.435
+      },
+      {
+        "lat": 41.551,
+        "lon": -8.431
+      },
+      {
+        "lat": 41.5505,
+        "lon": -8.4266
+      }
+    ],
     "stats": {
-      "km_total": 18.0,
-      "km_empty": 7.0,
-      "requests": 3,
-      "cost": 1.68,
+      "km_total": 8.0,
+      "km_empty": 4.0,
+      "requests": 2,
+      "cost": 0.91,
       "co2": 0.0
     }
   },
   {
     "id": "ICE01",
     "type": "ICE",
-    "lat": 41.5767,
-    "lon": -8.4074,
+    "lat": 41.548,
+    "lon": -8.405,
     "battery": null,
-    "node": 32,
+    "node": 19,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.5495,
+        "lon": -8.4198
+      },
+      {
+        "lat": 41.5475,
+        "lon": -8.422
+      },
+      {
+        "lat": 41.545,
+        "lon": -8.41
+      },
+      {
+        "lat": 41.548,
+        "lon": -8.405
+      }
+    ],
     "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
+      "km_total": 3.0,
+      "km_empty": 1.0,
+      "requests": 1,
+      "cost": 0.65,
+      "co2": 360.0
     }
   },
   {
     "id": "ICE02",
-    "type": "ICE",
-    "lat": 41.568,
-    "lon": -8.412,
-    "battery": null,
-    "node": 13,
-    "state": "idle",
-    "passengers": 0,
-    "stats": {
-      "km_total": 14.0,
-      "km_empty": 3.0,
-      "requests": 2,
-      "cost": 2.47,
-      "co2": 1680.0
-    }
-  },
-  {
-    "id": "ICE03",
     "type": "ICE",
     "lat": 41.562,
     "lon": -8.418,
@@ -110,12 +187,65 @@
     "node": 14,
     "state": "idle",
     "passengers": 0,
+    "route": [
+      {
+        "lat": 41.538,
+        "lon": -8.414
+      },
+      {
+        "lat": 41.542,
+        "lon": -8.418
+      },
+      {
+        "lat": 41.5539,
+        "lon": -8.4085
+      },
+      {
+        "lat": 41.556,
+        "lon": -8.42
+      },
+      {
+        "lat": 41.562,
+        "lon": -8.418
+      }
+    ],
     "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
+      "km_total": 4.0,
+      "km_empty": 1.0,
+      "requests": 1,
+      "cost": 0.77,
+      "co2": 480.0
+    }
+  },
+  {
+    "id": "ICE03",
+    "type": "ICE",
+    "lat": 41.5505,
+    "lon": -8.4266,
+    "battery": null,
+    "node": 1,
+    "state": "idle",
+    "passengers": 0,
+    "route": [
+      {
+        "lat": 41.555,
+        "lon": -8.435
+      },
+      {
+        "lat": 41.551,
+        "lon": -8.431
+      },
+      {
+        "lat": 41.5505,
+        "lon": -8.4266
+      }
+    ],
+    "stats": {
+      "km_total": 2.0,
+      "km_empty": 1.0,
+      "requests": 1,
+      "cost": 0.68,
+      "co2": 240.0
     }
   }
 ]

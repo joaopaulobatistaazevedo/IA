@@ -54,6 +54,29 @@ class RouteExecutor:
         
         # FASE 2: LEVAR AO DESTINO
         to_dest = plan['to_dest']
+        full_node_path = []
+        if to_pickup.path:
+            full_node_path.extend(to_pickup.path)
+        if to_dest.path:
+            if full_node_path and full_node_path[-1] == to_dest.path[0]:
+                # evitar duplicação do nodo de pickup
+                full_node_path.extend(to_dest.path[1:])
+            else:
+                full_node_path.extend(to_dest.path)
+
+        # Converter nodos para coordenadas {lat, lon}
+        coords_path = []
+        for node_id in full_node_path:
+            node = self.nodes.get(node_id, {})
+            lat = node.get('lat')
+            lon = node.get('lon')
+            if lat is not None and lon is not None:
+                coords_path.append({'lat': lat, 'lon': lon})
+
+        # Atribuir rota ao veículo e ao estado global (frontend irá ler estes ficheiros)
+        vehicle.route = coords_path
+        # Guarda também na state para ser persistido como path.json
+        self.state.active_path = coords_path
         
         self.log("PASSAGEIRO A BORDO")
         

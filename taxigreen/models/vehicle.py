@@ -3,9 +3,8 @@ TaxiGreen - Representação do Estado do Sistema
 Define a estrutura completa do estado para procura
 """
 
-from dataclasses import dataclass
-from typing import Optional
-
+from dataclasses import dataclass,field
+from typing import List, Dict,Optional
 
 @dataclass
 class VehicleState:
@@ -21,6 +20,7 @@ class VehicleState:
     estado: str = 'idle'  # idle, em_rota, com_passageiro, a_carregar
     destino: Optional[int] = None
     pedido_atribuido: Optional[str] = None
+    route: List[Dict[str, float]] = field(default_factory=list)  # -> lista de { 'lat':..., 'lon':... }
     
     # Estatísticas
     km_percorridos: float = 0.0
@@ -48,6 +48,7 @@ class VehicleState:
             'node': self.node_atual,
             'state': self.estado,
             'passengers': self.passageiros_atuais,
+            'route': self.route,
             'stats': {
                 'km_total': round(self.km_percorridos, 2),
                 'km_empty': round(self.km_vazios, 2),
