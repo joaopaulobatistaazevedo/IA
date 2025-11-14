@@ -12,7 +12,7 @@ VELOCIDADE_MEDIA = 40.0  # km/h
 
 # Tempos de reabastecimento
 RECHARGE_TIME = 15.0  # minutos para recarga completa
-REFUEL_TIME = 5.0     # minutos para abastecimento
+REFUEL_TIME = 5.0     # minutos para abastecimento NAO USADO
 
 # Limites de autonomia para decisões automáticas
 BATTERY_LOW_THRESHOLD = 25.0  # % - procurar recarga
@@ -36,8 +36,8 @@ PESO_AMBIENTAL = 0.2
 PESO_SATISFACAO = 0.1
 
 # ===== PARÂMETROS DE SIMULAÇÃO =====
-SIMULATION_SPEED = 1.0  # 1.0 = tempo real, 2.0 = 2x mais rápido
-REQUESTS_PER_HOUR_BASE = 10  # pedidos base por hora
+SIMULATION_SPEED = 4.0  # 1.0 = tempo real, 2.0 = 2x mais rápido
+REQUESTS_PER_HOUR_BASE = 20  # pedidos base por hora
 RUSH_HOUR_MULTIPLIER = 2.5   # multiplicador em hora de ponta
 
 # Horários de ponta (formato 24h)
@@ -47,7 +47,7 @@ RUSH_HOURS = [
     (17, 20)  # fim do dia
 ]
 
-# Distribuição geográfica de pedidos (por zona)
+# Distribuição geográfica de pedidos (por zona) NAO USADO
 ZONE_DEMAND_WEIGHTS = {
     'centro': 0.4,
     'universidade': 0.25,
@@ -60,7 +60,7 @@ ZONE_DEMAND_WEIGHTS = {
 CO2_EV = 0  # considerando electricidade verde
 CO2_ICE = 120
 
-# Condições de tráfego por hora (multiplicador de tempo)
+# Condições de tráfego por hora (multiplicador de tempo) NAO USADO
 TRAFFIC_CONDITIONS = {
     'livre': 1.0,
     'moderado': 1.3,
@@ -68,7 +68,7 @@ TRAFFIC_CONDITIONS = {
     'muito_congestionado': 2.5
 }
 
-# ===== MÉTRICAS DE AVALIAÇÃO =====
+# ===== MÉTRICAS DE AVALIAÇÃO ===== NAO USADO
 MAX_WAITING_TIME = 15.0  # minutos - tempo máximo aceitável
 TARGET_OCCUPANCY_RATE = 0.75  # 75% - taxa de ocupação ideal
 MAX_EMPTY_KM_RATIO = 0.3  # 30% - máximo de km vazios
