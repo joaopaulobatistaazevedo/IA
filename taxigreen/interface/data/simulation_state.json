@@ -1,22 +1,22 @@
 {
-  "time": 21.58,
+  "time": 0.0,
   "hour": 8,
   "traffic": "congestionado",
   "vehicles": [
     {
       "id": "EV01",
       "type": "EV",
-      "lat": 41.5547,
-      "lon": -8.406,
-      "battery": 79.30000000000003,
-      "node": 30,
+      "lat": 41.545,
+      "lon": -8.41,
+      "battery": 76.40000000000003,
+      "node": 20,
       "state": "idle",
       "passengers": 0,
       "stats": {
-        "km_total": 11.0,
-        "km_empty": 1.0,
-        "requests": 2,
-        "cost": 0.6,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
@@ -30,20 +30,20 @@
       "state": "idle",
       "passengers": 0,
       "stats": {
-        "km_total": 5.0,
+        "km_total": 0.0,
         "km_empty": 0.0,
-        "requests": 1,
-        "cost": 0.31,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
     {
       "id": "EV03",
       "type": "EV",
-      "lat": 41.5539,
-      "lon": -8.4085,
-      "battery": 45.0,
-      "node": 10,
+      "lat": 41.551,
+      "lon": -8.431,
+      "battery": 35.2,
+      "node": 3,
       "state": "idle",
       "passengers": 0,
       "stats": {
@@ -57,17 +57,17 @@
     {
       "id": "EV04",
       "type": "EV",
-      "lat": 41.5498,
-      "lon": -8.4079,
-      "battery": 57.7,
-      "node": 28,
+      "lat": 41.548,
+      "lon": -8.405,
+      "battery": 54.6,
+      "node": 19,
       "state": "idle",
       "passengers": 0,
       "stats": {
-        "km_total": 4.0,
-        "km_empty": 1.0,
-        "requests": 1,
-        "cost": 0.28,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
@@ -81,11 +81,11 @@
       "state": "idle",
       "passengers": 0,
       "stats": {
-        "km_total": 4.0,
+        "km_total": 0.0,
         "km_empty": 0.0,
-        "requests": 1,
-        "cost": 0.75,
-        "co2": 480.0
+        "requests": 0,
+        "cost": 0.0,
+        "co2": 0.0
       }
     },
     {
@@ -108,10 +108,10 @@
     {
       "id": "ICE03",
       "type": "ICE",
-      "lat": 41.555,
-      "lon": -8.435,
+      "lat": 41.5767,
+      "lon": -8.4074,
       "battery": null,
-      "node": 21,
+      "node": 32,
       "state": "idle",
       "passengers": 0,
       "stats": {
@@ -123,77 +123,16 @@
       }
     }
   ],
-  "requests": [
-    {
-      "id": "R0001",
-      "pickup": 1,
-      "dropoff": 7,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0002",
-      "pickup": 5,
-      "dropoff": 17,
-      "passengers": 1,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "ICE01"
-    },
-    {
-      "id": "R0003",
-      "pickup": 4,
-      "dropoff": 28,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV04"
-    },
-    {
-      "id": "R0004",
-      "pickup": 26,
-      "dropoff": 30,
-      "passengers": 1,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0005",
-      "pickup": 7,
-      "dropoff": 33,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": true,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV02"
-    }
-  ],
+  "requests": [],
   "metrics": {
-    "total_requests": 5,
-    "completed": 5,
+    "total_requests": 0,
+    "completed": 0,
     "rejected": 0,
-    "total_km": 24.0,
-    "empty_km": 2.0,
-    "empty_ratio": 0.083,
-    "total_cost": 1.94,
-    "total_co2": 480.0,
+    "total_km": 0.0,
+    "empty_km": 0.0,
+    "empty_ratio": 0,
+    "total_cost": 0.0,
+    "total_co2": 0.0,
     "avg_wait": 0.0,
     "occupancy": 0.0
   }

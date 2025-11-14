@@ -3,7 +3,7 @@ import os
 import json
 import webbrowser
 
-from interface.server import iniciar_servidor_http, abrir_mapa
+from interface.server import abrir_mapa
 from models.fleet import adicionar_veiculo, listar_veiculos
 from models.setup_inicial import setup
 
@@ -161,7 +161,8 @@ def selecionar_algoritmo():
 
 
 def executar_simulacao_automatica():
-    from models.simulate import SimulationEngine
+    """Executa simulação automática com motor de IA"""
+    from models.simulation.engine import SimulationEngine
     from models.config import GRAPH_FILE, VEHICLES_FILE
     
     print("\n=== Simulação Automática ===")
