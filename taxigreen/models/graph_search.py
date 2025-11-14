@@ -391,8 +391,16 @@ def find_best_vehicle_for_request(
         
         # Calcular score multi-critério
         total_cost = to_pickup.cost + to_dest.cost
-        total_time = to_pickup.time + to_dest.time
+
+        if current_traffic == 'congestionado':
+            total_time = (to_pickup.time + to_dest.time) * 1.5
+        elif current_traffic == 'moderado':
+            total_time = (to_pickup.time + to_dest.time) * 1.25
+        else:
+            total_time = to_pickup.time + to_dest.time
+
         empty_km = to_pickup.distance
+
         
         # Preferência ambiental
         env_score = 0.0
