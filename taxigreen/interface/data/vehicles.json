@@ -2,17 +2,17 @@
   {
     "id": "EV01",
     "type": "EV",
-    "lat": 41.5547,
-    "lon": -8.406,
-    "battery": 79.30000000000003,
-    "node": 30,
+    "lat": 41.545,
+    "lon": -8.41,
+    "battery": 76.40000000000003,
+    "node": 20,
     "state": "idle",
     "passengers": 0,
     "stats": {
-      "km_total": 11.0,
-      "km_empty": 1.0,
-      "requests": 2,
-      "cost": 0.6,
+      "km_total": 0.0,
+      "km_empty": 0.0,
+      "requests": 0,
+      "cost": 0.0,
       "co2": 0.0
     }
   },
@@ -26,20 +26,20 @@
     "state": "idle",
     "passengers": 0,
     "stats": {
-      "km_total": 5.0,
+      "km_total": 0.0,
       "km_empty": 0.0,
-      "requests": 1,
-      "cost": 0.31,
+      "requests": 0,
+      "cost": 0.0,
       "co2": 0.0
     }
   },
   {
     "id": "EV03",
     "type": "EV",
-    "lat": 41.5539,
-    "lon": -8.4085,
-    "battery": 45.0,
-    "node": 10,
+    "lat": 41.551,
+    "lon": -8.431,
+    "battery": 35.2,
+    "node": 3,
     "state": "idle",
     "passengers": 0,
     "stats": {
@@ -53,17 +53,17 @@
   {
     "id": "EV04",
     "type": "EV",
-    "lat": 41.5498,
-    "lon": -8.4079,
-    "battery": 57.7,
-    "node": 28,
+    "lat": 41.548,
+    "lon": -8.405,
+    "battery": 54.6,
+    "node": 19,
     "state": "idle",
     "passengers": 0,
     "stats": {
-      "km_total": 4.0,
-      "km_empty": 1.0,
-      "requests": 1,
-      "cost": 0.28,
+      "km_total": 0.0,
+      "km_empty": 0.0,
+      "requests": 0,
+      "cost": 0.0,
       "co2": 0.0
     }
   },
@@ -77,11 +77,11 @@
     "state": "idle",
     "passengers": 0,
     "stats": {
-      "km_total": 4.0,
+      "km_total": 0.0,
       "km_empty": 0.0,
-      "requests": 1,
-      "cost": 0.75,
-      "co2": 480.0
+      "requests": 0,
+      "cost": 0.0,
+      "co2": 0.0
     }
   },
   {
@@ -104,10 +104,10 @@
   {
     "id": "ICE03",
     "type": "ICE",
-    "lat": 41.555,
-    "lon": -8.435,
+    "lat": 41.5767,
+    "lon": -8.4074,
     "battery": null,
-    "node": 21,
+    "node": 32,
     "state": "idle",
     "passengers": 0,
     "stats": {
