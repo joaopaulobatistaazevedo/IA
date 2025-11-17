@@ -336,7 +336,6 @@ def find_best_vehicle_for_request(
     vehicles: List[VehicleState],
     request: RequestState,
     graph: Graph,
-    current_traffic: str = 'moderado',
     algorithm: str = 'a_star' 
 ) -> Tuple[Optional[VehicleState], Optional[dict]]:
 
