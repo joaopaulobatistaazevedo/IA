@@ -347,7 +347,6 @@ def find_best_vehicle_for_request(
         'bfs': bfs,
         'dfs': dfs
     }
-
     search_func = search_functions.get(algorithm, a_star)
     
     best_vehicle = None
@@ -361,7 +360,6 @@ def find_best_vehicle_for_request(
         if vehicle.estado not in ['idle', 'em_rota']:
             continue
         
-        # Verificar capacidade
         if vehicle.capacidade < request.passageiros:
             continue
         
@@ -377,6 +375,10 @@ def find_best_vehicle_for_request(
         if not to_pickup:
             continue
         
+        # ← NOVO: Verificar tempo máximo de espera do cliente
+        if to_pickup.time > request.tempo_max_espera:
+            continue  # Cliente não vai esperar tanto tempo
+        
         to_dest = search_func(
             graph,
             request.origem,
@@ -391,21 +393,20 @@ def find_best_vehicle_for_request(
         
         # Calcular score multi-critério
         total_cost = to_pickup.cost + to_dest.cost
-
-        if current_traffic == 'congestionado':
-            total_time = (to_pickup.time + to_dest.time) * 1.5
-        elif current_traffic == 'moderado':
-            total_time = (to_pickup.time + to_dest.time) * 1.25
-        else:
-            total_time = to_pickup.time + to_dest.time
-
-        empty_km = to_pickup.distance
-
         
-        # Preferência ambiental
+        # ← CORRIGIDO: Remover multiplicador duplicado de tráfego
+        # O tráfego já está aplicado nos edges durante A*/UCS
+        total_time = to_pickup.time + to_dest.time  # já inclui tráfego
+        
+        empty_km = to_pickup.distance
+        
+        # Preferência ambiental do cliente
         env_score = 0.0
-        if request.preferencia_ambiental and vehicle.tipo == 'ICE':
-            env_score = 50.0  # penalizar ICE para pedidos eco
+        if request.preferencia_ambiental:
+            if vehicle.tipo == 'ICE':
+                env_score = 50.0  # Cliente prefere EV, penalizar ICE
+            else:  # EV
+                env_score = -10.0  # Bonificar por atender preferência
         
         # Score ponderado
         score = (
