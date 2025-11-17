@@ -43,3 +43,10 @@ class MaintenanceManager:
                     best_dist = d
                     best = nid
         return best
+    
+    def precisa_recarga(self, vehicle) -> bool:
+        from config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
+        if vehicle.tipo == 'EV':
+            return vehicle.autonomia < BATTERY_LOW_THRESHOLD
+        else:
+            return vehicle.autonomia < FUEL_LOW_THRESHOLD

@@ -91,3 +91,17 @@ class SystemState:
         """Guarda estado em ficheiro JSON"""
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(self.to_dict(), f, indent=2, ensure_ascii=False)
+    
+    def get_traffic_multiplier(self) -> float:
+        """Retorna multiplicador de tráfego baseado na hora do dia"""
+        from config import TRAFFIC_MULTIPLIER_NORMAL, TRAFFIC_MULTIPLIER_RUSH, TRAFFIC_MULTIPLIER_PEAK_RUSH
+    
+        if not self.is_rush_hour():
+            return TRAFFIC_MULTIPLIER_NORMAL
+    
+        # Horas de pico dentro das rush hours
+        peak_hours = [8, 13, 18]
+        if self.hora_dia in peak_hours:
+            return TRAFFIC_MULTIPLIER_PEAK_RUSH
+    
+        return TRAFFIC_MULTIPLIER_RUSH

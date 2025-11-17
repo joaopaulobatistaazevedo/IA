@@ -82,3 +82,8 @@ SIMULATION_STATE_FILE = os.path.join(DATA_DIR, "simulation_state.json")
 # ===== LOGGING =====
 LOG_LEVEL = "INFO"  # DEBUG, INFO, WARNING, ERROR
 LOG_FILE = os.path.join(DATA_DIR, "taxigreen.log")
+
+# Condições de tráfego por hora do dia (multiplicador adicional em rush hours)
+TRAFFIC_MULTIPLIER_NORMAL = 1.0      # fora de rush hour
+TRAFFIC_MULTIPLIER_RUSH = 1.5        # durante rush hour
+TRAFFIC_MULTIPLIER_PEAK_RUSH = 1.8   # pico de rush hour (8h, 13h, 18h)

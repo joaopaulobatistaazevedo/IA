@@ -57,6 +57,18 @@ class SimulationEngine:
         self.fleet.initialize_fleet(vehicles_data)
 
     def simulation_step(self):
+        # Atualizar tempo e condição de tráfego
+        self.state.tempo_atual += self.config['time_step']
+        self.state.hora_dia = 8 + int(self.state.tempo_atual / 60) % 24
+
+        # Atualizar condição de tráfego baseado na hora
+        if self.state.is_rush_hour():
+            if self.state.hora_dia in [8, 13, 18]:
+                self.state.condicao_trafego = 'muito_congestionado'
+            else:
+                self.state.condicao_trafego = 'congestionado'
+        else:
+            self.state.condicao_trafego = 'moderado'
 
         # gerar pedidos
         n = self.generator.calculate_requests_for_step()
@@ -80,38 +92,37 @@ class SimulationEngine:
     def run(self, real_time: bool = False):
         """
         Executa a simulação completa.
-    
+
         Args:
             real_time: se True, simula em tempo real (com delays)
         """
         duration_minutes = self.config['duration_hours'] * 60
         total_steps = int(duration_minutes / self.config['time_step'])
-    
+
         self.log(f"Starting simulation: {self.config['duration_hours']}h ({total_steps} steps)")
         self.log(f"Fleet: {len(self.state.vehicles)} vehicles")
         self.log(f"Algorithm: {self.config['search_algorithm'].upper()}")
         self.log("-" * 60)
-    
+
         start_time = time.time()
-    
+
         for step in range(total_steps):
             self.simulation_step()
-    
+
             # imprimir progresso
             if step % 30 == 0:
                 self._print_progress(step, total_steps)
-    
+
             # simulação em tempo real
             if real_time:
                 # cada step equivale a time_step minutos → convertemos para segundos
                 time.sleep(self.config['time_step'] * 60 / SIMULATION_SPEED)
-    
+
         elapsed = time.time() - start_time
         self._print_simulation_footer(elapsed)
-    
+
         self.report.final_report()
         self.log_file.close()
-    
 
     def _print_progress(self, step, total_steps):
         percent = (step / total_steps) * 100
