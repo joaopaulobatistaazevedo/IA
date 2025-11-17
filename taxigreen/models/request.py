@@ -12,6 +12,7 @@ class RequestState:
     timestamp: datetime
     prioridade: str = 'normal'  # normal, premium, urgent
     preferencia_ambiental: bool = False
+    tempo_max_espera: float = 15.0  # ← NOVO: minutos que o cliente está disposto a esperar
     
     # Estado do pedido
     status: str = 'pending'  # pending, assigned, in_progress, completed, rejected
