@@ -60,13 +60,6 @@ ZONE_DEMAND_WEIGHTS = {
 CO2_EV = 0  # considerando electricidade verde
 CO2_ICE = 120
 
-# Condições de tráfego por hora (multiplicador de tempo) NAO USADO
-TRAFFIC_CONDITIONS = {
-    'livre': 1.0,
-    'moderado': 1.3,
-    'congestionado': 1.8,
-    'muito_congestionado': 2.5
-}
 
 # ===== MÉTRICAS DE AVALIAÇÃO ===== NAO USADO
 MAX_WAITING_TIME = 15.0  # minutos - tempo máximo aceitável
