@@ -26,7 +26,7 @@ class RequestProcessor:
                 available,
                 req,
                 self.graph,
-                self.state.condicao_trafego,
+                self.state,
                 algorithm=self.config['search_algorithm']
             )
 

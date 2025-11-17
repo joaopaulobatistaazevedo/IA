@@ -222,7 +222,8 @@ def uniform_cost_search(graph: Graph, start: int, goal: int,
 
 def a_star(graph: Graph, start: int, goal: int,
            vehicle_type: str = 'EV', battery: float = 100.0,
-           minimize_empty_km: bool = False) -> Optional[SearchResult]:
+           minimize_empty_km: bool = False,
+           traffic_multiplier: float = 1.0) -> Optional[SearchResult]:  # ← NOVO
     """
     A* - procura informada com heurística admissível
     """
@@ -262,7 +263,7 @@ def a_star(graph: Graph, start: int, goal: int,
         
         for neighbor, edge_data in graph.get_neighbors(current).items():
             distance = edge_data['distance']
-            traffic = edge_data['traffic']
+            traffic = edge_data['traffic']  # tráfego base do edge (1.0-1.3)
             
             # Calcular novo estado
             if vehicle_type == 'EV':
@@ -288,7 +289,7 @@ def a_star(graph: Graph, start: int, goal: int,
             if minimize_empty_km:
                 edge_cost *= PENALIZACAO_KM_VAZIO
             
-            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic
+            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic * traffic_multiplier
             new_g_cost = g_cost + edge_cost
             new_time = time + travel_time + recharge_time
             new_path = path + [neighbor]
@@ -336,9 +337,9 @@ def find_best_vehicle_for_request(
     vehicles: List[VehicleState],
     request: RequestState,
     graph: Graph,
-    algorithm: str = 'a_star' 
+    system_state,  # ← NOVO: passar SystemState completo
+    algorithm: str = 'a_star'
 ) -> Tuple[Optional[VehicleState], Optional[dict]]:
-
     
     search_functions = {
         'a_star': a_star,
@@ -355,6 +356,9 @@ def find_best_vehicle_for_request(
 
     priority_mult = 1.0 / request.get_priority_score()
     
+    # Obter multiplicador de tráfego baseado na hora
+    traffic_mult = system_state.get_traffic_multiplier()
+    
     for vehicle in vehicles:
         if vehicle.estado not in ['idle', 'em_rota']:
             continue
@@ -368,7 +372,8 @@ def find_best_vehicle_for_request(
             request.origem,
             vehicle.tipo,
             vehicle.autonomia,
-            minimize_empty_km=True
+            minimize_empty_km=True,
+            traffic_multiplier=traffic_mult  # ← NOVO
         )
         
         if not to_pickup:
@@ -384,7 +389,8 @@ def find_best_vehicle_for_request(
             request.destino,
             vehicle.tipo,
             to_pickup.battery_after,
-            minimize_empty_km=False
+            minimize_empty_km=False,
+            traffic_multiplier=traffic_mult  # ← NOVO
         )
         
         if not to_dest:
