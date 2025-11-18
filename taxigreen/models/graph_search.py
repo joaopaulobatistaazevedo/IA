@@ -223,7 +223,8 @@ def uniform_cost_search(graph: Graph, start: int, goal: int,
 def a_star(graph: Graph, start: int, goal: int,
            vehicle_type: str = 'EV', battery: float = 100.0,
            minimize_empty_km: bool = False,
-           traffic_multiplier: float = 1.0) -> Optional[SearchResult]:  # ← NOVO
+           traffic_multiplier: float = 1.0,
+           is_raining: bool = False) -> Optional[SearchResult]:  # ← NOVO
     """
     A* - procura informada com heurística admissível
     """
@@ -290,6 +291,10 @@ def a_star(graph: Graph, start: int, goal: int,
                 edge_cost *= PENALIZACAO_KM_VAZIO
             
             travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic * traffic_multiplier
+            if is_raining:
+                from config import RAIN_DELAY_PER_NODE
+                travel_time += RAIN_DELAY_PER_NODE  # adicionar atraso por chuva
+                
             new_g_cost = g_cost + edge_cost
             new_time = time + travel_time + recharge_time
             new_path = path + [neighbor]

@@ -20,6 +20,7 @@ class SystemState:
     hora_dia: int = 8  # hora do dia (0-23)
     condicao_trafego: str = 'moderado'
     active_path: List[Dict[str, float]] = field(default_factory=list)
+    a_chover: bool = False  # Indica se está a chover
     
     # Métricas agregadas
     total_requests: int = 0
@@ -105,3 +106,18 @@ class SystemState:
             return TRAFFIC_MULTIPLIER_PEAK_RUSH
     
         return TRAFFIC_MULTIPLIER_RUSH
+    def is_raining(self) -> bool:
+        """Retorna se está a chover"""
+        return self.a_chover
+    
+
+
+    def is_raining(self) -> bool:
+        """Determina se está chovendo baseado em probabilidade e hora"""
+        import random
+        from config import RAIN_PROBABILITY, RAINY_HOURS
+
+        base_prob = RAIN_PROBABILITY
+
+            
+        return random.random() < base_prob
