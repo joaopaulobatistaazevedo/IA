@@ -342,7 +342,7 @@ def find_best_vehicle_for_request(
     vehicles: List[VehicleState],
     request: RequestState,
     graph: Graph,
-    system_state,  # ← NOVO: passar SystemState completo
+    system_state,
     algorithm: str = 'a_star'
 ) -> Tuple[Optional[VehicleState], Optional[dict]]:
     
