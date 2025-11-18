@@ -106,16 +106,13 @@ class SystemState:
             return TRAFFIC_MULTIPLIER_PEAK_RUSH
     
         return TRAFFIC_MULTIPLIER_RUSH
-    def is_raining(self) -> bool:
-        """Retorna se está a chover"""
-        return self.a_chover
-    
+
 
 
     def is_raining(self) -> bool:
-        """Determina se está chovendo baseado em probabilidade e hora"""
+        """Determina se está a chover baseado em probabilidade e hora"""
         import random
-        from config import RAIN_PROBABILITY, RAINY_HOURS
+        from config import RAIN_PROBABILITY
 
         base_prob = RAIN_PROBABILITY
 
