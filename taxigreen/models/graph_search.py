@@ -294,7 +294,7 @@ def a_star(graph: Graph, start: int, goal: int,
             if is_raining:
                 from config import RAIN_DELAY_PER_NODE
                 travel_time += RAIN_DELAY_PER_NODE  # adicionar atraso por chuva
-                
+
             new_g_cost = g_cost + edge_cost
             new_time = time + travel_time + recharge_time
             new_path = path + [neighbor]
@@ -378,15 +378,15 @@ def find_best_vehicle_for_request(
             vehicle.tipo,
             vehicle.autonomia,
             minimize_empty_km=True,
-            traffic_multiplier=traffic_mult  # ← NOVO
+            is_raining=system_state.a_chover,
+            traffic_multiplier=traffic_mult  
         )
         
         if not to_pickup:
             continue
-        
-        # ← NOVO: Verificar tempo máximo de espera do cliente
+
         if to_pickup.time > request.tempo_max_espera:
-            continue  # Cliente não vai esperar tanto tempo
+            continue  
         
         to_dest = search_func(
             graph,
@@ -394,8 +394,9 @@ def find_best_vehicle_for_request(
             request.destino,
             vehicle.tipo,
             to_pickup.battery_after,
+            is_raining=system_state.a_chover,
             minimize_empty_km=False,
-            traffic_multiplier=traffic_mult  # ← NOVO
+            traffic_multiplier=traffic_mult  
         )
         
         if not to_dest:
@@ -403,8 +404,7 @@ def find_best_vehicle_for_request(
         
         # Calcular score multi-critério
         total_cost = to_pickup.cost + to_dest.cost
-        
-        # ← CORRIGIDO: Remover multiplicador duplicado de tráfego
+
         # O tráfego já está aplicado nos edges durante A*/UCS
         total_time = to_pickup.time + to_dest.time  # já inclui tráfego
         
@@ -438,41 +438,3 @@ def find_best_vehicle_for_request(
             }
     
     return best_vehicle, best_plan
-
-
-# ===== FUNÇÃO AUXILIAR PARA TESTE =====
-
-def test_algorithms():
-    """Testa os algoritmos com um grafo simples"""
-    # Criar grafo de teste
-    nodes = {
-        1: {'lat': 0.0, 'lon': 0.0, 'name': 'A', 'charger': False},
-        2: {'lat': 1.0, 'lon': 0.0, 'name': 'B', 'charger': True},
-        3: {'lat': 1.0, 'lon': 1.0, 'name': 'C', 'charger': False},
-        4: {'lat': 0.0, 'lon': 1.0, 'name': 'D', 'charger': False},
-    }
-    edges = [
-        {'from': 1, 'to': 2, 'distance': 1.0, 'traffic': 1.0},
-        {'from': 2, 'to': 3, 'distance': 1.0, 'traffic': 1.0},
-        {'from': 3, 'to': 4, 'distance': 1.0, 'traffic': 1.0},
-        {'from': 4, 'to': 1, 'distance': 1.0, 'traffic': 1.0},
-        {'from': 1, 'to': 3, 'distance': 1.4, 'traffic': 1.0},
-    ]
-    
-    graph = Graph(nodes, edges)
-    
-    print("=== Teste de Algoritmos ===")
-    print(f"BFS (1→3): {bfs(graph, 1, 3)}")
-    print(f"DFS (1→3): {dfs(graph, 1, 3)}")
-    
-    ucs_result = uniform_cost_search(graph, 1, 3)
-    if ucs_result:
-        print(f"UCS (1→3): {ucs_result.path}, custo={ucs_result.cost:.2f}")
-    
-    astar_result = a_star(graph, 1, 3, battery=50.0)
-    if astar_result:
-        print(f"A* (1→3): {astar_result.path}, custo={astar_result.cost:.2f}, bat={astar_result.battery_after:.1f}")
-
-
-if __name__ == '__main__':
-    test_algorithms()
