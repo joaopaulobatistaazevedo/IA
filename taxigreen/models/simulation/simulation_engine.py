@@ -60,6 +60,7 @@ class SimulationEngine:
         # Atualizar tempo e condição de tráfego
         self.state.tempo_atual += self.config['time_step']
         self.state.hora_dia = 8 + int(self.state.tempo_atual / 60) % 24
+        self.state.a_chover = self.is_raining()
 
         # Atualizar condição de tráfego baseado na hora
         if self.state.is_rush_hour():

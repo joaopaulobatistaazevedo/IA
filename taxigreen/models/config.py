@@ -87,3 +87,7 @@ LOG_FILE = os.path.join(DATA_DIR, "taxigreen.log")
 TRAFFIC_MULTIPLIER_NORMAL = 1.0      # fora de rush hour
 TRAFFIC_MULTIPLIER_RUSH = 1.5        # durante rush hour
 TRAFFIC_MULTIPLIER_PEAK_RUSH = 1.8   # pico de rush hour (8h, 13h, 18h)
+
+
+RAIN_DELAY_PER_NODE = 0.5  # minutos adicionais por nó em condições de chuva
+RAIN_PROBABILITY = 0.15     # 10% de chance de chover a cada passo de simulação
