@@ -86,7 +86,12 @@ def listar_veiculos():
             else:
                 print(" ok")
         else:
-            print(f"Combustível: {v.get('battery', 100):.1f}%")
+            # Para veículos ICE, mostrar combustível (se existir)
+            fuel = v.get('battery')
+            if fuel is not None:
+                print(f"Combustível: {fuel:.1f}%")
+            else:
+                print(f"Combustível: N/A")
 
         if 'stats' in v:
             stats = v['stats']
