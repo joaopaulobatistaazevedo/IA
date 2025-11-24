@@ -1,5 +1,5 @@
 import json
-from config import VEHICLES_FILE, METRICS_FILE, SIMULATION_STATE_FILE, PATH_FILE
+from taxigreen.config.config import VEHICLES_FILE, METRICS_FILE, SIMULATION_STATE_FILE, PATH_FILE
 
 class StatePersistence:
     

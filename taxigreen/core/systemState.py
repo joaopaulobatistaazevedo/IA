@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from typing import List, Dict
 import json
 
-from models.vehicle import VehicleState
-from models.request import RequestState
+from taxigreen.domain.vehicle import VehicleState
+from taxigreen.domain.request import RequestState
 
 
 @dataclass
@@ -35,7 +35,7 @@ class SystemState:
     
     def is_rush_hour(self) -> bool:
         """Verifica se está em hora de ponta"""
-        from config import RUSH_HOURS
+        from taxigreen.config.config import RUSH_HOURS
         for inicio, fim in RUSH_HOURS:
             if inicio <= self.hora_dia < fim:
                 return True
@@ -95,7 +95,7 @@ class SystemState:
     
     def get_traffic_multiplier(self) -> float:
         """Retorna multiplicador de tráfego baseado na hora do dia"""
-        from config import TRAFFIC_MULTIPLIER_NORMAL, TRAFFIC_MULTIPLIER_RUSH, TRAFFIC_MULTIPLIER_PEAK_RUSH
+        from taxigreen.config.config import TRAFFIC_MULTIPLIER_NORMAL, TRAFFIC_MULTIPLIER_RUSH, TRAFFIC_MULTIPLIER_PEAK_RUSH
     
         if not self.is_rush_hour():
             return TRAFFIC_MULTIPLIER_NORMAL
@@ -112,7 +112,7 @@ class SystemState:
     def is_raining(self) -> bool:
         """Determina se está a chover baseado em probabilidade e hora"""
         import random
-        from config import RAIN_PROBABILITY
+        from taxigreen.config.config import RAIN_PROBABILITY
 
         base_prob = RAIN_PROBABILITY
 

@@ -7,11 +7,11 @@ from simulation.request_generator import RequestGenerator
 from simulation.request_processor import RequestProcessor
 from simulation.route_executor import RouteExecutor
 from simulation.maintenance_manager import MaintenanceManager
-from simulation.state_persistence import StatePersistence
+from taxigreen.infraestructure.state_persistence import StatePersistence
 from simulation.report import Report
 
-from models.systemState import SystemState
-from config import *
+from taxigreen.core.systemState import SystemState
+from taxigreen.config.config import *
 
 class SimulationEngine:
 

@@ -32,7 +32,7 @@ class VehicleState:
     
     def precisa_recarga(self) -> bool:
         """Verifica se precisa de recarga/abastecimento"""
-        from config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
+        from taxigreen.config.config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
         if self.tipo == 'EV':
             return self.autonomia < BATTERY_LOW_THRESHOLD
         else:

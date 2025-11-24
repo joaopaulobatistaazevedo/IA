@@ -23,7 +23,7 @@ class RequestState:
     
     def get_priority_score(self) -> float:
         """Calcula score de prioridade (menor = mais prioritário)"""
-        from config import PRIORITY_PREMIUM_MULTIPLIER, PRIORITY_URGENT_MULTIPLIER, PENALIZACAO_TEMPO_ESPERA
+        from taxigreen.config.config import PRIORITY_PREMIUM_MULTIPLIER, PRIORITY_URGENT_MULTIPLIER, PENALIZACAO_TEMPO_ESPERA
         
         score = 1.0
         if self.prioridade == 'premium':

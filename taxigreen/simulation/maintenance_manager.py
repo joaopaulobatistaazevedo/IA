@@ -1,5 +1,5 @@
-from models.graph_search import a_star
-from config import MAX_BATTERY
+from taxigreen.core.graph_search import a_star
+from taxigreen.config.config import MAX_BATTERY
 
 class MaintenanceManager:
 
@@ -45,7 +45,7 @@ class MaintenanceManager:
         return best
     
     def precisa_recarga(self, vehicle) -> bool:
-        from config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
+        from taxigreen.config.config import BATTERY_LOW_THRESHOLD, FUEL_LOW_THRESHOLD
         if vehicle.tipo == 'EV':
             return vehicle.autonomia < BATTERY_LOW_THRESHOLD
         else:

@@ -8,9 +8,9 @@ from collections import deque
 from typing import List, Tuple, Optional, Dict
 import math
 
-from config import *
-from models.vehicle import VehicleState
-from models.request import RequestState
+from taxigreen.config.config import *
+from taxigreen.domain.vehicle import VehicleState
+from taxigreen.domain.request import RequestState
 
 
 class SearchResult:
@@ -292,7 +292,7 @@ def a_star(graph: Graph, start: int, goal: int,
             
             travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic * traffic_multiplier
             if is_raining:
-                from config import RAIN_DELAY_PER_NODE
+                from taxigreen.config.config import RAIN_DELAY_PER_NODE
                 travel_time += RAIN_DELAY_PER_NODE  # adicionar atraso por chuva
 
             new_g_cost = g_cost + edge_cost

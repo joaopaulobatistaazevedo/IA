@@ -1,4 +1,4 @@
-from models.vehicle import VehicleState
+from taxigreen.domain.vehicle import VehicleState
 
 class FleetManager:
 

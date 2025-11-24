@@ -1,4 +1,4 @@
-from models.graph_search import find_best_vehicle_for_request
+from taxigreen.core.graph_search import find_best_vehicle_for_request
 
 class RequestProcessor:
 
@@ -50,7 +50,7 @@ class RequestProcessor:
 
             # Persistir estado (opcional / recomendado)
             try:
-                from simulation.state_persistence import StatePersistence
+                from taxigreen.infraestructure.state_persistence import StatePersistence
                 StatePersistence(self.state).save()
             except Exception as e:
                 self.log(f"Warning: erro ao salvar estado após atribuição: {e}")

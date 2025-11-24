@@ -1,6 +1,6 @@
 import random
 from datetime import datetime
-from models.request import RequestState
+from taxigreen.domain.request import RequestState
 
 class RequestGenerator:
 
