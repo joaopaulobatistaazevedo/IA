@@ -76,14 +76,14 @@ class RequestLoader:
         }
         
         print("\n" + "-"*60)
-        print("Adicionar requests (deixe origem vazio para terminar)")
+        print("Adicionar requests")
         print("-"*60)
         
         req_count = 1
         while True:
             print(f"\n--- Request #{req_count} ---")
             
-            origem_input = input("Origem (node ID): ").strip()
+            origem_input = input("Origem (node ID, ENTER para terminar): ").strip()
             if not origem_input:
                 break
             
@@ -118,6 +118,10 @@ class RequestLoader:
                 req_count += 1
                 print("Request adicionado")
                 
+                continuar = input("\nAdicionar mais um request? (S/n): ").strip().lower()
+                if continuar == 'n':
+                    break
+                
             except ValueError:
                 print("Erro: valores invalidos. Tente novamente.")
                 continue
@@ -133,6 +137,18 @@ class RequestLoader:
         print(f"{len(data['requests'])} requests guardados")
         
         return filepath
+    
+    def show_file_path_for_editing(self, filename: str) -> bool:
+        filepath = filename if os.path.isabs(filename) else os.path.join(self.data_dir, filename)
+        
+        if not os.path.exists(filepath):
+            print(f"Ficheiro não encontrado: {filepath}")
+            return False
+        
+        print(f"\nCaminho do ficheiro:")
+        print(f"  {filepath}")
+        print("\nEdite este ficheiro com o seu editor de código preferido")
+        return True
     
     def edit_file_terminal(self, filename: str) -> bool:
         filepath = filename if os.path.isabs(filename) else os.path.join(self.data_dir, filename)
