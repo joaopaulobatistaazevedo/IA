@@ -197,7 +197,7 @@ class RouteExecutor:
         self.log(f"    Viagens completadas:  {vehicle.pedidos_completados}")
         self.log(f"    KM total acumulado:   {vehicle.km_percorridos:.1f}km")
         self.log(f"    KM vazio acumulado:   {vehicle.km_vazios:.1f}km")
-        self.log(f"    Custo total:          EUR{vehicle.custo_total:.2f}")
+        self.log(f"    Custo Total:          {vehicle.custo_total:.2f}€")
         
         if vehicle.tipo == 'ICE':
             self.log(f"    CO2 emitido:          {vehicle.co2_emitido:.0f}g")
