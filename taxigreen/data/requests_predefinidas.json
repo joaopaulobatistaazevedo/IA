@@ -1,0 +1,56 @@
+{
+  "description": "Ficheiro de requests predefinidas para testes e debug",
+  "instructions": "Pode-se editar este ficheiro para adicionar/remover/modificar requests. Cada request deve ter: origem (node id), destino (node id), passageiros (1-4), prioridade (normal/premium/urgent), preferencia_ambiental (true/false), tempo_max_espera (minutos)",
+  "requests": [
+    {
+      "id": "DEBUG001",
+      "origem": 1,
+      "destino": 15,
+      "passageiros": 2,
+      "prioridade": "normal",
+      "preferencia_ambiental": true,
+      "tempo_max_espera": 10.0,
+      "descricao": "Sé de Braga -> Universidade do Minho"
+    },
+    {
+      "id": "DEBUG002",
+      "origem": 5,
+      "destino": 2,
+      "passageiros": 1,
+      "prioridade": "urgent",
+      "preferencia_ambiental": false,
+      "tempo_max_espera": 5.0,
+      "descricao": "Hospital de Braga -> Praça da República"
+    },
+    {
+      "id": "DEBUG003",
+      "origem": 10,
+      "destino": 20,
+      "passageiros": 3,
+      "prioridade": "premium",
+      "preferencia_ambiental": true,
+      "tempo_max_espera": 12.0,
+      "descricao": "Viagem Premium"
+    },
+    {
+      "id": "DEBUG004",
+      "origem": 3,
+      "destino": 4,
+      "passageiros": 1,
+      "prioridade": "normal",
+      "preferencia_ambiental": false,
+      "tempo_max_espera": 15.0,
+      "descricao": "Arco da Porta Nova -> Avenida Central"
+    },
+    {
+      "id": "DEBUG005",
+      "origem": 6,
+      "destino": 1,
+      "passageiros": 2,
+      "prioridade": "premium",
+      "preferencia_ambiental": true,
+      "tempo_max_espera": 8.0,
+      "descricao": "Centro Saúde -> Sé de Braga"
+    }
+  ]
+}

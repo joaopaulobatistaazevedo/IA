@@ -99,7 +99,7 @@ def listar_veiculos():
             print(f"  KM total:   {stats.get('km_total', 0):.1f}")
             print(f"  KM vazios:  {stats.get('km_empty', 0):.1f}")
             print(f"  Viagens:    {stats.get('requests', 0)}")
-            print(f"  Custo:      €{stats.get('cost', 0):.2f}")
+            print(f"  Custo:      {stats.get('cost', 0):.2f} €")
             print(f"  CO₂:        {stats.get('co2', 0):.1f}g")
 
     print(f"\n{'='*50}\n")
