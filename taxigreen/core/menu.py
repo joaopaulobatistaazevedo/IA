@@ -242,24 +242,28 @@ def executar_simulacao_requests_predefinidas():
     loader = RequestLoader()
     files = loader.list_available_files()
     
-    if not files:
-        print("\nNenhum ficheiro de requests encontrado!")
-        print("Use a opção 5 do menu para criar ficheiros")
-        input("\nPressione ENTER para continuar...")
-        return
-    
     print("\nFicheiros disponíveis:")
     for i, f in enumerate(files, 1):
         print(f"{i}. {f}")
+    print(f"{len(files)+1}. Criar novo ficheiro")
     
     try:
-        idx = int(input("\nEscolha o ficheiro (número): ").strip()) - 1
-        if not (0 <= idx < len(files)):
+        idx = int(input("\nEscolha uma opção: ").strip()) - 1
+        
+        if idx == len(files):
+            new_file = loader.create_new_file_interactive()
+            if not new_file:
+                return
+            filename = os.path.basename(new_file)
+        elif 0 <= idx < len(files):
+            filename = files[idx]
+        else:
             print("Número inválido")
             input("\nPressione ENTER para continuar...")
             return
         
-        requests = loader.load_from_file(files[idx])
+        
+        requests = loader.load_from_file(filename)
         valid, invalid, errors = loader.validate_requests(requests, nodes)
         
         if errors:
