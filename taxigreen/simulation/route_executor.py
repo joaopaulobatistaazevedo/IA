@@ -1,4 +1,4 @@
-from taxigreen.config.config import CO2_ICE
+from config.config import CO2_ICE
 
 
 class RouteExecutor:

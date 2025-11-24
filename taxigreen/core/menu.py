@@ -4,8 +4,8 @@ import json
 import webbrowser
 
 from interface.server import abrir_mapa
-from taxigreen.dominio.fleet import adicionar_veiculo, listar_veiculos
-from models.setup_inicial import setup
+from domain.fleet import adicionar_veiculo, listar_veiculos
+from infraestructure.setup_inicial import setup
 
 def menu_principal():
     """Menu principal do sistema"""
@@ -57,7 +57,7 @@ def mostrar_mapa():
 
 def ver_metricas():
     """Visualiza métricas da última simulação"""
-    from taxigreen.config.config import METRICS_FILE, SIMULATION_STATE_FILE
+    from config.config import METRICS_FILE, SIMULATION_STATE_FILE
     
     print("\n=== Métricas do Sistema ===")
     
@@ -137,7 +137,7 @@ def selecionar_algoritmo():
     """Permite ao utilizador escolher o algoritmo de pesquisa"""
     algoritmos = {
         '1': ('a_star', 'A* (A-Star)'),
-        '2': ('uniformed_cost_search', 'Uniform Cost Search'),
+        '2': ('uniform_cost_search', 'Uniform Cost Search'),
         '3': ('bfs', 'Breadth-First Search (BFS)'),
         '4': ('dfs', 'Depth-First Search (DFS)'),
         '5': ('greedy_best_first', 'Greedy Best First'),
@@ -163,8 +163,8 @@ def selecionar_algoritmo():
 
 def executar_simulacao_automatica():
     """Executa simulação automática com motor de IA"""
-    from models.simulation.simulation_engine import SimulationEngine
-    from taxigreen.config.config import GRAPH_FILE, VEHICLES_FILE
+    from simulation.simulation_engine import SimulationEngine
+    from config.config import GRAPH_FILE, VEHICLES_FILE
     
     print("\n=== Simulação Automática ===")
     

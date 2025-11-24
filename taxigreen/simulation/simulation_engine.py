@@ -7,11 +7,11 @@ from simulation.request_generator import RequestGenerator
 from simulation.request_processor import RequestProcessor
 from simulation.route_executor import RouteExecutor
 from simulation.maintenance_manager import MaintenanceManager
-from taxigreen.infraestructure.state_persistence import StatePersistence
+from infraestructure.state_persistence import StatePersistence
 from simulation.report import Report
 
-from taxigreen.core.systemState import SystemState
-from taxigreen.config.config import *
+from core.systemState import SystemState
+from config.config import *
 
 class SimulationEngine:
 
@@ -60,7 +60,7 @@ class SimulationEngine:
         # Atualizar tempo e condição de tráfego
         self.state.tempo_atual += self.config['time_step']
         self.state.hora_dia = 8 + int(self.state.tempo_atual / 60) % 24
-        self.state.a_chover = self.is_raining()
+        self.state.a_chover = self.state.is_raining()
 
         # Atualizar condição de tráfego baseado na hora
         if self.state.is_rush_hour():

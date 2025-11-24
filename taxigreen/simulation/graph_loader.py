@@ -1,5 +1,5 @@
 import json
-from taxigreen.core.graph_search import Graph
+from core.graph_search import Graph
 
 class GraphLoader:
     @staticmethod

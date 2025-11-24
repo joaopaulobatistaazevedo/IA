@@ -1,0 +1,630 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "lat": 41.5505,
+      "lon": -8.4266,
+      "name": "Sé de Braga",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 2,
+      "lat": 41.5454,
+      "lon": -8.426,
+      "name": "Praça da República",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 3,
+      "lat": 41.551,
+      "lon": -8.431,
+      "name": "Arco da Porta Nova",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 4,
+      "lat": 41.5475,
+      "lon": -8.422,
+      "name": "Avenida Central",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 5,
+      "lat": 41.5495,
+      "lon": -8.4198,
+      "name": "Hospital de Braga",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 6,
+      "lat": 41.552,
+      "lon": -8.415,
+      "name": "Centro Saúde",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 7,
+      "lat": 41.5607,
+      "lon": -8.3989,
+      "name": "Universidade do Minho",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 8,
+      "lat": 41.565,
+      "lon": -8.405,
+      "name": "Campus de Gualtar",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 9,
+      "lat": 41.558,
+      "lon": -8.402,
+      "name": "Residências UM",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 10,
+      "lat": 41.5539,
+      "lon": -8.4085,
+      "name": "BragaParque",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 11,
+      "lat": 41.538,
+      "lon": -8.414,
+      "name": "Retail Park",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 12,
+      "lat": 41.542,
+      "lon": -8.418,
+      "name": "Minho Center",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 13,
+      "lat": 41.568,
+      "lon": -8.412,
+      "name": "Fujacal",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 14,
+      "lat": 41.562,
+      "lon": -8.418,
+      "name": "Nogueira",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 15,
+      "lat": 41.559,
+      "lon": -8.425,
+      "name": "São Lázaro",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 16,
+      "lat": 41.535,
+      "lon": -8.42,
+      "name": "Maximinos",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 17,
+      "lat": 41.532,
+      "lon": -8.425,
+      "name": "Espinho",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 18,
+      "lat": 41.539,
+      "lon": -8.432,
+      "name": "Cabreiros",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 19,
+      "lat": 41.548,
+      "lon": -8.405,
+      "name": "São Victor",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 20,
+      "lat": 41.545,
+      "lon": -8.41,
+      "name": "Lamaçães",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 21,
+      "lat": 41.555,
+      "lon": -8.435,
+      "name": "Real",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 22,
+      "lat": 41.552,
+      "lon": -8.44,
+      "name": "Ferreiros",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 23,
+      "lat": 41.548,
+      "lon": -8.438,
+      "name": "Celeiros",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 24,
+      "lat": 41.556,
+      "lon": -8.42,
+      "name": "Rotunda UM",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 25,
+      "lat": 41.543,
+      "lon": -8.428,
+      "name": "Rotunda Minho Center",
+      "charger": false,
+      "fuel": false
+    },
+    {
+      "id": 26,
+      "lat": 41.5613,
+      "lon": -8.3965,
+      "name": "Posto Mobilidade - UM",
+      "charger": true,
+      "fuel": false
+    },
+    {
+      "id": 27,
+      "lat": 41.5608,
+      "lon": -8.4012,
+      "name": "Estação EV Braga Parque",
+      "charger": true,
+      "fuel": false
+    },
+    {
+      "id": 28,
+      "lat": 41.5498,
+      "lon": -8.4079,
+      "name": "Carregador Altice Forum",
+      "charger": true,
+      "fuel": false
+    },
+    {
+      "id": 29,
+      "lat": 41.542,
+      "lon": -8.432,
+      "name": "Recarga Minho Center",
+      "charger": true,
+      "fuel": false
+    },
+    {
+      "id": 30,
+      "lat": 41.5547,
+      "lon": -8.406,
+      "name": "Galp - Lamaçães",
+      "charger": false,
+      "fuel": true
+    },
+    {
+      "id": 31,
+      "lat": 41.5584,
+      "lon": -8.4354,
+      "name": "BP - Celeiros",
+      "charger": false,
+      "fuel": true
+    },
+    {
+      "id": 32,
+      "lat": 41.5767,
+      "lon": -8.4074,
+      "name": "Prio - Dume",
+      "charger": false,
+      "fuel": true
+    },
+    {
+      "id": 33,
+      "lat": 41.537,
+      "lon": -8.418,
+      "name": "Repsol - Sul",
+      "charger": false,
+      "fuel": true
+    }
+  ],
+  "edges": [
+    {
+      "from": 8,
+      "to": 7,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 7,
+      "to": 24,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 24,
+      "to": 10,
+      "distance": 0.5,
+      "traffic": 1.1
+    },
+    {
+      "from": 10,
+      "to": 6,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 6,
+      "to": 1,
+      "distance": 0.5,
+      "traffic": 1.1
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "distance": 0.6,
+      "traffic": 1.2
+    },
+    {
+      "from": 2,
+      "to": 16,
+      "distance": 1.2,
+      "traffic": 1.0
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "distance": 0.5,
+      "traffic": 1.3
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "distance": 0.7,
+      "traffic": 1.2
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "distance": 0.5,
+      "traffic": 1.1
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 9,
+      "to": 8,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 7,
+      "to": 26,
+      "distance": 0.3,
+      "traffic": 1.0
+    },
+    {
+      "from": 9,
+      "to": 27,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 10,
+      "to": 19,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 19,
+      "to": 5,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 10,
+      "to": 12,
+      "distance": 0.9,
+      "traffic": 1.1
+    },
+    {
+      "from": 12,
+      "to": 11,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 11,
+      "to": 16,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 8,
+      "to": 13,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 14,
+      "to": 24,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 15,
+      "to": 21,
+      "distance": 0.9,
+      "traffic": 1.0
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 21,
+      "to": 31,
+      "distance": 0.4,
+      "traffic": 1.0
+    },
+    {
+      "from": 16,
+      "to": 11,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "distance": 0.9,
+      "traffic": 1.0
+    },
+    {
+      "from": 18,
+      "to": 25,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 16,
+      "to": 33,
+      "distance": 0.4,
+      "traffic": 1.0
+    },
+    {
+      "from": 5,
+      "to": 19,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 20,
+      "to": 12,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 20,
+      "to": 30,
+      "distance": 0.3,
+      "traffic": 1.0
+    },
+    {
+      "from": 24,
+      "to": 15,
+      "distance": 0.6,
+      "traffic": 1.1
+    },
+    {
+      "from": 24,
+      "to": 14,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 25,
+      "to": 12,
+      "distance": 0.5,
+      "traffic": 1.1
+    },
+    {
+      "from": 25,
+      "to": 18,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 25,
+      "to": 23,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 10,
+      "to": 27,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 27,
+      "to": 24,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 19,
+      "to": 28,
+      "distance": 0.4,
+      "traffic": 1.0
+    },
+    {
+      "from": 28,
+      "to": 10,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 12,
+      "to": 29,
+      "distance": 0.3,
+      "traffic": 1.0
+    },
+    {
+      "from": 29,
+      "to": 25,
+      "distance": 0.2,
+      "traffic": 1.0
+    },
+    {
+      "from": 30,
+      "to": 10,
+      "distance": 0.6,
+      "traffic": 1.0
+    },
+    {
+      "from": 31,
+      "to": 22,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 32,
+      "to": 13,
+      "distance": 1.2,
+      "traffic": 1.0
+    },
+    {
+      "from": 33,
+      "to": 11,
+      "distance": 0.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 4,
+      "to": 20,
+      "distance": 0.8,
+      "traffic": 1.0
+    },
+    {
+      "from": 6,
+      "to": 19,
+      "distance": 0.7,
+      "traffic": 1.0
+    },
+    {
+      "from": 15,
+      "to": 10,
+      "distance": 0.9,
+      "traffic": 1.1
+    },
+    {
+      "from": 21,
+      "to": 24,
+      "distance": 1.0,
+      "traffic": 1.1
+    },
+    {
+      "from": 3,
+      "to": 21,
+      "distance": 1.1,
+      "traffic": 1.2
+    },
+    {
+      "from": 26,
+      "to": 32,
+      "distance": 1.5,
+      "traffic": 1.0
+    },
+    {
+      "from": 28,
+      "to": 30,
+      "distance": 0.7,
+      "traffic": 1.0
+    }
+  ]
+}

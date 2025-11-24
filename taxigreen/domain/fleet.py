@@ -3,7 +3,7 @@ import json
 
 def adicionar_veiculo():
     """Adiciona novo veículo à frota"""
-    from taxigreen.config.config import VEHICLES_FILE
+    from config.config import VEHICLES_FILE
 
     print("\n=== Adicionar Veículo ===")
 
@@ -51,7 +51,7 @@ def adicionar_veiculo():
 
 def listar_veiculos():
     """Lista todos os veículos da frota"""
-    from taxigreen.config.config import VEHICLES_FILE
+    from config.config import VEHICLES_FILE
 
     print("\n=== Frota de Veículos ===")
 

@@ -4,7 +4,7 @@ import os
 # Garantir caminho do projeto
 sys.path.append(os.path.join(os.path.dirname(__file__), "models"))
 
-from taxigreen.core.menu import menu_principal
+from core.menu import menu_principal
 
 if __name__ == "__main__":
     try:

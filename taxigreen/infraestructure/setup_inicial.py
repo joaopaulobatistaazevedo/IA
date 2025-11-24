@@ -1,6 +1,6 @@
 import os
 import json
-from taxigreen.config.config import DATA_DIR, GRAPH_FILE, VEHICLES_FILE, PATH_FILE, METRICS_FILE
+from config.config import DATA_DIR, GRAPH_FILE, VEHICLES_FILE, PATH_FILE, METRICS_FILE
 
 
 def setup():
