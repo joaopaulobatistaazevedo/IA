@@ -67,6 +67,9 @@ class SystemState:
     
     def to_dict(self) -> dict:
         """Exporta estado para JSON"""
+        # Atualiza métricas antes de exportar
+        self.update_metrics()
+        
         return {
             'time': round(self.tempo_atual, 2),
             'hour': self.hora_dia,

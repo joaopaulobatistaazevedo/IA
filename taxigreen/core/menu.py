@@ -99,13 +99,11 @@ def ver_metricas():
         print(f"\n{'-'*60}")
         print("OPERAÇÃO DA FROTA")
         print(f"{'-'*60}")
-        #TODO: por os KMs a contar direito, nas simulações que fiz estão a aparecer sempre a 0, aparece sempre a 0 nas finals metrics, quando faço para executar 
-        #predefinidos os Kms de cada viagem estão direitos mas os finais não
+        # Métricas são atualizadas automaticamente em SystemState.to_dict()
         print(f"KM Total:           {metrics.get('total_km', 0):.1f} km")
         print(f"KM Vazios:          {metrics.get('empty_km', 0):.1f} km")
         print(f"Rácio KM Vazios:    {metrics.get('empty_ratio', 0)*100:.1f}%")
         print(f"Custo Total:        {metrics.get('total_cost', 0):.2f} €")
-        #TODO: aparece sempre a 0
         print(f"Emissões CO2:       {metrics.get('total_co2', 0):.0f}g")
         
         print(f"\n{'-'*60}")
@@ -116,7 +114,7 @@ def ver_metricas():
         
         print(f"\n{'-'*60}\n")
         
-        #TODO: por isto a aparecer
+        # Estatísticas por veículo sempre disponíveis após simulação
         if input("Ver estatísticas por veículo? (s/N): ").lower() == 's':
             if os.path.exists(SIMULATION_STATE_FILE):
                 with open(SIMULATION_STATE_FILE, 'r', encoding='utf-8') as f:
