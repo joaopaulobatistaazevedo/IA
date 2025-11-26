@@ -28,7 +28,7 @@ class MaintenanceManager:
             vehicle.estado = "service"
             vehicle.autonomia = MAX_BATTERY
             vehicle.estado = 'idle'
-            self.log(f"  ✓ {vehicle.id} serviced")
+            self.log(f"{vehicle.id} serviced")
 
     def _nearest_station(self, vehicle):
         best = None

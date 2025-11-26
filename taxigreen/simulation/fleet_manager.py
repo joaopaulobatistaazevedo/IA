@@ -15,7 +15,7 @@ class FleetManager:
         for data in vehicles_data:
             v = self._create_vehicle_from_data(data)
             self.state.vehicles[v.id] = v
-            self.log(f"  ✓ {v.id} ({v.tipo}) - Node {v.node_atual}")
+            self.log(f"{v.id} ({v.tipo}) - Node {v.node_atual}")
 
         self.log("-" * 60)
 
