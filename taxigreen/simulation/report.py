@@ -21,3 +21,9 @@ class Report:
         if 'station_failures_count' in failure_stats:
             self.log(f"Station Failures: {failure_stats['station_failures_count']}")
             self.log(f"Station Repairs: {failure_stats['station_repairs_count']}")
+        
+        # Estatísticas de eventos de tráfego
+        if hasattr(self.state, 'total_accidents'):
+            self.log(f"Traffic Accidents: {self.state.total_accidents}")
+        if hasattr(self.state, 'total_roadworks'):
+            self.log(f"Roadworks: {self.state.total_roadworks}")

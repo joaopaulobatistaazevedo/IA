@@ -94,7 +94,21 @@ RAIN_PROBABILITY = 0.15     # 10% de chance de chover a cada passo de simulaçã
 
 
 # ===== FALHAS EM ESTAÇÕES DE RECARGA =====
-STATION_FAILURE_PROBABILITY = 0.02  # 2% de chance de falha por hora
+STATION_FAILURE_PROBABILITY = 0.005  # 0.5% de chance de falha por hora
 STATION_REPAIR_TIME = 60.0          # minutos para reparar uma estação falhada
 STATION_CHECK_INTERVAL = 10.0        # minutos entre verificações de falhas
 
+# ===== EVENTOS DE TRÁFEGO (ACIDENTES E OBRAS) =====
+EVENT_CHECK_INTERVAL = 15.0         # verificar eventos a cada 15 minutos
+ACCIDENT_PROBABILITY = 0.01        # 10% de chance de acidente por verificação
+ROADWORK_PROBABILITY = 0.005        # 0.5% de chance de obras por verificação
+
+# Duração dos eventos (em minutos)
+ACCIDENT_DURATION_MIN = 20.0        # duração mínima de um acidente
+ACCIDENT_DURATION_MAX = 60.0        # duração máxima de um acidente
+ROADWORK_DURATION_MIN = 60.0        # duração mínima de obras
+ROADWORK_DURATION_MAX = 180.0       # duração máxima de obras
+
+# Impacto no tráfego (multiplicadores)
+ACCIDENT_TRAFFIC_MULTIPLIER = 2.5   # acidente aumenta tráfego em 2.5x
+ROADWORK_TRAFFIC_MULTIPLIER = 1.8   # obras aumentam tráfego em 1.8x
