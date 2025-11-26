@@ -95,6 +95,63 @@ class Graph:
                 best_node = node_id
         
         return best_node
+    
+
+    def is_station_operational(self, node_id: int) -> bool:
+        """Verifica se a estação no nó está operacional"""
+        node = self.nodes.get(node_id, {})
+        return node.get('station_operational', True)
+    
+    def set_station_operational(self, node_id: int, operational: bool):
+        """Define o estado operacional da estação no nó"""
+        if node_id in self.nodes:
+            self.nodes[node_id]['operational'] = operational
+
+    def get_all_stations(self, station_type: str = 'charger') -> List[int]:
+        """Retorna lista de IDs de todas as estações de um tipo"""
+        stations = []
+        for node_id, node_data in self.nodes.items():
+            if station_type == 'charger' and node_data.get('charger', False):
+                stations.append(node_id)
+            elif station_type == 'fuel' and node_data.get('fuel', False):
+                stations.append(node_id)
+        return stations
+    
+    def get_edge_traffic(self, from_node: int, to_node: int) -> float:
+        """Retorna o multiplicador de tráfego atual de uma aresta"""
+        edge = self.adjacency.get(from_node, {}).get(to_node, {})
+        return edge.get('traffic', 1.0)
+    
+    def set_edge_traffic(self, from_node: int, to_node: int, traffic: float):
+        """Define o multiplicador de tráfego de uma aresta (bidirecional)"""
+        if from_node in self.adjacency and to_node in self.adjacency[from_node]:
+            self.adjacency[from_node][to_node]['traffic'] = traffic
+        if to_node in self.adjacency and from_node in self.adjacency[to_node]:
+            self.adjacency[to_node][from_node]['traffic'] = traffic
+    
+    def get_random_edge(self):
+        """Retorna uma aresta aleatória do grafo"""
+        import random
+        if not self.adjacency:
+            return None, None
+        
+        from_node = random.choice(list(self.adjacency.keys()))
+        neighbors = list(self.adjacency[from_node].keys())
+        if not neighbors:
+            return None, None
+        
+        to_node = random.choice(neighbors)
+        return from_node, to_node
+    
+    def get_all_edges(self):
+        """Retorna lista de todas as arestas (sem duplicatas)"""
+        edges = set()
+        for from_node, neighbors in self.adjacency.items():
+            for to_node in neighbors.keys():
+                # Adicionar apenas uma vez (normalizar ordem)
+                edge = tuple(sorted([from_node, to_node]))
+                edges.add(edge)
+        return list(edges)
 
 
 # ===== ALGORITMOS DE PROCURA NÃO INFORMADA =====

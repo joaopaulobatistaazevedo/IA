@@ -32,6 +32,10 @@ class SystemState:
     total_co2: float = 0.0
     avg_waiting_time: float = 0.0
     fleet_occupancy: float = 0.0
+    station_failures_count: int = 0
+    station_repairs_count: int = 0
+    total_accidents: int = 0
+    total_roadworks: int = 0
     
     def is_rush_hour(self) -> bool:
         """Verifica se está em hora de ponta"""
@@ -87,7 +91,11 @@ class SystemState:
                 'total_cost': round(self.total_cost, 2),
                 'total_co2': round(self.total_co2, 2),
                 'avg_wait': round(self.avg_waiting_time, 2),
-                'occupancy': round(self.fleet_occupancy, 3)
+                'occupancy': round(self.fleet_occupancy, 3),
+                'station_failures': self.station_failures_count,
+                'station_repairs': self.station_repairs_count,
+                'total_accidents': self.total_accidents,
+                'total_roadworks': self.total_roadworks
             }
         }
     
