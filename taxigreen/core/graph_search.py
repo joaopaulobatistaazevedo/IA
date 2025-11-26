@@ -95,6 +95,27 @@ class Graph:
                 best_node = node_id
         
         return best_node
+    
+
+    def is_station_operational(self, node_id: int) -> bool:
+        """Verifica se a estação no nó está operacional"""
+        node = self.nodes.get(node_id, {})
+        return node.get('station_operational', True)
+    
+    def set_station_operational(self, node_id: int, operational: bool):
+        """Define o estado operacional da estação no nó"""
+        if node_id in self.nodes:
+            self.nodes[node_id]['operational'] = operational
+
+    def get_all_stations(self, station_type: str = 'charger') -> List[int]:
+        """Retorna lista de IDs de todas as estações de um tipo"""
+        stations = []
+        for node_id, node_data in self.nodes.items():
+            if station_type == 'charger' and node_data.get('charger', False):
+                stations.append(node_id)
+            elif station_type == 'fuel' and node_data.get('fuel', False):
+                stations.append(node_id)
+        return stations
 
 
 # ===== ALGORITMOS DE PROCURA NÃO INFORMADA =====

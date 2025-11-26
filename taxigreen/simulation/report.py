@@ -16,3 +16,8 @@ class Report:
         self.log(f"Total KM: {metrics['total_km']:.1f}")
         self.log(f"Empty KM: {metrics['empty_km']:.1f}")
         self.log(f"CO2 Emissions: {metrics['total_co2']:.1f}")
+                # Estatísticas de estações
+        failure_stats = self.state.__dict__
+        if 'station_failures_count' in failure_stats:
+            self.log(f"Station Failures: {failure_stats['station_failures_count']}")
+            self.log(f"Station Repairs: {failure_stats['station_repairs_count']}")
