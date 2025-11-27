@@ -47,24 +47,12 @@ RUSH_HOURS = [
     (17, 20)  # fim do dia
 ]
 
-# Distribuição geográfica de pedidos (por zona) NAO USADO
-ZONE_DEMAND_WEIGHTS = {
-    'centro': 0.4,
-    'universidade': 0.25,
-    'comercial': 0.2,
-    'residencial': 0.15
-}
 
 # ===== PARÂMETROS DE AMBIENTE =====
 # Emissões de CO2 (g/km)
 CO2_EV = 0  # considerando electricidade verde
 CO2_ICE = 120
 
-
-# ===== MÉTRICAS DE AVALIAÇÃO ===== NAO USADO
-MAX_WAITING_TIME = 15.0  # minutos - tempo máximo aceitável
-TARGET_OCCUPANCY_RATE = 0.75  # 75% - taxa de ocupação ideal
-MAX_EMPTY_KM_RATIO = 0.3  # 30% - máximo de km vazios
 
 # ===== CAMINHOS DE FICHEIROS =====
 import os
