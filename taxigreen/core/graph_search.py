@@ -466,6 +466,7 @@ def find_best_vehicle_for_request(
     
     search_functions = {
         'a_star': a_star,
+        'greedy_best_first': greedy_best_first,
         'uniform_cost_search': uniform_cost_search,
         'bfs': bfs,
         'dfs': dfs
@@ -476,10 +477,7 @@ def find_best_vehicle_for_request(
     best_plan = None
     best_score = float('inf')
     
-
     priority_mult = 1.0 / request.get_priority_score()
-    
-    # Obter multiplicador de tráfego baseado na hora
     traffic_mult = system_state.get_traffic_multiplier()
     
     for vehicle in vehicles:
@@ -489,52 +487,63 @@ def find_best_vehicle_for_request(
         if vehicle.capacidade < request.passageiros:
             continue
         
-        to_pickup = search_func(
-            graph,
-            vehicle.node_atual,
-            request.origem,
-            vehicle.tipo,
-            vehicle.autonomia,
-            minimize_empty_km=True,
-            is_raining=system_state.a_chover,
-            traffic_multiplier=traffic_mult  
-        )
-        
-        if not to_pickup:
-            continue
+        # Para algoritmos simples (BFS, DFS), adaptar chamada
+        if algorithm in ['bfs', 'dfs']:
+            to_pickup_path = search_func(graph, vehicle.node_atual, request.origem)
+            if not to_pickup_path:
+                continue
+            # Criar SearchResult manualmente para manter compatibilidade
+            to_pickup = SearchResult(to_pickup_path, 0.0, vehicle.autonomia, 0.0)
+            
+            to_dest_path = search_func(graph, request.origem, request.destino)
+            if not to_dest_path:
+                continue
+            to_dest = SearchResult(to_dest_path, 0.0, to_pickup.battery_after, 0.0)
+        else:
+            # Algoritmos avançados (A*, Greedy, UCS)
+            to_pickup = search_func(
+                graph,
+                vehicle.node_atual,
+                request.origem,
+                vehicle.tipo,
+                vehicle.autonomia,
+                minimize_empty_km=True,
+                is_raining=system_state.a_chover,
+                traffic_multiplier=traffic_mult
+            )
+            
+            if not to_pickup:
+                continue
 
-        if to_pickup.time > request.tempo_max_espera:
-            continue  
+            if to_pickup.time > request.tempo_max_espera:
+                continue
+            
+            to_dest = search_func(
+                graph,
+                request.origem,
+                request.destino,
+                vehicle.tipo,
+                to_pickup.battery_after,
+                is_raining=system_state.a_chover,
+                minimize_empty_km=False,
+                traffic_multiplier=traffic_mult
+            )
+            
+            if not to_dest:
+                continue
         
-        to_dest = search_func(
-            graph,
-            request.origem,
-            request.destino,
-            vehicle.tipo,
-            to_pickup.battery_after,
-            is_raining=system_state.a_chover,
-            minimize_empty_km=False,
-            traffic_multiplier=traffic_mult  
-        )
-        
-        if not to_dest:
-            continue
-        
-        # Calcular score multi-critério
+        # Calcular score multi-criterio
         total_cost = to_pickup.cost + to_dest.cost
-
-        # O tráfego já está aplicado nos edges durante A*/UCS
-        total_time = to_pickup.time + to_dest.time  # já inclui tráfego
-        
+        total_time = to_pickup.time + to_dest.time
         empty_km = to_pickup.distance
         
-        # Preferência ambiental do cliente
+        # Preferencia ambiental do cliente
         env_score = 0.0
         if request.preferencia_ambiental:
             if vehicle.tipo == 'ICE':
-                env_score = 50.0  # Cliente prefere EV, penalizar ICE
-            else:  # EV
-                env_score = -10.0  # Bonificar por atender preferência
+                env_score = 50.0
+            else:
+                env_score = -10.0
         
         # Score ponderado
         score = (
