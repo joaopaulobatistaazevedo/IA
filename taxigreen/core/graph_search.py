@@ -366,31 +366,92 @@ def a_star(graph: Graph, start: int, goal: int,
     return None
 
 
-def greedy_best_first(graph: Graph, start: int, goal: int) -> Optional[List[int]]:
-    """Greedy Best-First Search - apenas heurística"""
+def greedy_best_first(graph: Graph, start: int, goal: int,
+                     vehicle_type: str = 'EV', battery: float = 100.0,
+                     minimize_empty_km: bool = False,
+                     traffic_multiplier: float = 1.0,
+                     is_raining: bool = False) -> Optional[SearchResult]:
+
     if start == goal:
-        return [start]
+        return SearchResult([start], 0.0, battery, 0.0)
     
-    pq = [(graph.heuristic_euclidean(start, goal), start, [start])]
+    def heuristic(node: int, bat: float) -> float:
+        """Heurística melhorada: distância + urgência de bateria + condições"""
+        h_dist = graph.heuristic_euclidean(node, goal)
+        
+        if vehicle_type == 'EV':
+            # Penalizar se bateria está baixa
+            km_restantes = h_dist
+            bateria_necessaria = km_restantes * CONSUMPTION_PER_KM_EV
+            shortage = max(0, bateria_necessaria - bat)
+            
+            # Componente de urgência de bateria
+            battery_urgency = 0.0
+            if bat < BATTERY_LOW_THRESHOLD:
+                battery_urgency = (BATTERY_LOW_THRESHOLD - bat) * 2.0
+            
+            return h_dist + shortage * PENALIZACAO_BATTERY_SHORTAGE + battery_urgency
+        else:
+            return h_dist
+    
+    # Priority queue: (h_score, node, bateria, caminho, custo_real, tempo)
+    start_h = heuristic(start, battery)
+    pq = [(start_h, start, battery, [start], 0.0, 0.0)]
     visited = set()
     
     while pq:
-        _, current, path = heappop(pq)
+        h_score, current, bat, path, g_cost, time = heappop(pq)
         
-        if current in visited:
+        state_key = (current, round(bat, 1))
+        if state_key in visited:
             continue
-        visited.add(current)
+        visited.add(state_key)
         
         if current == goal:
-            return path
+            return SearchResult(path, g_cost, bat, time)
         
-        for neighbor in graph.get_neighbors(current):
-            if neighbor not in visited:
-                h = graph.heuristic_euclidean(neighbor, goal)
-                new_path = path + [neighbor]
-                heappush(pq, (h, neighbor, new_path))
+        for neighbor, edge_data in graph.get_neighbors(current).items():
+            distance = edge_data['distance']
+            traffic = edge_data['traffic']
+
+            if vehicle_type == 'EV':
+                consumption = distance * CONSUMPTION_PER_KM_EV
+                new_battery = bat - consumption
+                
+                if new_battery < BATTERY_CRITICAL_THRESHOLD:
+                    if graph.has_charger(current):
+                        new_battery = MAX_BATTERY - consumption
+                        recharge_time = RECHARGE_TIME
+                    else:
+                        continue
+                else:
+                    recharge_time = 0
+                
+                edge_cost = distance * CUSTO_EV_PER_KM
+            else:
+                new_battery = bat
+                edge_cost = distance * CUSTO_ICE_PER_KM
+                recharge_time = 0
+            
+            if minimize_empty_km:
+                edge_cost *= PENALIZACAO_KM_VAZIO
+            
+            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic * traffic_multiplier
+            if is_raining:
+                travel_time += RAIN_DELAY_PER_NODE
+            
+            new_g_cost = g_cost + edge_cost
+            new_time = time + travel_time + recharge_time
+            new_path = path + [neighbor]
+            
+            new_state = (neighbor, round(new_battery, 1))
+            
+            if new_state not in visited:
+                h = heuristic(neighbor, new_battery)
+                heappush(pq, (h, neighbor, new_battery, new_path, new_g_cost, new_time))
     
     return None
+
 
 
 # ===== PROCURA PARA ALOCAÇÃO DE VEÍCULOS =====
