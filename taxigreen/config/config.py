@@ -88,7 +88,7 @@ STATION_CHECK_INTERVAL = 10.0        # minutos entre verificações de falhas
 
 # ===== EVENTOS DE TRÁFEGO (ACIDENTES E OBRAS) =====
 EVENT_CHECK_INTERVAL = 15.0         # verificar eventos a cada 15 minutos
-ACCIDENT_PROBABILITY = 0.01        # 10% de chance de acidente por verificação
+ACCIDENT_PROBABILITY = 0.01        # 1% de chance de acidente por verificação
 ROADWORK_PROBABILITY = 0.005        # 0.5% de chance de obras por verificação
 
 # Duração dos eventos (em minutos)

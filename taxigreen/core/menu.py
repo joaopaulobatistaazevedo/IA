@@ -105,7 +105,7 @@ def ver_metricas():
         print(f"KM Total:           {metrics.get('total_km', 0):.1f} km")
         print(f"KM Vazios:          {metrics.get('empty_km', 0):.1f} km")
         print(f"Rácio KM Vazios:    {metrics.get('empty_ratio', 0)*100:.1f}%")
-        print(f"Custo Total:        {metrics.get('total_cost', 0):.2f} EUR")
+        print(f"Custo Total:        {metrics.get('total_cost', 0):.2f} €")
         print(f"Emissões CO2:       {metrics.get('total_co2', 0):.0f}g")
         
         print(f"\n{'-'*60}")
@@ -132,7 +132,7 @@ def ver_metricas():
                     print(f"  Viagens:    {stats.get('requests', 0)}")
                     print(f"  KM total:   {stats.get('km_total', 0):.1f}")
                     print(f"  KM vazios:  {stats.get('km_empty', 0):.1f}")
-                    print(f"  Custo:      {stats.get('cost', 0):.2f} EUR")
+                    print(f"  Custo:      {stats.get('cost', 0):.2f}€")
                     print(f"  CO2:        {stats.get('co2', 0):.0f}g")
                     print()
         

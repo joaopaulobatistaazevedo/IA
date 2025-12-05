@@ -40,7 +40,7 @@ class RouteExecutor:
         
         self.log(f" Distancia: {to_pickup.distance:.1f}km")
         self.log(f" Tempo:     {to_pickup.time:.1f}min")
-        self.log(f" Custo:     EUR{to_pickup.cost:.2f}")
+        self.log(f" Custo:     {to_pickup.cost:.2f}€")
         self.log(f" Bateria apos: {to_pickup.battery_after:.1f}%")
         
         self._execute_segment(vehicle, to_pickup, empty=True)
@@ -84,7 +84,7 @@ class RouteExecutor:
         
         self.log(f" Distancia: {to_dest.distance:.1f}km")
         self.log(f" Tempo:     {to_dest.time:.1f}min")
-        self.log(f" Custo:     EUR{to_dest.cost:.2f}")
+        self.log(f" Custo:     {to_dest.cost:.2f}€")
         self.log(f" Bateria apos: {to_dest.battery_after:.1f}%")
         
         self._execute_segment(vehicle, to_dest, empty=False)
@@ -190,7 +190,7 @@ class RouteExecutor:
         self.log(f" KM totais:           {total_km:.1f}km")
         self.log(f" KM vazios:           {empty_km:.1f}km ({empty_km/total_km*100:.1f}%)")
         self.log(f" Tempo total:         {total_time:.1f}min")
-        self.log(f" Custo:               EUR{total_cost:.2f}")
+        self.log(f" Custo:               {total_cost:.2f}€")
         self.log(f" Bateria final:       {vehicle.autonomia:.1f}%")
         self.log("-" * 80)
         self.log(f" Estatisticas acumuladas do veiculo:")
@@ -210,5 +210,5 @@ class RouteExecutor:
         self.log(f"{req.id} CONCLUIDO por {vehicle.id} | "
                  f"{total_km:.1f}km | "
                  f"{total_time:.1f}min | "
-                 f"EUR{total_cost:.2f}")
+                 f"{total_cost:.2f}€")
         self.log("")

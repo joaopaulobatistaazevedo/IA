@@ -233,7 +233,7 @@ class AlgorithmBenchmark:
             
             if stats['success_rate'] > 0:
                 time_str = f"{stats['avg_time_ms']:.2f} +/-{stats['std_time_ms']:.2f}"
-                cost_str = f"{stats['avg_cost']:.2f} EUR"
+                cost_str = f"{stats['avg_cost']:.2f}€"
                 path_str = f"{stats['avg_path_length']:.1f} nós"
             else:
                 time_str = "N/A"
@@ -256,7 +256,7 @@ class AlgorithmBenchmark:
             
             # Menor custo
             cheapest = min(successful_algos.items(), key=lambda x: x[1]['avg_cost'])
-            print(f"Menor custo:     {cheapest[0]} ({cheapest[1]['avg_cost']:.2f} EUR)")
+            print(f"Menor custo:     {cheapest[0]} ({cheapest[1]['avg_cost']:.2f}€)")
             
             # Caminho mais curto
             shortest = min(successful_algos.items(), key=lambda x: x[1]['avg_path_length'])

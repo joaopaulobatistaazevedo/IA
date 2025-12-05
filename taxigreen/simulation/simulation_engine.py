@@ -11,6 +11,7 @@ from simulation.event_manager import EventManager
 from infraestructure.state_persistence import StatePersistence
 from simulation.report import Report
 from simulation.event_manager import EventManager
+from simulation.route_monitor import RouteMonitor
 
 from core.systemState import SystemState
 from config.config import *
@@ -30,6 +31,11 @@ class SimulationEngine:
         self.event_manager = EventManager(self.graph, self.nodes, self.state, self.log)
         self.persistence = StatePersistence(self.state)
         self.report = Report(self.log, self.config, self.state)
+
+        self.route_monitor = RouteMonitor(
+            self.graph, self.nodes, self.state, 
+            self.event_manager, self.log, self.config
+        )
 
 
     def _setup_config(self, override):
@@ -101,6 +107,8 @@ class SimulationEngine:
         self.state.total_accidents = event_stats['total_accidents']
         self.state.total_roadworks = event_stats['total_roadworks']
 
+        self.route_monitor.check_vehicles_in_route()
+
         # guardar estado
         self.persistence.save()
 
@@ -137,6 +145,18 @@ class SimulationEngine:
 
         elapsed = time.time() - start_time
         self._print_simulation_footer(elapsed)
+
+        reroute_stats = self.route_monitor.get_stats()
+        if reroute_stats['total_reroutes'] > 0:
+            self.log("\n" + "="*80)
+            self.log("ESTATISTICAS DE RECALCULAMENTO DE ROTAS")
+            self.log("="*80)
+            self.log(f"Total de verificacoes:  {reroute_stats['total_checks']}")
+            self.log(f"Rotas recalculadas:     {reroute_stats['total_reroutes']}")
+            self.log(f"  - Rotas melhoradas:   {reroute_stats['routes_improved']}")
+            self.log(f"  - Rotas mantidas:     {reroute_stats['routes_kept']}")
+            self.log(f"Taxa de rerouting:      {reroute_stats['reroute_rate']:.2f}%")
+            self.log("="*80 + "\n")
 
         self.report.final_report()
         self.log_file.close()

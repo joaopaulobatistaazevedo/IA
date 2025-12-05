@@ -420,7 +420,7 @@ TRAJETO ATE O PASSAGEIRO (4 nodos):
       -> Praça da República (no 2) [+0.6km]
       -> Avenida Central (no 4) [+0.5km]
       -> Hospital de Braga (no 5) [+0.6km]
-   Distancia: 1.7km | Tempo: 2.6min | Custo: EUR0.17
+   Distancia: 1.7km | Tempo: 2.6min | Custo: 0.17€
 
 PASSAGEIRO A BORDO
 TRAJETO ATE O DESTINO (5 nodos):
@@ -430,7 +430,7 @@ TRAJETO ATE O DESTINO (5 nodos):
       -> Universidade do Minho (no 7) [+0.6km]
    FIM: Universidade do Minho (no 7)
 
-R0001 CONCLUIDO por EV01 | 3.7km | 5.5min | EUR0.37
+R0001 CONCLUIDO por EV01 | 3.7km | 5.5min | 0.37€
 ```
 
 ### Métricas Finais (`metrics.json`)
