@@ -366,31 +366,92 @@ def a_star(graph: Graph, start: int, goal: int,
     return None
 
 
-def greedy_best_first(graph: Graph, start: int, goal: int) -> Optional[List[int]]:
-    """Greedy Best-First Search - apenas heurística"""
+def greedy_best_first(graph: Graph, start: int, goal: int,
+                     vehicle_type: str = 'EV', battery: float = 100.0,
+                     minimize_empty_km: bool = False,
+                     traffic_multiplier: float = 1.0,
+                     is_raining: bool = False) -> Optional[SearchResult]:
+
     if start == goal:
-        return [start]
+        return SearchResult([start], 0.0, battery, 0.0)
     
-    pq = [(graph.heuristic_euclidean(start, goal), start, [start])]
+    def heuristic(node: int, bat: float) -> float:
+        """Heurística melhorada: distância + urgência de bateria + condições"""
+        h_dist = graph.heuristic_euclidean(node, goal)
+        
+        if vehicle_type == 'EV':
+            # Penalizar se bateria está baixa
+            km_restantes = h_dist
+            bateria_necessaria = km_restantes * CONSUMPTION_PER_KM_EV
+            shortage = max(0, bateria_necessaria - bat)
+            
+            # Componente de urgência de bateria
+            battery_urgency = 0.0
+            if bat < BATTERY_LOW_THRESHOLD:
+                battery_urgency = (BATTERY_LOW_THRESHOLD - bat) * 2.0
+            
+            return h_dist + shortage * PENALIZACAO_BATTERY_SHORTAGE + battery_urgency
+        else:
+            return h_dist
+    
+    # Priority queue: (h_score, node, bateria, caminho, custo_real, tempo)
+    start_h = heuristic(start, battery)
+    pq = [(start_h, start, battery, [start], 0.0, 0.0)]
     visited = set()
     
     while pq:
-        _, current, path = heappop(pq)
+        h_score, current, bat, path, g_cost, time = heappop(pq)
         
-        if current in visited:
+        state_key = (current, round(bat, 1))
+        if state_key in visited:
             continue
-        visited.add(current)
+        visited.add(state_key)
         
         if current == goal:
-            return path
+            return SearchResult(path, g_cost, bat, time)
         
-        for neighbor in graph.get_neighbors(current):
-            if neighbor not in visited:
-                h = graph.heuristic_euclidean(neighbor, goal)
-                new_path = path + [neighbor]
-                heappush(pq, (h, neighbor, new_path))
+        for neighbor, edge_data in graph.get_neighbors(current).items():
+            distance = edge_data['distance']
+            traffic = edge_data['traffic']
+
+            if vehicle_type == 'EV':
+                consumption = distance * CONSUMPTION_PER_KM_EV
+                new_battery = bat - consumption
+                
+                if new_battery < BATTERY_CRITICAL_THRESHOLD:
+                    if graph.has_charger(current):
+                        new_battery = MAX_BATTERY - consumption
+                        recharge_time = RECHARGE_TIME
+                    else:
+                        continue
+                else:
+                    recharge_time = 0
+                
+                edge_cost = distance * CUSTO_EV_PER_KM
+            else:
+                new_battery = bat
+                edge_cost = distance * CUSTO_ICE_PER_KM
+                recharge_time = 0
+            
+            if minimize_empty_km:
+                edge_cost *= PENALIZACAO_KM_VAZIO
+            
+            travel_time = (distance / VELOCIDADE_MEDIA) * 60 * traffic * traffic_multiplier
+            if is_raining:
+                travel_time += RAIN_DELAY_PER_NODE
+            
+            new_g_cost = g_cost + edge_cost
+            new_time = time + travel_time + recharge_time
+            new_path = path + [neighbor]
+            
+            new_state = (neighbor, round(new_battery, 1))
+            
+            if new_state not in visited:
+                h = heuristic(neighbor, new_battery)
+                heappush(pq, (h, neighbor, new_battery, new_path, new_g_cost, new_time))
     
     return None
+
 
 
 # ===== PROCURA PARA ALOCAÇÃO DE VEÍCULOS =====
@@ -405,6 +466,7 @@ def find_best_vehicle_for_request(
     
     search_functions = {
         'a_star': a_star,
+        'greedy_best_first': greedy_best_first,
         'uniform_cost_search': uniform_cost_search,
         'bfs': bfs,
         'dfs': dfs
@@ -415,10 +477,7 @@ def find_best_vehicle_for_request(
     best_plan = None
     best_score = float('inf')
     
-
     priority_mult = 1.0 / request.get_priority_score()
-    
-    # Obter multiplicador de tráfego baseado na hora
     traffic_mult = system_state.get_traffic_multiplier()
     
     for vehicle in vehicles:
@@ -428,52 +487,63 @@ def find_best_vehicle_for_request(
         if vehicle.capacidade < request.passageiros:
             continue
         
-        to_pickup = search_func(
-            graph,
-            vehicle.node_atual,
-            request.origem,
-            vehicle.tipo,
-            vehicle.autonomia,
-            minimize_empty_km=True,
-            is_raining=system_state.a_chover,
-            traffic_multiplier=traffic_mult  
-        )
-        
-        if not to_pickup:
-            continue
+        # Para algoritmos simples (BFS, DFS), adaptar chamada
+        if algorithm in ['bfs', 'dfs']:
+            to_pickup_path = search_func(graph, vehicle.node_atual, request.origem)
+            if not to_pickup_path:
+                continue
+            # Criar SearchResult manualmente para manter compatibilidade
+            to_pickup = SearchResult(to_pickup_path, 0.0, vehicle.autonomia, 0.0)
+            
+            to_dest_path = search_func(graph, request.origem, request.destino)
+            if not to_dest_path:
+                continue
+            to_dest = SearchResult(to_dest_path, 0.0, to_pickup.battery_after, 0.0)
+        else:
+            # Algoritmos avançados (A*, Greedy, UCS)
+            to_pickup = search_func(
+                graph,
+                vehicle.node_atual,
+                request.origem,
+                vehicle.tipo,
+                vehicle.autonomia,
+                minimize_empty_km=True,
+                is_raining=system_state.a_chover,
+                traffic_multiplier=traffic_mult
+            )
+            
+            if not to_pickup:
+                continue
 
-        if to_pickup.time > request.tempo_max_espera:
-            continue  
+            if to_pickup.time > request.tempo_max_espera:
+                continue
+            
+            to_dest = search_func(
+                graph,
+                request.origem,
+                request.destino,
+                vehicle.tipo,
+                to_pickup.battery_after,
+                is_raining=system_state.a_chover,
+                minimize_empty_km=False,
+                traffic_multiplier=traffic_mult
+            )
+            
+            if not to_dest:
+                continue
         
-        to_dest = search_func(
-            graph,
-            request.origem,
-            request.destino,
-            vehicle.tipo,
-            to_pickup.battery_after,
-            is_raining=system_state.a_chover,
-            minimize_empty_km=False,
-            traffic_multiplier=traffic_mult  
-        )
-        
-        if not to_dest:
-            continue
-        
-        # Calcular score multi-critério
+        # Calcular score multi-criterio
         total_cost = to_pickup.cost + to_dest.cost
-
-        # O tráfego já está aplicado nos edges durante A*/UCS
-        total_time = to_pickup.time + to_dest.time  # já inclui tráfego
-        
+        total_time = to_pickup.time + to_dest.time
         empty_km = to_pickup.distance
         
-        # Preferência ambiental do cliente
+        # Preferencia ambiental do cliente
         env_score = 0.0
         if request.preferencia_ambiental:
             if vehicle.tipo == 'ICE':
-                env_score = 50.0  # Cliente prefere EV, penalizar ICE
-            else:  # EV
-                env_score = -10.0  # Bonificar por atender preferência
+                env_score = 50.0
+            else:
+                env_score = -10.0
         
         # Score ponderado
         score = (

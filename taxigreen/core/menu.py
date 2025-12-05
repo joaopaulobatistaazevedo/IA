@@ -22,11 +22,12 @@ def menu_principal():
         print("3. Simulação com Requests Predefinidas")
         print("4. Simular Viagem Única (A -> B)")
         print("5. Gestão de Ficheiros de Requests")
-        print("6. Visualizar Mapa")
-        print("7. Adicionar Veículo")
-        print("8. Listar Veículos")
-        print("9. Ver Métricas")
-        print("10. Sair")
+        print("6. Benchmark de Algoritmos")
+        print("7. Visualizar Mapa")
+        print("8. Adicionar Veículo")
+        print("9. Listar Veículos")
+        print("10. Ver Métricas")
+        print("11. Sair")
         print("-"*60)
         
         escolha = input("\nEscolha uma opção: ").strip()
@@ -42,14 +43,16 @@ def menu_principal():
         elif escolha == '5':
             gerir_ficheiros_requests()
         elif escolha == '6':
-            mostrar_mapa()
+            executar_benchmark()
         elif escolha == '7':
-            adicionar_veiculo()
+            mostrar_mapa()
         elif escolha == '8':
-            listar_veiculos()
+            adicionar_veiculo()
         elif escolha == '9':
-            ver_metricas()
+            listar_veiculos()
         elif escolha == '10':
+            ver_metricas()
+        elif escolha == '11':
             print("\nAté breve!")
             break
         else:
@@ -99,11 +102,10 @@ def ver_metricas():
         print(f"\n{'-'*60}")
         print("OPERAÇÃO DA FROTA")
         print(f"{'-'*60}")
-        # Métricas são atualizadas automaticamente em SystemState.to_dict()
         print(f"KM Total:           {metrics.get('total_km', 0):.1f} km")
         print(f"KM Vazios:          {metrics.get('empty_km', 0):.1f} km")
         print(f"Rácio KM Vazios:    {metrics.get('empty_ratio', 0)*100:.1f}%")
-        print(f"Custo Total:        {metrics.get('total_cost', 0):.2f} €")
+        print(f"Custo Total:        {metrics.get('total_cost', 0):.2f} EUR")
         print(f"Emissões CO2:       {metrics.get('total_co2', 0):.0f}g")
         
         print(f"\n{'-'*60}")
@@ -114,7 +116,6 @@ def ver_metricas():
         
         print(f"\n{'-'*60}\n")
         
-        # Estatísticas por veículo sempre disponíveis após simulação
         if input("Ver estatísticas por veículo? (s/N): ").lower() == 's':
             if os.path.exists(SIMULATION_STATE_FILE):
                 with open(SIMULATION_STATE_FILE, 'r', encoding='utf-8') as f:
@@ -131,7 +132,7 @@ def ver_metricas():
                     print(f"  Viagens:    {stats.get('requests', 0)}")
                     print(f"  KM total:   {stats.get('km_total', 0):.1f}")
                     print(f"  KM vazios:  {stats.get('km_empty', 0):.1f}")
-                    print(f"  Custo:      {stats.get('cost', 0):.2f} €")
+                    print(f"  Custo:      {stats.get('cost', 0):.2f} EUR")
                     print(f"  CO2:        {stats.get('co2', 0):.0f}g")
                     print()
         
@@ -144,10 +145,10 @@ def ver_metricas():
 def selecionar_algoritmo():
     algoritmos = {
         '1': ('a_star', 'A* (A-Star)'),
-        '2': ('uniform_cost_search', 'Uniform Cost Search'),
-        '3': ('bfs', 'Breadth-First Search (BFS)'),
-        '4': ('dfs', 'Depth-First Search (DFS)'),
-        '5': ('greedy_best_first', 'Greedy Best First'),
+        '2': ('greedy_best_first', 'Greedy Best First'),
+        '3': ('uniform_cost_search', 'Uniform Cost Search'),
+        '4': ('bfs', 'Breadth-First Search (BFS)'),
+        '5': ('dfs', 'Depth-First Search (DFS)'),
     }
     
     print("\n" + "-"*60)
@@ -158,7 +159,7 @@ def selecionar_algoritmo():
     print("-"*60)
     
     while True:
-        escolha = input("\nEscolha o algoritmo (1-5): ").strip()
+        escolha = input("\nEscolha o algoritmo (1-5) [1]: ").strip() or '1'
         
         if escolha in algoritmos:
             algo_id, algo_nome = algoritmos[escolha]
@@ -166,6 +167,20 @@ def selecionar_algoritmo():
             return algo_id
         else:
             print("Opção inválida! Escolha entre 1 e 5.")
+
+
+def executar_benchmark():
+    """Executa o benchmark de algoritmos"""
+    from tests.algorithm_benchmark import run_benchmark_interactive
+    
+    try:
+        run_benchmark_interactive()
+    except Exception as e:
+        print(f"\nErro ao executar benchmark: {e}")
+        import traceback
+        traceback.print_exc()
+    
+    input("\nPressione ENTER para continuar...")
 
 
 def executar_simulacao_automatica():
@@ -259,7 +274,6 @@ def executar_simulacao_requests_predefinidas():
             print("Número inválido")
             input("\nPressione ENTER para continuar...")
             return
-        
         
         requests = loader.load_from_file(filename)
         valid, invalid, errors = loader.validate_requests(requests, nodes)
