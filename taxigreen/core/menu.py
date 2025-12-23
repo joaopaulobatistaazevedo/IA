@@ -1,6 +1,5 @@
-import sys
-import os
 import json
+import os
 import webbrowser
 
 from interface.server import abrir_mapa

@@ -5,14 +5,16 @@ Todos os parâmetros do sistema num único lugar
 
 # ===== PARÂMETROS DE VEÍCULOS =====
 MAX_BATTERY = 100.0
+MAX_FUEL = 100.0  # % tanque para ICE
 CONSUMPTION_PER_KM_EV = 1.0  # % bateria por km
+CONSUMPTION_PER_KM_ICE = 0.8  # % combustível por km (tanque ~50L, 8L/100km)
 CUSTO_EV_PER_KM = 0.10  # €/km
 CUSTO_ICE_PER_KM = 0.25  # €/km
 VELOCIDADE_MEDIA = 40.0  # km/h
 
 # Tempos de reabastecimento
-RECHARGE_TIME = 15.0  # minutos para recarga completa
-REFUEL_TIME = 5.0     # minutos para abastecimento NAO USADO
+RECHARGE_TIME = 15.0  # minutos para recarga completa EV
+REFUEL_TIME = 5.0     # minutos para abastecimento ICE
 
 # Limites de autonomia para decisões automáticas
 BATTERY_LOW_THRESHOLD = 25.0  # % - procurar recarga
@@ -57,7 +59,7 @@ CO2_ICE = 120
 # ===== CAMINHOS DE FICHEIROS =====
 import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "..", "interface", "data")
+DATA_DIR = os.path.join(BASE_DIR, "..", "data")
 DATA_DIR = os.path.normpath(DATA_DIR)
 
 GRAPH_FILE = os.path.join(DATA_DIR, "graph.json")

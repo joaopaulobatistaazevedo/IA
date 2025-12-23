@@ -10,7 +10,6 @@ from simulation.maintenance_manager import MaintenanceManager
 from simulation.event_manager import EventManager
 from infraestructure.state_persistence import StatePersistence
 from simulation.report import Report
-from simulation.event_manager import EventManager
 from simulation.route_monitor import RouteMonitor
 
 from core.systemState import SystemState

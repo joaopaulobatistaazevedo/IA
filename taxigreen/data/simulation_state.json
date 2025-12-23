@@ -1,40 +1,23 @@
 {
-  "time": 71.52,
+  "time": 0.2,
   "hour": 8,
-  "traffic": "moderado",
+  "traffic": "muito_congestionado",
   "vehicles": [
     {
       "id": "EV01",
       "type": "EV",
-      "lat": 41.5454,
-      "lon": -8.426,
-      "battery": 73.2,
-      "node": 2,
+      "lat": 41.5505,
+      "lon": -8.4266,
+      "battery": 85.0,
+      "node": 1,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.559,
-          "lon": -8.425
-        },
-        {
-          "lat": 41.555,
-          "lon": -8.435
-        },
-        {
-          "lat": 41.551,
-          "lon": -8.431
-        },
-        {
-          "lat": 41.5454,
-          "lon": -8.426
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 16.0,
-        "km_empty": 4.0,
-        "requests": 4,
-        "cost": 1.54,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
@@ -43,435 +26,115 @@
       "type": "EV",
       "lat": 41.5607,
       "lon": -8.3989,
-      "battery": 59.80000000000001,
+      "battery": 70.0,
       "node": 7,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.565,
-          "lon": -8.405
-        },
-        {
-          "lat": 41.558,
-          "lon": -8.402
-        },
-        {
-          "lat": 41.5607,
-          "lon": -8.3989
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 16.0,
-        "km_empty": 3.0,
-        "requests": 3,
-        "cost": 1.27,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
     {
       "id": "EV03",
       "type": "EV",
-      "lat": 41.5498,
-      "lon": -8.4079,
-      "battery": 33.69999999999998,
-      "node": 28,
+      "lat": 41.5539,
+      "lon": -8.4085,
+      "battery": 45.0,
+      "node": 10,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.539,
-          "lon": -8.432
-        },
-        {
-          "lat": 41.543,
-          "lon": -8.428
-        },
-        {
-          "lat": 41.542,
-          "lon": -8.418
-        },
-        {
-          "lat": 41.5539,
-          "lon": -8.4085
-        },
-        {
-          "lat": 41.5498,
-          "lon": -8.4079
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 17.0,
-        "km_empty": 4.0,
-        "requests": 4,
-        "cost": 1.36,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
     {
       "id": "EV04",
       "type": "EV",
-      "lat": 41.5505,
-      "lon": -8.4266,
-      "battery": 54.0,
-      "node": 1,
+      "lat": 41.5454,
+      "lon": -8.426,
+      "battery": 60.0,
+      "node": 2,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.548,
-          "lon": -8.438
-        },
-        {
-          "lat": 41.552,
-          "lon": -8.44
-        },
-        {
-          "lat": 41.555,
-          "lon": -8.435
-        },
-        {
-          "lat": 41.551,
-          "lon": -8.431
-        },
-        {
-          "lat": 41.5505,
-          "lon": -8.4266
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 8.0,
-        "km_empty": 4.0,
-        "requests": 2,
-        "cost": 0.91,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
     {
       "id": "ICE01",
       "type": "ICE",
-      "lat": 41.548,
-      "lon": -8.405,
+      "lat": 41.5495,
+      "lon": -8.4198,
       "battery": null,
-      "node": 19,
+      "node": 5,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.5495,
-          "lon": -8.4198
-        },
-        {
-          "lat": 41.5475,
-          "lon": -8.422
-        },
-        {
-          "lat": 41.545,
-          "lon": -8.41
-        },
-        {
-          "lat": 41.548,
-          "lon": -8.405
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 3.0,
-        "km_empty": 1.0,
-        "requests": 1,
-        "cost": 0.65,
-        "co2": 360.0
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
+        "co2": 0.0
       }
     },
     {
       "id": "ICE02",
       "type": "ICE",
-      "lat": 41.562,
-      "lon": -8.418,
+      "lat": 41.538,
+      "lon": -8.414,
       "battery": null,
-      "node": 14,
+      "node": 11,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.538,
-          "lon": -8.414
-        },
-        {
-          "lat": 41.542,
-          "lon": -8.418
-        },
-        {
-          "lat": 41.5539,
-          "lon": -8.4085
-        },
-        {
-          "lat": 41.556,
-          "lon": -8.42
-        },
-        {
-          "lat": 41.562,
-          "lon": -8.418
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 4.0,
-        "km_empty": 1.0,
-        "requests": 1,
-        "cost": 0.77,
-        "co2": 480.0
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
+        "co2": 0.0
       }
     },
     {
       "id": "ICE03",
       "type": "ICE",
-      "lat": 41.5505,
-      "lon": -8.4266,
+      "lat": 41.555,
+      "lon": -8.435,
       "battery": null,
-      "node": 1,
+      "node": 21,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.555,
-          "lon": -8.435
-        },
-        {
-          "lat": 41.551,
-          "lon": -8.431
-        },
-        {
-          "lat": 41.5505,
-          "lon": -8.4266
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 2.0,
-        "km_empty": 1.0,
-        "requests": 1,
-        "cost": 0.68,
-        "co2": 240.0
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
+        "co2": 0.0
       }
     }
   ],
-  "requests": [
-    {
-      "id": "R0001",
-      "pickup": 30,
-      "dropoff": 28,
-      "passengers": 1,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": true,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV03"
-    },
-    {
-      "id": "R0002",
-      "pickup": 19,
-      "dropoff": 18,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV03"
-    },
-    {
-      "id": "R0003",
-      "pickup": 3,
-      "dropoff": 6,
-      "passengers": 3,
-      "premium": true,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0004",
-      "pickup": 23,
-      "dropoff": 18,
-      "passengers": 3,
-      "premium": false,
-      "urgent": true,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV03"
-    },
-    {
-      "id": "R0005",
-      "pickup": 9,
-      "dropoff": 16,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV02"
-    },
-    {
-      "id": "R0006",
-      "pickup": 21,
-      "dropoff": 23,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": true,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV04"
-    },
-    {
-      "id": "R0007",
-      "pickup": 2,
-      "dropoff": 8,
-      "passengers": 1,
-      "premium": true,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV02"
-    },
-    {
-      "id": "R0008",
-      "pickup": 12,
-      "dropoff": 14,
-      "passengers": 1,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "ICE02"
-    },
-    {
-      "id": "R0009",
-      "pickup": 19,
-      "dropoff": 26,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0010",
-      "pickup": 3,
-      "dropoff": 1,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "ICE03"
-    },
-    {
-      "id": "R0011",
-      "pickup": 4,
-      "dropoff": 19,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "ICE01"
-    },
-    {
-      "id": "R0012",
-      "pickup": 18,
-      "dropoff": 28,
-      "passengers": 2,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV03"
-    },
-    {
-      "id": "R0013",
-      "pickup": 9,
-      "dropoff": 7,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV02"
-    },
-    {
-      "id": "R0014",
-      "pickup": 32,
-      "dropoff": 15,
-      "passengers": 1,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0015",
-      "pickup": 21,
-      "dropoff": 2,
-      "passengers": 3,
-      "premium": false,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV01"
-    },
-    {
-      "id": "R0016",
-      "pickup": 21,
-      "dropoff": 1,
-      "passengers": 1,
-      "premium": true,
-      "urgent": false,
-      "eco_preference": false,
-      "status": "completed",
-      "time_waiting": 0.0,
-      "assigned_to": "EV04"
-    }
-  ],
-  "active_path": [
-    {
-      "lat": 41.548,
-      "lon": -8.438
-    },
-    {
-      "lat": 41.552,
-      "lon": -8.44
-    },
-    {
-      "lat": 41.555,
-      "lon": -8.435
-    },
-    {
-      "lat": 41.551,
-      "lon": -8.431
-    },
-    {
-      "lat": 41.5505,
-      "lon": -8.4266
-    }
-  ],
+  "requests": [],
+  "active_path": [],
   "metrics": {
-    "total_requests": 16,
-    "completed": 16,
+    "total_requests": 0,
+    "completed": 0,
     "rejected": 0,
     "total_km": 0.0,
     "empty_km": 0.0,
@@ -479,6 +142,10 @@
     "total_cost": 0.0,
     "total_co2": 0.0,
     "avg_wait": 0.0,
-    "occupancy": 0.0
+    "occupancy": 0.0,
+    "station_failures": 0,
+    "station_repairs": 0,
+    "total_accidents": 0,
+    "total_roadworks": 0
   }
 }

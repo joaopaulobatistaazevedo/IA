@@ -4,7 +4,7 @@ Define a estrutura completa do estado para simulação
 """
 
 from dataclasses import dataclass, field
-from typing import List, Dict
+from typing import Dict, List
 import json
 
 from domain.vehicle import VehicleState

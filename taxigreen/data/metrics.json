@@ -1,6 +1,6 @@
 {
-  "total_requests": 16,
-  "completed": 16,
+  "total_requests": 0,
+  "completed": 0,
   "rejected": 0,
   "total_km": 0.0,
   "empty_km": 0.0,
@@ -8,5 +8,9 @@
   "total_cost": 0.0,
   "total_co2": 0.0,
   "avg_wait": 0.0,
-  "occupancy": 0.0
+  "occupancy": 0.0,
+  "station_failures": 0,
+  "station_repairs": 0,
+  "total_accidents": 0,
+  "total_roadworks": 0
 }

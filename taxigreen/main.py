@@ -1,6 +1,3 @@
-import sys
-import os
-
 from core.menu import menu_principal
 
 if __name__ == "__main__":

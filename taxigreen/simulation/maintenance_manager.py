@@ -1,6 +1,5 @@
 import random
 from core.graph_search import a_star
-from simulation.event_manager import EventManager
 from config.config import (
     MAX_BATTERY, 
     STATION_FAILURE_PROBABILITY,
@@ -25,7 +24,6 @@ class MaintenanceManager:
         
         # Inicializar todas as estações como operacionais
         self._initialize_stations()
-        self.event_manager = EventManager(self.graph, self.nodes, self.state, self.log)
     
     def _initialize_stations(self):
         """Inicializa todas as estações como operacionais"""
