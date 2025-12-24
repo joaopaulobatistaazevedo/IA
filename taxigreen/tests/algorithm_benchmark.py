@@ -16,9 +16,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.config import *
-from core.graph_search import (
+from core.graph import Graph
+from core.search_algorithms import (
     a_star, greedy_best_first, uniform_cost_search,
-    bfs, dfs, SearchResult, Graph
+    bfs, dfs, SearchResult
 )
 from simulation.graph_loader import GraphLoader
 from simulation.request_loader import RequestLoader

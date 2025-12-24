@@ -5,7 +5,8 @@ Detecta quando veículos em rota precisam de recalcular devido a eventos de trá
 """
 
 from typing import List, Optional, Set, Tuple
-from core.graph_search import find_best_vehicle_for_request, SearchResult, a_star, greedy_best_first, uniform_cost_search
+from core.search_algorithms import SearchResult, a_star, greedy_best_first, uniform_cost_search
+from core.vehicle_allocation import find_best_vehicle_for_request
 
 
 class RouteMonitor:

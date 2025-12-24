@@ -1,4 +1,4 @@
-from core.graph_search import find_best_vehicle_for_request
+from core.vehicle_allocation import find_best_vehicle_for_request
 
 class RequestProcessor:
 

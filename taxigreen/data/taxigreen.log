@@ -1,25 +1,81 @@
-[23:58:13] === TaxiGreen Started ===
-[23:58:13] Station Posto Mobilidade - UM initialized as operational
-[23:58:13] Station Estação EV Braga Parque initialized as operational
-[23:58:13] Station Carregador Altice Forum initialized as operational
-[23:58:13] Station Recarga Minho Center initialized as operational
-[23:58:13] Station Galp - Lamaçães initialized as operational
-[23:58:13] Station BP - Celeiros initialized as operational
-[23:58:13] Station Prio - Dume initialized as operational
-[23:58:13] Station Repsol - Sul initialized as operational
-[23:58:13] 
+[00:25:16] === TaxiGreen Started ===
+[00:25:16] Station Posto Mobilidade - UM initialized as operational
+[00:25:16] Station Estação EV Braga Parque initialized as operational
+[00:25:16] Station Carregador Altice Forum initialized as operational
+[00:25:16] Station Recarga Minho Center initialized as operational
+[00:25:16] Station Galp - Lamaçães initialized as operational
+[00:25:16] Station BP - Celeiros initialized as operational
+[00:25:16] Station Prio - Dume initialized as operational
+[00:25:16] Station Repsol - Sul initialized as operational
+[00:25:16] 
 Initializing fleet: 7 vehicles
-[23:58:13] ------------------------------------------------------------
-[23:58:13] EV01 (EV) - Node 1
-[23:58:13] EV02 (EV) - Node 7
-[23:58:13] EV03 (EV) - Node 10
-[23:58:13] EV04 (EV) - Node 2
-[23:58:13] ICE01 (ICE) - Node 5
-[23:58:13] ICE02 (ICE) - Node 11
-[23:58:13] ICE03 (ICE) - Node 21
-[23:58:13] ------------------------------------------------------------
-[23:58:13] Starting simulation: 0.1h (60 steps)
-[23:58:13] Fleet: 7 vehicles
-[23:58:13] Algorithm: A_STAR
-[23:58:13] ------------------------------------------------------------
-[23:58:13] Progress: 0.0% (0/60)
+[00:25:16] ------------------------------------------------------------
+[00:25:16] EV01 (EV) - Node 1
+[00:25:16] EV02 (EV) - Node 7
+[00:25:16] EV03 (EV) - Node 20
+[00:25:16] EV04 (EV) - Node 15
+[00:25:16] ICE01 (ICE) - Node 2
+[00:25:16] ICE02 (ICE) - Node 11
+[00:25:16] ICE03 (ICE) - Node 4
+[00:25:16] ------------------------------------------------------------
+[00:25:16] Starting simulation: 0.1h (60 steps)
+[00:25:16] Fleet: 7 vehicles
+[00:25:16] Algorithm: A_STAR
+[00:25:16] ------------------------------------------------------------
+[00:25:16] Progress: 0.0% (0/60)
+[00:25:22] 
+Processing 1 requests | 7 vehicles available
+[00:25:22] 
+[00:25:22] ================================================================================
+[00:25:22]  ATRIBUICAO: EV02 -> R0001
+[00:25:22] ================================================================================
+[00:25:22]  Origem:  Rotunda UM (no 24)
+[00:25:22]  Destino: Arco da Porta Nova (no 3)
+[00:25:22]  Passageiros: 2
+[00:25:22] 
+[00:25:22] A CAMINHO DO PASSAGEIRO
+[00:25:22] TRAJETO ATE O PASSAGEIRO (2 nodos):
+[00:25:22] 
+[00:25:22]    INICIO: Universidade do Minho (no 7)
+[00:25:22]    FIM:    Rotunda UM (no 24)
+[00:25:22] 
+[00:25:22]    Distancia total calculada: 0.6km
+[00:25:22]  Distancia: 0.6km
+[00:25:22]  Tempo:     1.6min
+[00:25:22]  Custo:     0.12€
+[00:25:22]  Bateria apos: 69.4%
+[00:25:22]  Passageiro(s) a bordo
+[00:25:22] PASSAGEIRO A BORDO
+[00:25:22] TRAJETO ATE O DESTINO (3 nodos):
+[00:25:22] 
+[00:25:22]    INICIO: Rotunda UM (no 24)
+[00:25:22]       -> Real (no 21) [+1.0km]
+[00:25:22]    FIM:    Arco da Porta Nova (no 3)
+[00:25:22] 
+[00:25:22]    Distancia total calculada: 2.1km
+[00:25:22]  Distancia: 2.1km
+[00:25:22]  Tempo:     6.5min
+[00:25:22]  Custo:     0.21€
+[00:25:22]  Bateria apos: 67.3%
+[00:25:22] 
+[00:25:22] RESUMO DA VIAGEM
+[00:25:22] --------------------------------------------------------------------------------
+[00:25:22]  Pedido:              R0001
+[00:25:22]  Veiculo:             EV02 (EV)
+[00:25:22] --------------------------------------------------------------------------------
+[00:25:22]  KM totais:           2.7km
+[00:25:22]  KM vazios:           0.6km (22.2%)
+[00:25:22]  Tempo total:         8.2min
+[00:25:22]  Custo:               0.33€
+[00:25:22]  Bateria final:       67.3%
+[00:25:22] --------------------------------------------------------------------------------
+[00:25:22]  Estatisticas acumuladas do veiculo:
+[00:25:22]     Viagens completadas:  1
+[00:25:22]     KM total acumulado:   2.7km
+[00:25:22]     KM vazio acumulado:   0.6km
+[00:25:22]     Custo Total:          0.33€
+[00:25:22]     CO2 emitido:          0g (veiculo eletrico)
+[00:25:22] --------------------------------------------------------------------------------
+[00:25:22] 
+[00:25:22] R0001 CONCLUIDO por EV02 | 2.7km | 8.2min | 0.33€
+[00:25:22] 

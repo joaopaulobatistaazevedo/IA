@@ -29,7 +29,7 @@ class RequestGenerator:
             timestamp=datetime.now(),
             prioridade=prioridade,
             preferencia_ambiental=random.random() < 0.30,
-            tempo_max_espera=tempo_max,  # ← NOVO
+            tempo_max_espera=tempo_max,  
             status='pending'
         )
 

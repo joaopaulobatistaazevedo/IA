@@ -17,12 +17,12 @@ class SystemState:
     vehicles: Dict[str, VehicleState] = field(default_factory=dict)
     requests: Dict[str, RequestState] = field(default_factory=dict)
     tempo_atual: float = 0.0  # minutos desde início da simulação
-    hora_dia: int = 8  # hora do dia (0-23)
+    hora_dia: int = 8  
     condicao_trafego: str = 'moderado'
     active_path: List[Dict[str, float]] = field(default_factory=list)
-    a_chover: bool = False  # Indica se está a chover
+    a_chover: bool = False  
     
-    # Métricas agregadas
+    # Métricas
     total_requests: int = 0
     completed_requests: int = 0
     rejected_requests: int = 0
@@ -37,14 +37,6 @@ class SystemState:
     total_accidents: int = 0
     total_roadworks: int = 0
     
-    def is_rush_hour(self) -> bool:
-        """Verifica se está em hora de ponta"""
-        from config.config import RUSH_HOURS
-        for inicio, fim in RUSH_HOURS:
-            if inicio <= self.hora_dia < fim:
-                return True
-        return False
-    
     def get_available_vehicles(self) -> List[VehicleState]:
         """Retorna veículos disponíveis (idle ou em_rota sem passageiro)"""
         return [v for v in self.vehicles.values() if v.estado in ['idle', 'em_rota']]
@@ -53,6 +45,15 @@ class SystemState:
         """Retorna pedidos pendentes ordenados por prioridade"""
         pending = [r for r in self.requests.values() if r.status == 'pending']
         return sorted(pending, key=lambda r: r.get_priority_score())
+    
+
+    def is_rush_hour(self) -> bool:
+        """Verifica se está em hora de ponta"""
+        from config.config import RUSH_HOURS
+        for inicio, fim in RUSH_HOURS:
+            if inicio <= self.hora_dia < fim:
+                return True
+        return False
     
     def update_metrics(self):
         """Atualiza métricas agregadas"""
@@ -117,7 +118,7 @@ class SystemState:
             return TRAFFIC_MULTIPLIER_PEAK_RUSH
     
         return TRAFFIC_MULTIPLIER_RUSH
-
+    
     def is_raining(self) -> bool:
         """Determina se está a chover baseado em probabilidade"""
         import random

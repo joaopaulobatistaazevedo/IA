@@ -1,5 +1,5 @@
 import random
-from core.graph_search import a_star
+from core.search_algorithms import a_star
 from config.config import (
     MAX_BATTERY, 
     STATION_FAILURE_PROBABILITY,

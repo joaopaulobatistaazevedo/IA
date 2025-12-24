@@ -5,9 +5,9 @@ Todos os parâmetros do sistema num único lugar
 
 # ===== PARÂMETROS DE VEÍCULOS =====
 MAX_BATTERY = 100.0
-MAX_FUEL = 100.0  # % tanque para ICE
+MAX_FUEL = 100.0  # % deposito para ICE
 CONSUMPTION_PER_KM_EV = 1.0  # % bateria por km
-CONSUMPTION_PER_KM_ICE = 0.8  # % combustível por km (tanque ~50L, 8L/100km)
+CONSUMPTION_PER_KM_ICE = 0.8  # % combustível por km 
 CUSTO_EV_PER_KM = 0.10  # €/km
 CUSTO_ICE_PER_KM = 0.25  # €/km
 VELOCIDADE_MEDIA = 40.0  # km/h
@@ -44,9 +44,9 @@ RUSH_HOUR_MULTIPLIER = 2.5   # multiplicador em hora de ponta
 
 # Horários de ponta (formato 24h)
 RUSH_HOURS = [
-    (7, 9),   # manhã
-    (12, 14), # almoço
-    (17, 20)  # fim do dia
+    (7, 9),   
+    (12, 14), 
+    (17, 20)  
 ]
 
 
@@ -70,13 +70,13 @@ METRICS_FILE = os.path.join(DATA_DIR, "metrics.json")
 SIMULATION_STATE_FILE = os.path.join(DATA_DIR, "simulation_state.json")
 
 # ===== LOGGING =====
-LOG_LEVEL = "INFO"  # DEBUG, INFO, WARNING, ERROR
+LOG_LEVEL = "INFO" 
 LOG_FILE = os.path.join(DATA_DIR, "taxigreen.log")
 
 # Condições de tráfego por hora do dia (multiplicador adicional em rush hours)
 TRAFFIC_MULTIPLIER_NORMAL = 1.0      # fora de rush hour
 TRAFFIC_MULTIPLIER_RUSH = 1.5        # durante rush hour
-TRAFFIC_MULTIPLIER_PEAK_RUSH = 1.8   # pico de rush hour (8h, 13h, 18h)
+TRAFFIC_MULTIPLIER_PEAK_RUSH = 1.8   # pico de rush hour 
 
 
 RAIN_DELAY_PER_NODE = 0.5  # minutos adicionais por nó em condições de chuva

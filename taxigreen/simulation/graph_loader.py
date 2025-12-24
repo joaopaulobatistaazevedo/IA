@@ -1,5 +1,5 @@
 import json
-from core.graph_search import Graph
+from core.graph import Graph
 
 class GraphLoader:
     @staticmethod

@@ -1,5 +1,5 @@
 {
-  "time": 0.2,
+  "time": 9.35,
   "hour": 8,
   "traffic": "muito_congestionado",
   "vehicles": [
@@ -8,7 +8,7 @@
       "type": "EV",
       "lat": 41.5505,
       "lon": -8.4266,
-      "battery": 85.0,
+      "battery": 84.0,
       "node": 1,
       "state": "idle",
       "passengers": 0,
@@ -24,28 +24,45 @@
     {
       "id": "EV02",
       "type": "EV",
-      "lat": 41.5607,
-      "lon": -8.3989,
-      "battery": 70.0,
-      "node": 7,
+      "lat": 41.551,
+      "lon": -8.431,
+      "battery": 67.30000000000001,
+      "node": 3,
       "state": "idle",
       "passengers": 0,
-      "route": [],
+      "route": [
+        {
+          "lat": 41.5607,
+          "lon": -8.3989
+        },
+        {
+          "lat": 41.556,
+          "lon": -8.42
+        },
+        {
+          "lat": 41.555,
+          "lon": -8.435
+        },
+        {
+          "lat": 41.551,
+          "lon": -8.431
+        }
+      ],
       "stats": {
-        "km_total": 0.0,
-        "km_empty": 0.0,
-        "requests": 0,
-        "cost": 0.0,
+        "km_total": 2.7,
+        "km_empty": 0.6,
+        "requests": 1,
+        "cost": 0.33,
         "co2": 0.0
       }
     },
     {
       "id": "EV03",
       "type": "EV",
-      "lat": 41.5539,
-      "lon": -8.4085,
-      "battery": 45.0,
-      "node": 10,
+      "lat": 41.545,
+      "lon": -8.41,
+      "battery": 43.699999999999996,
+      "node": 20,
       "state": "idle",
       "passengers": 0,
       "route": [],
@@ -60,10 +77,10 @@
     {
       "id": "EV04",
       "type": "EV",
-      "lat": 41.5454,
-      "lon": -8.426,
-      "battery": 60.0,
-      "node": 2,
+      "lat": 41.559,
+      "lon": -8.425,
+      "battery": 56.9,
+      "node": 15,
       "state": "idle",
       "passengers": 0,
       "route": [],
@@ -78,10 +95,10 @@
     {
       "id": "ICE01",
       "type": "ICE",
-      "lat": 41.5495,
-      "lon": -8.4198,
+      "lat": 41.5454,
+      "lon": -8.426,
       "battery": null,
-      "node": 5,
+      "node": 2,
       "state": "idle",
       "passengers": 0,
       "route": [],
@@ -114,10 +131,10 @@
     {
       "id": "ICE03",
       "type": "ICE",
-      "lat": 41.555,
-      "lon": -8.435,
+      "lat": 41.5475,
+      "lon": -8.422,
       "battery": null,
-      "node": 21,
+      "node": 4,
       "state": "idle",
       "passengers": 0,
       "route": [],
@@ -130,16 +147,46 @@
       }
     }
   ],
-  "requests": [],
-  "active_path": [],
+  "requests": [
+    {
+      "id": "R0001",
+      "pickup": 24,
+      "dropoff": 3,
+      "passengers": 2,
+      "premium": false,
+      "urgent": false,
+      "eco_preference": false,
+      "status": "completed",
+      "time_waiting": 0.0,
+      "assigned_to": "EV02"
+    }
+  ],
+  "active_path": [
+    {
+      "lat": 41.5607,
+      "lon": -8.3989
+    },
+    {
+      "lat": 41.556,
+      "lon": -8.42
+    },
+    {
+      "lat": 41.555,
+      "lon": -8.435
+    },
+    {
+      "lat": 41.551,
+      "lon": -8.431
+    }
+  ],
   "metrics": {
-    "total_requests": 0,
-    "completed": 0,
+    "total_requests": 1,
+    "completed": 1,
     "rejected": 0,
-    "total_km": 0.0,
-    "empty_km": 0.0,
-    "empty_ratio": 0,
-    "total_cost": 0.0,
+    "total_km": 2.7,
+    "empty_km": 0.6,
+    "empty_ratio": 0.222,
+    "total_cost": 0.33,
     "total_co2": 0.0,
     "avg_wait": 0.0,
     "occupancy": 0.0,
