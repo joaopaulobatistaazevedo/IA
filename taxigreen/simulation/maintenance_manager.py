@@ -15,15 +15,16 @@ class MaintenanceManager:
         self.nodes = nodes_dict
         self.state = state
         self.log = log_fn
-        
-        # Tracking de falhas nas estações
-        self.station_failures = {}  # {node_id: time_to_repair}
+        self.station_failures = {} 
         self.last_failure_check = 0.0
         self.total_failures = 0
         self.total_repairs = 0
-        
-        # Inicializar todas as estações como operacionais
+
         self._initialize_stations()
+    
+    def _get_node_name(self, node_id: int) -> str:
+        """Retorna o nome de um nó ou ID formatado se não tiver nome"""
+        return self.nodes.get(node_id, {}).get('name', f'Node {node_id}')
     
     def _initialize_stations(self):
         """Inicializa todas as estações como operacionais"""
@@ -58,16 +59,15 @@ class MaintenanceManager:
             if not self.graph.is_station_operational(node_id):
                 continue
             
-            # Simular falha com probabilidade configurada
+            # Simular falha 
             if random.random() < STATION_FAILURE_PROBABILITY:
                 repair_time = self.state.tempo_atual + STATION_REPAIR_TIME
                 self.station_failures[node_id] = repair_time
                 self.graph.set_station_operational(node_id, False)
                 self.total_failures += 1
                 
-                station_name = self.nodes[node_id].get('name', f'Node {node_id}')
                 station_type = 'CHARGER' if self.nodes[node_id].get('charger') else 'FUEL'
-                self.log(f"[FAILURE] {station_type} at {station_name} - repair in {STATION_REPAIR_TIME:.0f} minutes")
+                self.log(f"[FAILURE] {station_type} at {self._get_node_name(node_id)} - repair in {STATION_REPAIR_TIME:.0f} minutes")
     
     def _repair_stations(self):
         """Repara estações que completaram tempo de reparo"""
@@ -80,9 +80,8 @@ class MaintenanceManager:
                 repaired.append(node_id)
                 self.total_repairs += 1
                 
-                station_name = self.nodes[node_id].get('name', f'Node {node_id}')
                 station_type = 'CHARGER' if self.nodes[node_id].get('charger') else 'FUEL'
-                self.log(f"[REPAIRED] {station_type} at {station_name} is now operational")
+                self.log(f"[REPAIRED] {station_type} at {self._get_node_name(node_id)} is now operational")
         
         # Remover estações reparadas do tracking
         for node_id in repaired:
@@ -107,8 +106,7 @@ class MaintenanceManager:
             vehicle.estado = "service"
             vehicle.autonomia = MAX_BATTERY
             vehicle.estado = 'idle'
-            station_name = self.nodes[station].get('name', f'Node {station}')
-            self.log(f"[SERVICE] {vehicle.id} serviced at {station_name}")
+            self.log(f"[SERVICE] {vehicle.id} serviced at {self._get_node_name(station)}")
         else:
             self.log(f"[ERROR] {vehicle.id} could not reach station")
     
@@ -146,7 +144,7 @@ class MaintenanceManager:
             'failed_stations': [
                 {
                     'node_id': nid,
-                    'name': self.nodes[nid].get('name', f'Node {nid}'),
+                    'name': self._get_node_name(nid),
                     'repair_at': repair_time,
                     'time_remaining': max(0, repair_time - self.state.tempo_atual)
                 }

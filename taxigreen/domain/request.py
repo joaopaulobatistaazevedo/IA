@@ -6,18 +6,18 @@ from datetime import datetime
 class RequestState:
     """Estado de um pedido de transporte"""
     id: str
-    origem: int  # node id
+    origem: int  
     destino: int
     passageiros: int
     timestamp: datetime
-    prioridade: str = 'normal'  # normal, premium, urgent
+    prioridade: str = 'normal'  
     preferencia_ambiental: bool = False
-    tempo_max_espera: float = 15.0  # ← NOVO: minutos que o cliente está disposto a esperar
+    tempo_max_espera: float = 15.0  
     
     # Estado do pedido
-    status: str = 'pending'  # pending, assigned, in_progress, completed, rejected
+    status: str = 'pending'  
     veiculo_atribuido: Optional[str] = None
-    tempo_espera: float = 0.0  # minutos
+    tempo_espera: float = 0.0 
     tempo_viagem: float = 0.0
     custo_estimado: float = 0.0
     

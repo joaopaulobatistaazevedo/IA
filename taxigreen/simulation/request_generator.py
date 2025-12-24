@@ -15,11 +15,11 @@ class RequestGenerator:
 
         # Definir tempo máximo de espera baseado em perfil do cliente
         if prioridade == 'urgent':
-            tempo_max = random.uniform(5.0, 10.0)  # urgentes não esperam muito
+            tempo_max = random.uniform(5.0, 10.0)  
         elif prioridade == 'premium':
-            tempo_max = random.uniform(8.0, 15.0)  # premium aceita esperar um pouco mais
+            tempo_max = random.uniform(8.0, 15.0)  
         else:
-            tempo_max = random.uniform(10.0, 20.0)  # normal aceita esperar mais
+            tempo_max = random.uniform(10.0, 20.0)  
 
         return RequestState(
             id=f"R{self.state.total_requests + 1:04d}",

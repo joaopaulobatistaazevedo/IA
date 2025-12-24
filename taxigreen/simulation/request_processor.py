@@ -36,22 +36,21 @@ class RequestProcessor:
             
             # Converter o caminho de IDs de nós para coordenadas lat/lon
             coords_plan = []
-            full_path = plan['to_pickup'].path + plan['to_dest'].path[1:]  # evitar duplicação do nó de pickup
+            full_path = plan['to_pickup'].path + plan['to_dest'].path[1:]
             for node_id in full_path:
                 node = self.graph.nodes.get(node_id)
                 if node:
                     coords_plan.append({'lat': node['lat'], 'lon': node['lon']})
 
-            vehicle.route = coords_plan  # guarda rota para frontend
+            vehicle.route = coords_plan 
             vehicle.pedido_atribuido = req.id
             vehicle.estado = 'em_rota'
             req.status = 'assigned'
             req.veiculo_atribuido = vehicle.id
 
-            # Atualizar rota "destacada" global (frontend pede /data/path.json sem params)
+            # Atualizar rota "destacada" global 
             self.state.active_path = coords_plan
 
-            # Persistir estado (opcional / recomendado)
             try:
                 from infraestructure.state_persistence import StatePersistence
                 StatePersistence(self.state).save()

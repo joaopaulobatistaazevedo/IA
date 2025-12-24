@@ -93,15 +93,12 @@ class SimulationEngine:
 
         # manutenção
         self.maintenance.check()
-
         failure_stats = self.maintenance.get_failure_stats()
         self.state.station_failures_count = failure_stats['total_failures']
         self.state.station_repairs_count = failure_stats['total_repairs']
 
         # gerir eventos de tráfego
         self.event_manager.check_events()
-        
-        # Atualizar estatísticas de eventos
         event_stats = self.event_manager.get_event_stats()
         self.state.total_accidents = event_stats['total_accidents']
         self.state.total_roadworks = event_stats['total_roadworks']

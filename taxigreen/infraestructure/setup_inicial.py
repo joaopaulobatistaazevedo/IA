@@ -180,7 +180,7 @@ def setup():
     print(f" {fuel_stations} postos de combustível")
     print(f" {len(edges)} arestas")
     
-    # ==== FROTA INICIAL (veículos em nodos específicos) ====
+    # ==== FROTA INICIAL ====
     vehicles = [
         # Táxis Elétricos
         {"id": "EV01", "type": "EV", "lat": 41.5505, "lon": -8.4266, "battery": 85.0, "state": "idle", "capacity": 4, "current_node": 1},  # Sé

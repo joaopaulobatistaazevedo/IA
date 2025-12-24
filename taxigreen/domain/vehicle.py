@@ -10,23 +10,23 @@ from typing import List, Dict,Optional
 class VehicleState:
     """Estado de um veículo"""
     id: str
-    tipo: str  # 'EV' ou 'ICE'
+    tipo: str  
     node_atual: int
     lat: float
     lon: float
-    autonomia: float  # % para EV, litros para ICE
+    autonomia: float  
     capacidade: int
     passageiros_atuais: int = 0
-    estado: str = 'idle'  # idle, em_rota, com_passageiro, a_carregar
+    estado: str = 'idle'  
     destino: Optional[int] = None
     pedido_atribuido: Optional[str] = None
-    route: List[Dict[str, float]] = field(default_factory=list)  # -> lista de { 'lat':..., 'lon':... }
+    route: List[Dict[str, float]] = field(default_factory=list)  
     
     # Estatísticas
     km_percorridos: float = 0.0
     km_vazios: float = 0.0
     pedidos_completados: int = 0
-    tempo_operacao: float = 0.0  # minutos
+    tempo_operacao: float = 0.0  
     custo_total: float = 0.0
     co2_emitido: float = 0.0
     

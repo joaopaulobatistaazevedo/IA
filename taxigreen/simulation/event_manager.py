@@ -18,13 +18,13 @@ class TrafficEvent:
     
     def __init__(self, event_type: str, edge: Tuple[int, int], 
                  start_time: float, duration: float, traffic_impact: float):
-        self.event_type = event_type  # 'accident' ou 'roadwork'
-        self.edge = edge  # (node_from, node_to)
+        self.event_type = event_type  
+        self.edge = edge  
         self.start_time = start_time
         self.duration = duration
         self.end_time = start_time + duration
         self.traffic_impact = traffic_impact
-        self.original_traffic = 1.0  # será definido ao criar o evento
+        self.original_traffic = 1.0  
     
     def is_active(self, current_time: float) -> bool:
         """Verifica se o evento ainda está ativo"""
@@ -53,23 +53,24 @@ class EventManager:
         self.resolved_accidents = 0
         self.resolved_roadworks = 0
     
+    def _get_node_name(self, node_id: int) -> str:
+        """Retorna o nome de um nó ou ID formatado se não tiver nome"""
+        return self.nodes.get(node_id, {}).get('name', f'Node {node_id}')
+    
     def check_events(self):
         """Verifica e gerencia eventos de tráfego"""
-        # Verificar novos eventos periodicamente
+        # Verificar novos eventos 
         if self.state.tempo_atual - self.last_event_check >= EVENT_CHECK_INTERVAL:
             self._create_random_events()
             self.last_event_check = self.state.tempo_atual
         
-        # Resolver eventos que expiraram
         self._resolve_expired_events()
     
     def _create_random_events(self):
         """Cria eventos aleatórios (acidentes ou obras)"""
-        # Tentar criar acidente
         if random.random() < ACCIDENT_PROBABILITY:
             self._create_accident()
         
-        # Tentar criar obra
         if random.random() < ROADWORK_PROBABILITY:
             self._create_roadwork()
     
@@ -86,7 +87,6 @@ class EventManager:
         if edge in self.active_events:
             return
         
-        # Obter tráfego original
         original_traffic = self.graph.get_edge_traffic(from_node, to_node)
         
         # Criar evento
@@ -109,9 +109,7 @@ class EventManager:
         self.total_accidents += 1
         
         # Log
-        from_name = self.nodes.get(from_node, {}).get('name', f'Node {from_node}')
-        to_name = self.nodes.get(to_node, {}).get('name', f'Node {to_node}')
-        self.log(f"[ACCIDENT] Between {from_name} and {to_name} - duration {duration:.0f}min - traffic impact {new_traffic:.2f}x")
+        self.log(f"[ACCIDENT] Between {self._get_node_name(from_node)} and {self._get_node_name(to_node)} - duration {duration:.0f}min - traffic impact {new_traffic:.2f}x")
     
     def _create_roadwork(self):
         """Cria obras em aresta aleatória"""
@@ -149,9 +147,7 @@ class EventManager:
         self.total_roadworks += 1
         
         # Log
-        from_name = self.nodes.get(from_node, {}).get('name', f'Node {from_node}')
-        to_name = self.nodes.get(to_node, {}).get('name', f'Node {to_node}')
-        self.log(f"[ROADWORK] Between {from_name} and {to_name} - duration {duration:.0f}min - traffic impact {new_traffic:.2f}x")
+        self.log(f"[ROADWORK] Between {self._get_node_name(from_node)} and {self._get_node_name(to_node)} - duration {duration:.0f}min - traffic impact {new_traffic:.2f}x")
     
     def _resolve_expired_events(self):
         """Resolve eventos que expiraram"""
@@ -173,10 +169,8 @@ class EventManager:
                     self.resolved_roadworks += 1
                 
                 # Log
-                from_name = self.nodes.get(from_node, {}).get('name', f'Node {from_node}')
-                to_name = self.nodes.get(to_node, {}).get('name', f'Node {to_node}')
                 event_name = 'ACCIDENT' if event.event_type == 'accident' else 'ROADWORK'
-                self.log(f"[RESOLVED] {event_name} between {from_name} and {to_name} - traffic restored to {event.original_traffic:.2f}x")
+                self.log(f"[RESOLVED] {event_name} between {self._get_node_name(from_node)} and {self._get_node_name(to_node)} - traffic restored to {event.original_traffic:.2f}x")
         
         # Remover eventos expirados
         for edge in expired:
@@ -194,8 +188,8 @@ class EventManager:
                 {
                     'type': event.event_type,
                     'edge': event.edge,
-                    'from': self.nodes.get(event.edge[0], {}).get('name', f'Node {event.edge[0]}'),
-                    'to': self.nodes.get(event.edge[1], {}).get('name', f'Node {event.edge[1]}'),
+                    'from': self._get_node_name(event.edge[0]),
+                    'to': self._get_node_name(event.edge[1]),
                     'time_remaining': event.time_remaining(self.state.tempo_atual),
                     'traffic_impact': event.traffic_impact
                 }

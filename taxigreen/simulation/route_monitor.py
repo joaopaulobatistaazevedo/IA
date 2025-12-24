@@ -22,9 +22,7 @@ class RouteMonitor:
         self.event_manager = event_manager
         self.log = log_fn
         self.config = config
-        
-        # Guardar últimos eventos conhecidos por veículo
-        self.last_known_events = {}  # {vehicle_id: set(edges_with_events)}
+        self.last_known_events = {}
         
         # Estatísticas
         self.total_reroutes = 0
@@ -39,10 +37,8 @@ class RouteMonitor:
         """
         self.total_checks += 1
         
-        # Obter eventos ativos atuais
         active_events = self.event_manager.active_events
         
-        # Verificar cada veículo em rota
         for vehicle in self.state.vehicles.values():
             if vehicle.estado != 'em_rota':
                 continue
@@ -52,7 +48,6 @@ class RouteMonitor:
             if not request or request.status != 'assigned':
                 continue
             
-            # Verificar se há novos eventos que possam afetar este veículo
             if self._should_recalculate(vehicle, active_events):
                 self._recalculate_route(vehicle, request, active_events)
     
@@ -66,23 +61,18 @@ class RouteMonitor:
         """
         vehicle_id = vehicle.id
         
-        # Obter eventos conhecidos pelo veículo
         known_events = self.last_known_events.get(vehicle_id, set())
         
-        # Obter eventos atuais
         current_events = set(active_events.keys())
         
-        # Há novos eventos?
         new_events = current_events - known_events
         
         if not new_events:
             return False
         
-        # Verificar se algum novo evento afeta a rota do veículo
         vehicle_route_nodes = self._get_route_nodes(vehicle)
         
         for event_edge in new_events:
-            # Verificar se a aresta do evento está na rota
             if self._edge_in_route(event_edge, vehicle_route_nodes):
                 self.log(f"[ROUTE MONITOR] {vehicle_id}: Novo evento detectado na rota planejada")
                 return True
@@ -100,7 +90,6 @@ class RouteMonitor:
         # Reconstruir lista de nós a partir das coordenadas
         route_nodes = []
         for coord in vehicle.route:
-            # Encontrar o nó mais próximo destas coordenadas
             node_id = self._find_node_by_coords(coord['lat'], coord['lon'])
             if node_id and (not route_nodes or node_id != route_nodes[-1]):
                 route_nodes.append(node_id)
@@ -115,8 +104,7 @@ class RouteMonitor:
             
             if node_lat is None or node_lon is None:
                 continue
-            
-            # Verificar se as coordenadas são aproximadamente iguais
+    
             if abs(node_lat - lat) < tolerance and abs(node_lon - lon) < tolerance:
                 return node_id
         
@@ -144,7 +132,6 @@ class RouteMonitor:
         """
         self.log(f"[REROUTING] {vehicle.id}: Recalculando rota devido a eventos de trafego...")
         
-        # Obter algoritmo de busca
         algorithm = self.config.get('search_algorithm', 'a_star')
         
         search_functions = {

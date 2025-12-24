@@ -1,5 +1,5 @@
 {
-  "time": 9.35,
+  "time": 11.4,
   "hour": 8,
   "traffic": "muito_congestionado",
   "vehicles": [
@@ -30,29 +30,12 @@
       "node": 3,
       "state": "idle",
       "passengers": 0,
-      "route": [
-        {
-          "lat": 41.5607,
-          "lon": -8.3989
-        },
-        {
-          "lat": 41.556,
-          "lon": -8.42
-        },
-        {
-          "lat": 41.555,
-          "lon": -8.435
-        },
-        {
-          "lat": 41.551,
-          "lon": -8.431
-        }
-      ],
+      "route": [],
       "stats": {
-        "km_total": 2.7,
-        "km_empty": 0.6,
-        "requests": 1,
-        "cost": 0.33,
+        "km_total": 0.0,
+        "km_empty": 0.0,
+        "requests": 0,
+        "cost": 0.0,
         "co2": 0.0
       }
     },
@@ -131,52 +114,77 @@
     {
       "id": "ICE03",
       "type": "ICE",
-      "lat": 41.5475,
-      "lon": -8.422,
+      "lat": 41.5584,
+      "lon": -8.4354,
       "battery": null,
-      "node": 4,
+      "node": 31,
       "state": "idle",
       "passengers": 0,
-      "route": [],
+      "route": [
+        {
+          "lat": 41.5475,
+          "lon": -8.422
+        },
+        {
+          "lat": 41.5454,
+          "lon": -8.426
+        },
+        {
+          "lat": 41.551,
+          "lon": -8.431
+        },
+        {
+          "lat": 41.555,
+          "lon": -8.435
+        },
+        {
+          "lat": 41.5584,
+          "lon": -8.4354
+        }
+      ],
       "stats": {
-        "km_total": 0.0,
+        "km_total": 2.7,
         "km_empty": 0.0,
-        "requests": 0,
-        "cost": 0.0,
-        "co2": 0.0
+        "requests": 1,
+        "cost": 0.67,
+        "co2": 324.0
       }
     }
   ],
   "requests": [
     {
       "id": "R0001",
-      "pickup": 24,
-      "dropoff": 3,
-      "passengers": 2,
+      "pickup": 4,
+      "dropoff": 31,
+      "passengers": 1,
       "premium": false,
       "urgent": false,
       "eco_preference": false,
       "status": "completed",
       "time_waiting": 0.0,
-      "assigned_to": "EV02"
+      "assigned_to": "ICE03"
     }
   ],
   "active_path": [
     {
-      "lat": 41.5607,
-      "lon": -8.3989
+      "lat": 41.5475,
+      "lon": -8.422
     },
     {
-      "lat": 41.556,
-      "lon": -8.42
+      "lat": 41.5454,
+      "lon": -8.426
+    },
+    {
+      "lat": 41.551,
+      "lon": -8.431
     },
     {
       "lat": 41.555,
       "lon": -8.435
     },
     {
-      "lat": 41.551,
-      "lon": -8.431
+      "lat": 41.5584,
+      "lon": -8.4354
     }
   ],
   "metrics": {
@@ -184,10 +192,10 @@
     "completed": 1,
     "rejected": 0,
     "total_km": 2.7,
-    "empty_km": 0.6,
-    "empty_ratio": 0.222,
-    "total_cost": 0.33,
-    "total_co2": 0.0,
+    "empty_km": 0.0,
+    "empty_ratio": 0.0,
+    "total_cost": 0.67,
+    "total_co2": 324.0,
     "avg_wait": 0.0,
     "occupancy": 0.0,
     "station_failures": 0,

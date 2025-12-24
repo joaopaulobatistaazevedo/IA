@@ -31,7 +31,7 @@ class RouteExecutor:
         vehicle.estado = 'em_rota'
         vehicle.pedido_atribuido = req.id
         
-        # FASE 1: IR BUSCAR O PASSAGEIRO
+        #IR BUSCAR O PASSAGEIRO
         to_pickup = plan['to_pickup']
         
         self.log("A CAMINHO DO PASSAGEIRO")
@@ -52,7 +52,7 @@ class RouteExecutor:
         
         self.log(" Passageiro(s) a bordo")
         
-        # FASE 2: LEVAR AO DESTINO
+        #LEVAR AO DESTINO
         to_dest = plan['to_dest']
         full_node_path = []
         if to_pickup.path:
@@ -64,7 +64,7 @@ class RouteExecutor:
             else:
                 full_node_path.extend(to_dest.path)
 
-        # Converter nodos para coordenadas {lat, lon}
+        # Converter nodos para coordenadas 
         coords_path = []
         for node_id in full_node_path:
             node = self.nodes.get(node_id, {})
@@ -73,9 +73,7 @@ class RouteExecutor:
             if lat is not None and lon is not None:
                 coords_path.append({'lat': lat, 'lon': lon})
 
-        # Atribuir rota ao veículo e ao estado global (frontend irá ler estes ficheiros)
         vehicle.route = coords_path
-        # Guarda também na state para ser persistido como path.json
         self.state.active_path = coords_path
         
         self.log("PASSAGEIRO A BORDO")
@@ -106,7 +104,6 @@ class RouteExecutor:
             node_data = self.nodes.get(node_id, {})
             node_name = node_data.get('name', f'No {node_id}')
             
-            # Etiquetas de tipos de nodos
             if node_data.get('charger'):
                 type_label = " [CARREGADOR]"
             elif node_data.get('fuel'):
