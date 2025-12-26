@@ -1,73 +1,452 @@
-[00:37:06] === TaxiGreen Started ===
-[00:37:06] Station Posto Mobilidade - UM initialized as operational
-[00:37:06] Station Estação EV Braga Parque initialized as operational
-[00:37:06] Station Carregador Altice Forum initialized as operational
-[00:37:06] Station Recarga Minho Center initialized as operational
-[00:37:06] Station Galp - Lamaçães initialized as operational
-[00:37:06] Station BP - Celeiros initialized as operational
-[00:37:06] Station Prio - Dume initialized as operational
-[00:37:06] Station Repsol - Sul initialized as operational
-[00:37:06] 
+[14:43:57] === TaxiGreen Started ===
+[14:43:57] Station Posto Mobilidade - UM initialized as operational
+[14:43:57] Station Estação EV Braga Parque initialized as operational
+[14:43:57] Station Carregador Altice Forum initialized as operational
+[14:43:57] Station Recarga Minho Center initialized as operational
+[14:43:57] Station Galp - Lamaçães initialized as operational
+[14:43:57] Station BP - Celeiros initialized as operational
+[14:43:57] Station Prio - Dume initialized as operational
+[14:43:57] Station Repsol - Sul initialized as operational
+[14:43:57] 
 Initializing fleet: 7 vehicles
-[00:37:06] ------------------------------------------------------------
-[00:37:06] EV01 (EV) - Node 1
-[00:37:06] EV02 (EV) - Node 3
-[00:37:06] EV03 (EV) - Node 20
-[00:37:06] EV04 (EV) - Node 15
-[00:37:06] ICE01 (ICE) - Node 2
-[00:37:06] ICE02 (ICE) - Node 11
-[00:37:06] ICE03 (ICE) - Node 4
-[00:37:06] ------------------------------------------------------------
-[00:37:06] 
+[14:43:57] ------------------------------------------------------------
+[14:43:57] EV01 (EV) - Node 1
+[14:43:57] EV02 (EV) - Node 7
+[14:43:57] EV03 (EV) - Node 10
+[14:43:57] EV04 (EV) - Node 2
+[14:43:57] ICE01 (ICE) - Node 5
+[14:43:57] ICE02 (ICE) - Node 11
+[14:43:57] ICE03 (ICE) - Node 21
+[14:43:57] ------------------------------------------------------------
+[14:43:57] Starting simulation: 0.1h (60 steps)
+[14:43:57] Fleet: 7 vehicles
+[14:43:57] Algorithm: A_STAR
+[14:43:57] ------------------------------------------------------------
+[14:43:57] Progress: 0.0% (0/60)
+[14:44:16] 
 Processing 1 requests | 7 vehicles available
-[00:37:06] 
-[00:37:06] ================================================================================
-[00:37:06]  ATRIBUICAO: ICE03 -> R0001
-[00:37:06] ================================================================================
-[00:37:06]  Origem:  Avenida Central (no 4)
-[00:37:06]  Destino: BP - Celeiros (no 31)
-[00:37:06]  Passageiros: 1
-[00:37:06] 
-[00:37:06] A CAMINHO DO PASSAGEIRO
-[00:37:06] Caminho vazio ou invalido ate o passageiro
-[00:37:06]  Distancia: 0.0km
-[00:37:06]  Tempo:     0.0min
-[00:37:06]  Custo:     0.00€
-[00:37:06]  Bateria apos: 100.0%
-[00:37:06]  Passageiro(s) a bordo
-[00:37:06] PASSAGEIRO A BORDO
-[00:37:06] TRAJETO ATE O DESTINO (5 nodos):
-[00:37:06] 
-[00:37:06]    INICIO: Avenida Central (no 4)
-[00:37:06]       -> Praça da República (no 2) [+0.5km]
-[00:37:06]       -> Arco da Porta Nova (no 3) [+0.7km]
-[00:37:06]       -> Real (no 21) [+1.1km]
-[00:37:06]    FIM:    BP - Celeiros (no 31) [COMBUSTIVEL]
-[00:37:06] 
-[00:37:06]    Distancia total calculada: 2.7km
-[00:37:06]  Distancia: 2.7km
-[00:37:06]  Tempo:     8.4min
-[00:37:06]  Custo:     0.67€
-[00:37:06]  Bateria apos: 97.8%
-[00:37:06] 
-[00:37:06] RESUMO DA VIAGEM
-[00:37:06] --------------------------------------------------------------------------------
-[00:37:06]  Pedido:              R0001
-[00:37:06]  Veiculo:             ICE03 (ICE)
-[00:37:06] --------------------------------------------------------------------------------
-[00:37:06]  KM totais:           2.7km
-[00:37:06]  KM vazios:           0.0km (0.0%)
-[00:37:06]  Tempo total:         8.4min
-[00:37:06]  Custo:               0.67€
-[00:37:06]  Bateria final:       97.8%
-[00:37:06] --------------------------------------------------------------------------------
-[00:37:06]  Estatisticas acumuladas do veiculo:
-[00:37:06]     Viagens completadas:  1
-[00:37:06]     KM total acumulado:   2.7km
-[00:37:06]     KM vazio acumulado:   0.0km
-[00:37:06]     Custo Total:          0.67€
-[00:37:06]     CO2 emitido:          324g
-[00:37:06] --------------------------------------------------------------------------------
-[00:37:06] 
-[00:37:06] R0001 CONCLUIDO por ICE03 | 2.7km | 8.4min | 0.67€
-[00:37:06] 
+[14:44:16] 
+[14:44:16] ================================================================================
+[14:44:16]  ATRIBUICAO: ICE02 -> R0001
+[14:44:16] ================================================================================
+[14:44:16]  Origem:  Repsol - Sul (no 33)
+[14:44:16]  Destino: Ferreiros (no 22)
+[14:44:16]  Passageiros: 1
+[14:44:16] 
+[14:44:16] A CAMINHO DO PASSAGEIRO
+[14:44:16] TRAJETO ATE O PASSAGEIRO (2 nodos):
+[14:44:16] 
+[14:44:16]    INICIO: Retail Park (no 11)
+[14:44:16]    FIM:    Repsol - Sul (no 33) [COMBUSTIVEL]
+[14:44:16] 
+[14:44:16]    Distancia total calculada: 0.5km
+[14:44:16]  Distancia: 0.5km
+[14:44:16]  Tempo:     1.9min
+[14:44:16]  Custo:     0.25€
+[14:44:16]  Bateria apos: 99.6%
+[14:44:16]  Passageiro(s) a bordo
+[14:44:16] PASSAGEIRO A BORDO
+[14:44:16] TRAJETO ATE O DESTINO (6 nodos):
+[14:44:16] 
+[14:44:16]    INICIO: Repsol - Sul (no 33) [COMBUSTIVEL]
+[14:44:16]       -> Maximinos (no 16) [+0.4km]
+[14:44:16]       -> Praça da República (no 2) [+1.2km]
+[14:44:16]       -> Arco da Porta Nova (no 3) [+0.7km]
+[14:44:16]       -> Real (no 21) [+1.1km]
+[14:44:16]    FIM:    Ferreiros (no 22)
+[14:44:16] 
+[14:44:16]    Distancia total calculada: 4.2km
+[14:44:16]  Distancia: 4.2km
+[14:44:16]  Tempo:     14.8min
+[14:44:16]  Custo:     1.05€
+[14:44:16]  Bateria apos: 96.2%
+[14:44:16] 
+[14:44:16] RESUMO DA VIAGEM
+[14:44:16] --------------------------------------------------------------------------------
+[14:44:16]  Pedido:              R0001
+[14:44:16]  Veiculo:             ICE02 (ICE)
+[14:44:16] --------------------------------------------------------------------------------
+[14:44:16]  KM totais:           4.7km
+[14:44:16]  KM vazios:           0.5km (10.6%)
+[14:44:16]  Tempo total:         16.7min
+[14:44:16]  Custo:               1.30€
+[14:44:16]  Bateria final:       96.2%
+[14:44:16] --------------------------------------------------------------------------------
+[14:44:16]  Estatisticas acumuladas do veiculo:
+[14:44:16]     Viagens completadas:  1
+[14:44:16]     KM total acumulado:   4.7km
+[14:44:16]     KM vazio acumulado:   0.5km
+[14:44:16]     Custo Total:          1.30€
+[14:44:16]     CO2 emitido:          564g
+[14:44:16] --------------------------------------------------------------------------------
+[14:44:16] 
+[14:44:16] R0001 CONCLUIDO por ICE02 | 4.7km | 16.7min | 1.30€
+[14:44:16] 
+[14:44:19] 
+Processing 1 requests | 7 vehicles available
+[14:44:19] 
+[14:44:19] ================================================================================
+[14:44:19]  ATRIBUICAO: EV03 -> R0002
+[14:44:19] ================================================================================
+[14:44:19]  Origem:  Rotunda UM (no 24)
+[14:44:19]  Destino: Sé de Braga (no 1)
+[14:44:19]  Passageiros: 1
+[14:44:19] 
+[14:44:19] A CAMINHO DO PASSAGEIRO
+[14:44:19] TRAJETO ATE O PASSAGEIRO (2 nodos):
+[14:44:19] 
+[14:44:19]    INICIO: BragaParque (no 10)
+[14:44:19]    FIM:    Rotunda UM (no 24)
+[14:44:19] 
+[14:44:19]    Distancia total calculada: 0.5km
+[14:44:19]  Distancia: 0.5km
+[14:44:19]  Tempo:     1.5min
+[14:44:19]  Custo:     0.10€
+[14:44:19]  Bateria apos: 44.5%
+[14:44:19]  Passageiro(s) a bordo
+[14:44:19] PASSAGEIRO A BORDO
+[14:44:19] TRAJETO ATE O DESTINO (4 nodos):
+[14:44:19] 
+[14:44:19]    INICIO: Rotunda UM (no 24)
+[14:44:19]       -> Real (no 21) [+1.0km]
+[14:44:19]       -> Arco da Porta Nova (no 3) [+1.1km]
+[14:44:19]    FIM:    Sé de Braga (no 1)
+[14:44:19] 
+[14:44:19]    Distancia total calculada: 2.6km
+[14:44:19]  Distancia: 2.6km
+[14:44:19]  Tempo:     8.3min
+[14:44:19]  Custo:     0.26€
+[14:44:19]  Bateria apos: 41.9%
+[14:44:19] 
+[14:44:19] RESUMO DA VIAGEM
+[14:44:19] --------------------------------------------------------------------------------
+[14:44:19]  Pedido:              R0002
+[14:44:19]  Veiculo:             EV03 (EV)
+[14:44:19] --------------------------------------------------------------------------------
+[14:44:19]  KM totais:           3.1km
+[14:44:19]  KM vazios:           0.5km (16.1%)
+[14:44:19]  Tempo total:         9.8min
+[14:44:19]  Custo:               0.36€
+[14:44:19]  Bateria final:       41.9%
+[14:44:19] --------------------------------------------------------------------------------
+[14:44:19]  Estatisticas acumuladas do veiculo:
+[14:44:19]     Viagens completadas:  1
+[14:44:19]     KM total acumulado:   3.1km
+[14:44:19]     KM vazio acumulado:   0.5km
+[14:44:19]     Custo Total:          0.36€
+[14:44:19]     CO2 emitido:          0g (veiculo eletrico)
+[14:44:19] --------------------------------------------------------------------------------
+[14:44:19] 
+[14:44:19] R0002 CONCLUIDO por EV03 | 3.1km | 9.8min | 0.36€
+[14:44:19] 
+[14:44:31] 
+Processing 1 requests | 7 vehicles available
+[14:44:31] 
+[14:44:31] ================================================================================
+[14:44:31]  ATRIBUICAO: EV04 -> R0003
+[14:44:31] ================================================================================
+[14:44:31]  Origem:  Galp - Lamaçães (no 30)
+[14:44:31]  Destino: Nogueira (no 14)
+[14:44:31]  Passageiros: 2
+[14:44:31] 
+[14:44:31] A CAMINHO DO PASSAGEIRO
+[14:44:31] TRAJETO ATE O PASSAGEIRO (4 nodos):
+[14:44:31] 
+[14:44:31]    INICIO: Praça da República (no 2)
+[14:44:31]       -> Avenida Central (no 4) [+0.5km]
+[14:44:31]       -> Lamaçães (no 20) [+0.8km]
+[14:44:31]    FIM:    Galp - Lamaçães (no 30) [COMBUSTIVEL]
+[14:44:31] 
+[14:44:31]    Distancia total calculada: 1.6km
+[14:44:31]  Distancia: 1.6km
+[14:44:31]  Tempo:     4.5min
+[14:44:31]  Custo:     0.32€
+[14:44:31]  Bateria apos: 58.4%
+[14:44:31]  Passageiro(s) a bordo
+[14:44:31] PASSAGEIRO A BORDO
+[14:44:31] TRAJETO ATE O DESTINO (4 nodos):
+[14:44:31] 
+[14:44:31]    INICIO: Galp - Lamaçães (no 30) [COMBUSTIVEL]
+[14:44:31]       -> BragaParque (no 10) [+0.6km]
+[14:44:31]       -> Rotunda UM (no 24) [+0.5km]
+[14:44:31]    FIM:    Nogueira (no 14)
+[14:44:31] 
+[14:44:31]    Distancia total calculada: 1.6km
+[14:44:31]  Distancia: 1.6km
+[14:44:31]  Tempo:     4.5min
+[14:44:31]  Custo:     0.16€
+[14:44:31]  Bateria apos: 56.8%
+[14:44:31] 
+[14:44:31] RESUMO DA VIAGEM
+[14:44:31] --------------------------------------------------------------------------------
+[14:44:31]  Pedido:              R0003
+[14:44:31]  Veiculo:             EV04 (EV)
+[14:44:31] --------------------------------------------------------------------------------
+[14:44:31]  KM totais:           3.2km
+[14:44:31]  KM vazios:           1.6km (50.0%)
+[14:44:31]  Tempo total:         8.9min
+[14:44:31]  Custo:               0.48€
+[14:44:31]  Bateria final:       56.8%
+[14:44:31] --------------------------------------------------------------------------------
+[14:44:31]  Estatisticas acumuladas do veiculo:
+[14:44:31]     Viagens completadas:  1
+[14:44:31]     KM total acumulado:   3.2km
+[14:44:31]     KM vazio acumulado:   1.6km
+[14:44:31]     Custo Total:          0.48€
+[14:44:31]     CO2 emitido:          0g (veiculo eletrico)
+[14:44:31] --------------------------------------------------------------------------------
+[14:44:31] 
+[14:44:31] R0003 CONCLUIDO por EV04 | 3.2km | 8.9min | 0.48€
+[14:44:31] 
+[14:44:42] Progress: 50.0% (30/60)
+[14:44:45] 
+Processing 1 requests | 7 vehicles available
+[14:44:45] 
+[14:44:45] ================================================================================
+[14:44:45]  ATRIBUICAO: EV02 -> R0004
+[14:44:45] ================================================================================
+[14:44:45]  Origem:  Estação EV Braga Parque (no 27)
+[14:44:45]  Destino: Retail Park (no 11)
+[14:44:45]  Passageiros: 2
+[14:44:45] 
+[14:44:45] A CAMINHO DO PASSAGEIRO
+[14:44:45] TRAJETO ATE O PASSAGEIRO (3 nodos):
+[14:44:45] 
+[14:44:45]    INICIO: Universidade do Minho (no 7)
+[14:44:45]       -> Residências UM (no 9) [+0.5km]
+[14:44:45]    FIM:    Estação EV Braga Parque (no 27) [CARREGADOR]
+[14:44:45] 
+[14:44:45]    Distancia total calculada: 1.1km
+[14:44:45]  Distancia: 1.1km
+[14:44:45]  Tempo:     3.0min
+[14:44:45]  Custo:     0.22€
+[14:44:45]  Bateria apos: 68.9%
+[14:44:45]  Passageiro(s) a bordo
+[14:44:45] PASSAGEIRO A BORDO
+[14:44:45] TRAJETO ATE O DESTINO (4 nodos):
+[14:44:45] 
+[14:44:45]    INICIO: Estação EV Braga Parque (no 27) [CARREGADOR]
+[14:44:45]       -> BragaParque (no 10) [+0.5km]
+[14:44:45]       -> Minho Center (no 12) [+0.9km]
+[14:44:45]    FIM:    Retail Park (no 11)
+[14:44:45] 
+[14:44:45]    Distancia total calculada: 2.0km
+[14:44:45]  Distancia: 2.0km
+[14:44:45]  Tempo:     5.6min
+[14:44:45]  Custo:     0.20€
+[14:44:45]  Bateria apos: 66.9%
+[14:44:45] 
+[14:44:45] RESUMO DA VIAGEM
+[14:44:45] --------------------------------------------------------------------------------
+[14:44:45]  Pedido:              R0004
+[14:44:45]  Veiculo:             EV02 (EV)
+[14:44:45] --------------------------------------------------------------------------------
+[14:44:45]  KM totais:           3.1km
+[14:44:45]  KM vazios:           1.1km (35.5%)
+[14:44:45]  Tempo total:         8.6min
+[14:44:45]  Custo:               0.42€
+[14:44:45]  Bateria final:       66.9%
+[14:44:45] --------------------------------------------------------------------------------
+[14:44:45]  Estatisticas acumuladas do veiculo:
+[14:44:45]     Viagens completadas:  1
+[14:44:45]     KM total acumulado:   3.1km
+[14:44:45]     KM vazio acumulado:   1.1km
+[14:44:45]     Custo Total:          0.42€
+[14:44:45]     CO2 emitido:          0g (veiculo eletrico)
+[14:44:45] --------------------------------------------------------------------------------
+[14:44:45] 
+[14:44:45] R0004 CONCLUIDO por EV02 | 3.1km | 8.6min | 0.42€
+[14:44:45] 
+[14:44:54] 
+Processing 1 requests | 7 vehicles available
+[14:44:54] 
+[14:44:54] ================================================================================
+[14:44:54]  ATRIBUICAO: ICE02 -> R0005
+[14:44:54] ================================================================================
+[14:44:54]  Origem:  Recarga Minho Center (no 29)
+[14:44:54]  Destino: São Lázaro (no 15)
+[14:44:54]  Passageiros: 2
+[14:44:54] 
+[14:44:54] A CAMINHO DO PASSAGEIRO
+[14:44:54] TRAJETO ATE O PASSAGEIRO (4 nodos):
+[14:44:54] 
+[14:44:54]    INICIO: Ferreiros (no 22)
+[14:44:54]       -> Celeiros (no 23) [+0.5km]
+[14:44:54]       -> Rotunda Minho Center (no 25) [+0.7km]
+[14:44:54]    FIM:    Recarga Minho Center (no 29) [CARREGADOR]
+[14:44:54] 
+[14:44:54]    Distancia total calculada: 1.4km
+[14:44:54]  Distancia: 1.4km
+[14:44:54]  Tempo:     3.8min
+[14:44:54]  Custo:     0.70€
+[14:44:54]  Bateria apos: 95.1%
+[14:44:54]  Passageiro(s) a bordo
+[14:44:54] PASSAGEIRO A BORDO
+[14:44:54] TRAJETO ATE O DESTINO (6 nodos):
+[14:44:54] 
+[14:44:54]    INICIO: Recarga Minho Center (no 29) [CARREGADOR]
+[14:44:54]       -> Rotunda Minho Center (no 25) [+0.2km]
+[14:44:54]       -> Celeiros (no 23) [+0.7km]
+[14:44:54]       -> Ferreiros (no 22) [+0.5km]
+[14:44:54]       -> Real (no 21) [+0.8km]
+[14:44:54]    FIM:    São Lázaro (no 15)
+[14:44:54] 
+[14:44:54]    Distancia total calculada: 3.1km
+[14:44:54]  Distancia: 3.1km
+[14:44:54]  Tempo:     8.4min
+[14:44:54]  Custo:     0.78€
+[14:44:54]  Bateria apos: 92.6%
+[14:44:54] 
+[14:44:54] RESUMO DA VIAGEM
+[14:44:54] --------------------------------------------------------------------------------
+[14:44:54]  Pedido:              R0005
+[14:44:54]  Veiculo:             ICE02 (ICE)
+[14:44:54] --------------------------------------------------------------------------------
+[14:44:54]  KM totais:           4.5km
+[14:44:54]  KM vazios:           1.4km (31.1%)
+[14:44:54]  Tempo total:         12.1min
+[14:44:54]  Custo:               1.48€
+[14:44:54]  Bateria final:       92.6%
+[14:44:54] --------------------------------------------------------------------------------
+[14:44:54]  Estatisticas acumuladas do veiculo:
+[14:44:54]     Viagens completadas:  2
+[14:44:54]     KM total acumulado:   9.2km
+[14:44:54]     KM vazio acumulado:   1.9km
+[14:44:54]     Custo Total:          2.77€
+[14:44:54]     CO2 emitido:          1104g
+[14:44:54] --------------------------------------------------------------------------------
+[14:44:54] 
+[14:44:54] R0005 CONCLUIDO por ICE02 | 4.5km | 12.1min | 1.48€
+[14:44:54] 
+[14:45:01] 
+Processing 1 requests | 7 vehicles available
+[14:45:01] 
+[14:45:01] ================================================================================
+[14:45:01]  ATRIBUICAO: EV02 -> R0006
+[14:45:01] ================================================================================
+[14:45:01]  Origem:  Minho Center (no 12)
+[14:45:01]  Destino: Cabreiros (no 18)
+[14:45:01]  Passageiros: 2
+[14:45:01] 
+[14:45:01] A CAMINHO DO PASSAGEIRO
+[14:45:01] TRAJETO ATE O PASSAGEIRO (2 nodos):
+[14:45:01] 
+[14:45:01]    INICIO: Retail Park (no 11)
+[14:45:01]    FIM:    Minho Center (no 12)
+[14:45:01] 
+[14:45:01]    Distancia total calculada: 0.6km
+[14:45:01]  Distancia: 0.6km
+[14:45:01]  Tempo:     0.9min
+[14:45:01]  Custo:     0.12€
+[14:45:01]  Bateria apos: 66.3%
+[14:45:01]  Passageiro(s) a bordo
+[14:45:01] PASSAGEIRO A BORDO
+[14:45:01] TRAJETO ATE O DESTINO (3 nodos):
+[14:45:01] 
+[14:45:01]    INICIO: Minho Center (no 12)
+[14:45:01]       -> Rotunda Minho Center (no 25) [+0.5km]
+[14:45:01]    FIM:    Cabreiros (no 18)
+[14:45:01] 
+[14:45:01]    Distancia total calculada: 1.1km
+[14:45:01]  Distancia: 1.1km
+[14:45:01]  Tempo:     1.7min
+[14:45:01]  Custo:     0.11€
+[14:45:01]  Bateria apos: 65.2%
+[14:45:01] 
+[14:45:01] RESUMO DA VIAGEM
+[14:45:01] --------------------------------------------------------------------------------
+[14:45:01]  Pedido:              R0006
+[14:45:01]  Veiculo:             EV02 (EV)
+[14:45:01] --------------------------------------------------------------------------------
+[14:45:01]  KM totais:           1.7km
+[14:45:01]  KM vazios:           0.6km (35.3%)
+[14:45:01]  Tempo total:         2.6min
+[14:45:01]  Custo:               0.23€
+[14:45:01]  Bateria final:       65.2%
+[14:45:01] --------------------------------------------------------------------------------
+[14:45:01]  Estatisticas acumuladas do veiculo:
+[14:45:01]     Viagens completadas:  2
+[14:45:01]     KM total acumulado:   4.8km
+[14:45:01]     KM vazio acumulado:   1.7km
+[14:45:01]     Custo Total:          0.65€
+[14:45:01]     CO2 emitido:          0g (veiculo eletrico)
+[14:45:01] --------------------------------------------------------------------------------
+[14:45:01] 
+[14:45:01] R0006 CONCLUIDO por EV02 | 1.7km | 2.6min | 0.23€
+[14:45:01] 
+[14:45:25] 
+Processing 1 requests | 7 vehicles available
+[14:45:25] 
+[14:45:25] ================================================================================
+[14:45:25]  ATRIBUICAO: EV02 -> R0007
+[14:45:25] ================================================================================
+[14:45:25]  Origem:  Maximinos (no 16)
+[14:45:25]  Destino: Hospital de Braga (no 5)
+[14:45:25]  Passageiros: 3
+[14:45:25] 
+[14:45:25] A CAMINHO DO PASSAGEIRO
+[14:45:25] TRAJETO ATE O PASSAGEIRO (3 nodos):
+[14:45:25] 
+[14:45:25]    INICIO: Cabreiros (no 18)
+[14:45:25]       -> Espinho (no 17) [+0.9km]
+[14:45:25]    FIM:    Maximinos (no 16)
+[14:45:25] 
+[14:45:25]    Distancia total calculada: 1.6km
+[14:45:25]  Distancia: 1.6km
+[14:45:25]  Tempo:     2.4min
+[14:45:25]  Custo:     0.32€
+[14:45:25]  Bateria apos: 63.6%
+[14:45:25]  Passageiro(s) a bordo
+[14:45:25] PASSAGEIRO A BORDO
+[14:45:25] TRAJETO ATE O DESTINO (4 nodos):
+[14:45:25] 
+[14:45:25]    INICIO: Maximinos (no 16)
+[14:45:25]       -> Praça da República (no 2) [+1.2km]
+[14:45:25]       -> Avenida Central (no 4) [+0.5km]
+[14:45:25]    FIM:    Hospital de Braga (no 5)
+[14:45:25] 
+[14:45:25]    Distancia total calculada: 2.3km
+[14:45:25]  Distancia: 2.3km
+[14:45:25]  Tempo:     3.5min
+[14:45:25]  Custo:     0.23€
+[14:45:25]  Bateria apos: 61.3%
+[14:45:25] 
+[14:45:25] RESUMO DA VIAGEM
+[14:45:25] --------------------------------------------------------------------------------
+[14:45:25]  Pedido:              R0007
+[14:45:25]  Veiculo:             EV02 (EV)
+[14:45:25] --------------------------------------------------------------------------------
+[14:45:25]  KM totais:           3.9km
+[14:45:25]  KM vazios:           1.6km (41.0%)
+[14:45:25]  Tempo total:         5.9min
+[14:45:25]  Custo:               0.55€
+[14:45:25]  Bateria final:       61.3%
+[14:45:25] --------------------------------------------------------------------------------
+[14:45:25]  Estatisticas acumuladas do veiculo:
+[14:45:25]     Viagens completadas:  3
+[14:45:25]     KM total acumulado:   8.7km
+[14:45:25]     KM vazio acumulado:   3.3km
+[14:45:25]     Custo Total:          1.20€
+[14:45:25]     CO2 emitido:          0g (veiculo eletrico)
+[14:45:25] --------------------------------------------------------------------------------
+[14:45:25] 
+[14:45:25] R0007 CONCLUIDO por EV02 | 3.9km | 5.9min | 0.55€
+[14:45:25] 
+[14:45:27] ------------------------------------------------------------
+[14:45:27] Simulation completed in 90.39 seconds
+[14:45:27] Total requests: 7
+[14:45:27] === Simulation Finished ===
+[14:45:27] ------------------------------------------------------------
+[14:45:27] 
+=== FINAL METRICS ===
+[14:45:27] Algorithm Used: A_STAR
+[14:45:27] Total Requests: 7
+[14:45:27] Completed: 7
+[14:45:27] Rejected: 0
+[14:45:27] Total KM: 24.2
+[14:45:27] Empty KM: 7.3
+[14:45:27] CO2 Emissions: 1104.0
+[14:45:27] Station Failures: 0
+[14:45:27] Station Repairs: 0
+[14:45:27] Traffic Accidents: 0
+[14:45:27] Roadworks: 0

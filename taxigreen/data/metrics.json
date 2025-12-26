@@ -1,16 +1,1 @@
-{
-  "total_requests": 1,
-  "completed": 1,
-  "rejected": 0,
-  "total_km": 2.7,
-  "empty_km": 0.0,
-  "empty_ratio": 0.0,
-  "total_cost": 0.67,
-  "total_co2": 324.0,
-  "avg_wait": 0.0,
-  "occupancy": 0.0,
-  "station_failures": 0,
-  "station_repairs": 0,
-  "total_accidents": 0,
-  "total_roadworks": 0
-}
+{}

@@ -4,146 +4,69 @@
     "type": "EV",
     "lat": 41.5505,
     "lon": -8.4266,
-    "battery": 84.0,
-    "node": 1,
+    "battery": 85.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 1
   },
   {
     "id": "EV02",
     "type": "EV",
-    "lat": 41.551,
-    "lon": -8.431,
-    "battery": 67.30000000000001,
-    "node": 3,
+    "lat": 41.5607,
+    "lon": -8.3989,
+    "battery": 70.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 7
   },
   {
     "id": "EV03",
     "type": "EV",
-    "lat": 41.545,
-    "lon": -8.41,
-    "battery": 43.699999999999996,
-    "node": 20,
+    "lat": 41.5539,
+    "lon": -8.4085,
+    "battery": 45.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 10
   },
   {
     "id": "EV04",
     "type": "EV",
-    "lat": 41.559,
-    "lon": -8.425,
-    "battery": 56.9,
-    "node": 15,
+    "lat": 41.5454,
+    "lon": -8.426,
+    "battery": 60.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 2
   },
   {
     "id": "ICE01",
     "type": "ICE",
-    "lat": 41.5454,
-    "lon": -8.426,
-    "battery": null,
-    "node": 2,
+    "lat": 41.5495,
+    "lon": -8.4198,
+    "battery": 100.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 5
   },
   {
     "id": "ICE02",
     "type": "ICE",
     "lat": 41.538,
     "lon": -8.414,
-    "battery": null,
-    "node": 11,
+    "battery": 75.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [],
-    "stats": {
-      "km_total": 0.0,
-      "km_empty": 0.0,
-      "requests": 0,
-      "cost": 0.0,
-      "co2": 0.0
-    }
+    "capacity": 4,
+    "current_node": 11
   },
   {
     "id": "ICE03",
     "type": "ICE",
-    "lat": 41.5584,
-    "lon": -8.4354,
-    "battery": null,
-    "node": 31,
+    "lat": 41.555,
+    "lon": -8.435,
+    "battery": 90.0,
     "state": "idle",
-    "passengers": 0,
-    "route": [
-      {
-        "lat": 41.5475,
-        "lon": -8.422
-      },
-      {
-        "lat": 41.5454,
-        "lon": -8.426
-      },
-      {
-        "lat": 41.551,
-        "lon": -8.431
-      },
-      {
-        "lat": 41.555,
-        "lon": -8.435
-      },
-      {
-        "lat": 41.5584,
-        "lon": -8.4354
-      }
-    ],
-    "stats": {
-      "km_total": 2.7,
-      "km_empty": 0.0,
-      "requests": 1,
-      "cost": 0.67,
-      "co2": 324.0
-    }
+    "capacity": 4,
+    "current_node": 21
   }
 ]

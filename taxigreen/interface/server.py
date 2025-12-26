@@ -20,12 +20,15 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def iniciar_servidor_http():
     """Inicia servidor HTTP para visualização"""
+    # Mudar para o diretório taxigreen/ para servir tanto interface/ quanto data/
     interface_dir = os.path.dirname(__file__)
-    if not os.path.exists(interface_dir):
-        print(f" Diretório da interface não encontrado: {interface_dir}")
+    taxigreen_dir = os.path.dirname(interface_dir)  # Um nível acima
+    
+    if not os.path.exists(taxigreen_dir):
+        print(f" Diretório do projeto não encontrado: {taxigreen_dir}")
         return None
 
-    os.chdir(interface_dir)
+    os.chdir(taxigreen_dir)
 
     server = HTTPServer(("localhost", 8000), QuietHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -39,4 +42,4 @@ def abrir_mapa():
     """Inicia o servidor e abre o mapa no navegador"""
     server = iniciar_servidor_http()
     if server:
-        webbrowser.open("http://localhost:8000/index.html")
+        webbrowser.open("http://localhost:8000/interface/index.html")
