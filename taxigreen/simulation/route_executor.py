@@ -11,7 +11,6 @@ class RouteExecutor:
     def execute_assignment(self, req, vehicle, plan):
         """
         Executa a atribuição de um veículo a um pedido
-        Imprime os nodos que serão percorridos
         """
         self.log("")
         self.log("=" * 80)

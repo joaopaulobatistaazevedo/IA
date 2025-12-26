@@ -1,5 +1,5 @@
 """
-Módulo para carregar e gerenciar requests predefinidas de ficheiros JSON
+Módulo para carregar e gerir pedidos predefinidos de ficheiros JSON
 """
 import json
 import os

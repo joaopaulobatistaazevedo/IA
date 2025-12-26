@@ -8,7 +8,7 @@ from config.config import (
 )
 
 class MaintenanceManager:
-    """Gerencia manutenção de veículos e falhas em estações"""
+    """Gere a manutenção de veículos e falhas em estações"""
     
     def __init__(self, graph, nodes_dict, state, log_fn):
         self.graph = graph
@@ -40,7 +40,7 @@ class MaintenanceManager:
             self._check_station_failures()
             self.last_failure_check = self.state.tempo_atual
         
-        # Reparar estações que já completaram tempo de reparo
+        # Reparar estações 
         self._repair_stations()
         
         # Verificar veículos que precisam de manutenção
@@ -70,7 +70,7 @@ class MaintenanceManager:
                 self.log(f"[FAILURE] {station_type} at {self._get_node_name(node_id)} - repair in {STATION_REPAIR_TIME:.0f} minutes")
     
     def _repair_stations(self):
-        """Repara estações que completaram tempo de reparo"""
+        """Repara estações """
         current_time = self.state.tempo_atual
         repaired = []
         
@@ -88,7 +88,7 @@ class MaintenanceManager:
             del self.station_failures[node_id]
     
     def _send_to_station(self, vehicle):
-        """Envia veículo para estação mais próxima que esteja operacional"""
+        """Envia veículo para estação mais próxima"""
         station = self._nearest_operational_station(vehicle)
         
         if not station:

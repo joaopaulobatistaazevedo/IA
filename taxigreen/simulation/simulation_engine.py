@@ -113,9 +113,6 @@ class SimulationEngine:
     def run(self, real_time: bool = False):
         """
         Executa a simulação completa.
-
-        Args:
-            real_time: se True, simula em tempo real (com delays)
         """
         duration_minutes = self.config['duration_hours'] * 60
         total_steps = int(duration_minutes / self.config['time_step'])

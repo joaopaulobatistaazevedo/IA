@@ -14,7 +14,7 @@ from config.config import (
 
 
 class TrafficEvent:
-    """Representa um evento de tráfego (acidente ou obra)"""
+    """Representa um evento de tráfego"""
     
     def __init__(self, event_type: str, edge: Tuple[int, int], 
                  start_time: float, duration: float, traffic_impact: float):
@@ -36,7 +36,7 @@ class TrafficEvent:
 
 
 class EventManager:
-    """Gerencia eventos de tráfego (acidentes e obras)"""
+    """Gere eventos de tráfego"""
     
     def __init__(self, graph, nodes_dict, state, log_fn):
         self.graph = graph
@@ -47,7 +47,7 @@ class EventManager:
         self.active_events: Dict[Tuple[int, int], TrafficEvent] = {}
         self.last_event_check = 0.0
         
-        # Estatísticas
+
         self.total_accidents = 0
         self.total_roadworks = 0
         self.resolved_accidents = 0
@@ -58,7 +58,7 @@ class EventManager:
         return self.nodes.get(node_id, {}).get('name', f'Node {node_id}')
     
     def check_events(self):
-        """Verifica e gerencia eventos de tráfego"""
+        """Verifica e gere eventos de tráfego"""
         # Verificar novos eventos 
         if self.state.tempo_atual - self.last_event_check >= EVENT_CHECK_INTERVAL:
             self._create_random_events()
@@ -67,7 +67,7 @@ class EventManager:
         self._resolve_expired_events()
     
     def _create_random_events(self):
-        """Cria eventos aleatórios (acidentes ou obras)"""
+        """Cria eventos aleatórios"""
         if random.random() < ACCIDENT_PROBABILITY:
             self._create_accident()
         
@@ -75,7 +75,7 @@ class EventManager:
             self._create_roadwork()
     
     def _create_accident(self):
-        """Cria um acidente em aresta aleatória"""
+        """Cria um acidente aleatório"""
         from_node, to_node = self.graph.get_random_edge()
         
         if from_node is None or to_node is None:
@@ -104,7 +104,7 @@ class EventManager:
         new_traffic = original_traffic * ACCIDENT_TRAFFIC_MULTIPLIER
         self.graph.set_edge_traffic(from_node, to_node, new_traffic)
         
-        # Registrar evento
+        # Registar evento
         self.active_events[edge] = event
         self.total_accidents += 1
         
@@ -112,7 +112,7 @@ class EventManager:
         self.log(f"[ACCIDENT] Between {self._get_node_name(from_node)} and {self._get_node_name(to_node)} - duration {duration:.0f}min - traffic impact {new_traffic:.2f}x")
     
     def _create_roadwork(self):
-        """Cria obras em aresta aleatória"""
+        """Cria obras aleatórias"""
         from_node, to_node = self.graph.get_random_edge()
         
         if from_node is None or to_node is None:
@@ -142,7 +142,7 @@ class EventManager:
         new_traffic = original_traffic * ROADWORK_TRAFFIC_MULTIPLIER
         self.graph.set_edge_traffic(from_node, to_node, new_traffic)
         
-        # Registrar evento
+        # Registar evento
         self.active_events[edge] = event
         self.total_roadworks += 1
         

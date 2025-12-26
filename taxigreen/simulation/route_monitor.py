@@ -1,8 +1,3 @@
-# File: taxigreen/simulation/route_monitor.py
-"""
-Monitoramento e recalculamento dinâmico de rotas
-Detecta quando veículos em rota precisam de recalcular devido a eventos de tráfego
-"""
 
 from typing import List, Optional, Set, Tuple
 from core.search_algorithms import SearchResult, a_star, greedy_best_first, uniform_cost_search
@@ -12,7 +7,7 @@ from core.vehicle_allocation import find_best_vehicle_for_request
 class RouteMonitor:
     """
     Monitora veículos em rota e recalcula rotas quando necessário
-    devido a novos eventos de tráfego (acidentes, obras)
+    devido a novos eventos de tráfego
     """
     
     def __init__(self, graph, nodes_dict, state, event_manager, log_fn, config):
@@ -54,10 +49,6 @@ class RouteMonitor:
     def _should_recalculate(self, vehicle, active_events: dict) -> bool:
         """
         Decide se deve recalcular a rota do veículo
-        
-        Recalcula se:
-        1. Há novos eventos que o veículo não conhecia
-        2. Algum evento afeta a rota planejada do veículo
         """
         vehicle_id = vehicle.id
         
@@ -74,7 +65,7 @@ class RouteMonitor:
         
         for event_edge in new_events:
             if self._edge_in_route(event_edge, vehicle_route_nodes):
-                self.log(f"[ROUTE MONITOR] {vehicle_id}: Novo evento detectado na rota planejada")
+                self.log(f"[ROUTE MONITOR] {vehicle_id}: Novo evento detectado na rota planeada")
                 return True
         
         return False
@@ -82,7 +73,6 @@ class RouteMonitor:
     def _get_route_nodes(self, vehicle) -> List[int]:
         """
         Extrai os IDs dos nós da rota do veículo
-        A rota está armazenada como coordenadas, precisamos reconstruir os nós
         """
         if not vehicle.route:
             return []
@@ -207,7 +197,6 @@ class RouteMonitor:
     def _estimate_remaining_time(self, vehicle, request) -> float:
         """
         Estima o tempo restante com a rota atual
-        (simplificado - assume velocidade média e tráfego médio)
         """
         # Obter rota atual como lista de nós
         route_nodes = self._get_route_nodes(vehicle)

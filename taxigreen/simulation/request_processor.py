@@ -48,7 +48,7 @@ class RequestProcessor:
             req.status = 'assigned'
             req.veiculo_atribuido = vehicle.id
 
-            # Atualizar rota "destacada" global 
+            # Atualizar rota global do estado 
             self.state.active_path = coords_plan
 
             try:

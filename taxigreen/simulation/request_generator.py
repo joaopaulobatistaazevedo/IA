@@ -13,7 +13,7 @@ class RequestGenerator:
         origem, destino = random.sample(list(self.nodes.keys()), 2)
         prioridade = self._determine_priority()
 
-        # Definir tempo máximo de espera baseado em perfil do cliente
+        # Definir tempo máximo de espera
         if prioridade == 'urgent':
             tempo_max = random.uniform(5.0, 10.0)  
         elif prioridade == 'premium':

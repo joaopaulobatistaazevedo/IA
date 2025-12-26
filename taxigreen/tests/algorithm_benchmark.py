@@ -12,7 +12,6 @@ from collections import defaultdict
 import statistics
 import sys
 
-# Adicionar path para imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.config import *
@@ -245,7 +244,6 @@ class AlgorithmBenchmark:
         
         print("-"*80)
         
-        # Rankings
         print("\n[RANKINGS]\n")
         
         successful_algos = {k: v for k, v in summary.items() if v['success_rate'] > 0}
@@ -331,8 +329,7 @@ def run_benchmark_interactive():
     print("\n" + "="*80)
     print(" "*25 + "BENCHMARK DE ALGORITMOS")
     print("="*80)
-    
-    # Carregar grafo
+
     print("\nA carregar grafo...")
     graph, nodes_dict = GraphLoader.load(GRAPH_FILE)
     print(f"Grafo carregado: {len(graph.nodes)} nós, {len(graph.get_all_edges())} arestas")
@@ -518,7 +515,6 @@ def compare_algorithms_for_request(graph: Graph, nodes: dict,
                                    battery: float = 100.0) -> Dict:
     """
     Função auxiliar para comparar algoritmos num único request
-    Útil para integração com outras partes do sistema
     """
     
     benchmark = AlgorithmBenchmark(graph, nodes)
