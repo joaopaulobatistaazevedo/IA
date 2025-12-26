@@ -27,9 +27,9 @@ PENALIZACAO_BATTERY_SHORTAGE = 50.0
 PENALIZACAO_KM_VAZIO = 2.0  # multiplicador para km sem passageiro
 PENALIZACAO_TEMPO_ESPERA = 1.5  # por minuto de espera
 
-# Prioridades de clientes
-PRIORITY_PREMIUM_MULTIPLIER = 0.5  # 50% mais importante
-PRIORITY_URGENT_MULTIPLIER = 0.3   # 30% mais importante
+# Prioridades de clientes (quanto maior, mais prioritário)
+PRIORITY_PREMIUM_MULTIPLIER = 0.5  # reduz score em 50%
+PRIORITY_URGENT_MULTIPLIER = 0.7   # reduz score em 70% (MAIS prioritário que premium)
 
 # Pesos para função objetivo multi-critério
 PESO_CUSTO = 0.3
