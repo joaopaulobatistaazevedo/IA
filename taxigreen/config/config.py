@@ -29,7 +29,7 @@ PENALIZACAO_TEMPO_ESPERA = 1.5  # por minuto de espera
 
 # Prioridades de clientes (quanto maior, mais prioritário)
 PRIORITY_PREMIUM_MULTIPLIER = 0.5  # reduz score em 50%
-PRIORITY_URGENT_MULTIPLIER = 0.7   # reduz score em 70% (MAIS prioritário que premium)
+PRIORITY_URGENT_MULTIPLIER = 0.7   # reduz score em 70% 
 
 # Pesos para função objetivo multi-critério
 PESO_CUSTO = 0.3

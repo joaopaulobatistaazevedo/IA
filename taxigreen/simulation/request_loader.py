@@ -32,24 +32,17 @@ class RequestLoader:
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
         
-        # Suportar tanto lista direta quanto objeto com chave 'requests'
-        if isinstance(data, list):
-            requests_data = data
-        else:
-            requests_data = data.get('requests', [])
-        
         requests = []
-        for i, req_data in enumerate(requests_data, 1):
-            # Mapear campos do JSON para RequestState
+        for i, req_data in enumerate(data.get('requests', []), 1):
             request = RequestState(
                 id=req_data.get('id', f"REQ{i:04d}"),
-                origem=req_data.get('pickup', req_data.get('origem')),  # Aceitar 'pickup' ou 'origem'
-                destino=req_data.get('dropoff', req_data.get('destino')),  # Aceitar 'dropoff' ou 'destino'
-                passageiros=req_data.get('passengers', req_data.get('passageiros', 1)),  # Aceitar 'passengers' ou 'passageiros'
+                origem=req_data['origem'],
+                destino=req_data['destino'],
+                passageiros=req_data.get('passageiros', 1),
                 timestamp=datetime.now(),
-                prioridade='urgent' if req_data.get('urgent', False) else ('premium' if req_data.get('premium', False) else req_data.get('prioridade', 'normal')),
-                preferencia_ambiental=req_data.get('eco_preference', req_data.get('preferencia_ambiental', False)),
-                tempo_max_espera=req_data.get('max_wait', req_data.get('tempo_max_espera', 15.0)),
+                prioridade=req_data.get('prioridade', 'normal'),
+                preferencia_ambiental=req_data.get('preferencia_ambiental', False),
+                tempo_max_espera=req_data.get('tempo_max_espera', 15.0),
                 status='pending'
             )
             requests.append(request)
