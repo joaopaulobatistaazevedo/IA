@@ -20,9 +20,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def iniciar_servidor_http():
     """Inicia servidor HTTP para visualização"""
-    # Mudar para o diretório taxigreen/ para servir tanto interface/ quanto data/
     interface_dir = os.path.dirname(__file__)
-    taxigreen_dir = os.path.dirname(interface_dir)  # Um nível acima
+    taxigreen_dir = os.path.dirname(interface_dir)
     
     if not os.path.exists(taxigreen_dir):
         print(f" Diretório do projeto não encontrado: {taxigreen_dir}")

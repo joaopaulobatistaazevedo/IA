@@ -7,7 +7,6 @@ const map = L.map('map', {
     attributionControl: true
 }).setView([41.5505, -8.4200], 13);
 
-// Camada base do mapa com melhor contraste
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap contributors',
     maxZoom: 19,
@@ -85,26 +84,26 @@ function loadGraph() {
                 }
             });
 
-            // Renderizar nós (separando por tipo)
+            // Renderizar nós 
             data.nodes.forEach(node => {
                 // Verificar se é estação de recarga ou posto de combustível
                 if (node.charger) {
-                    // Estação de recarga - usar ícone de carregador
+                    // Estação de recarga 
                     const marker = L.marker([node.lat, node.lon], { icon: iconCharger })
                         .bindPopup(`
                             <b>${node.name}</b><br>
-                            ⚡ Estação de recarga<br>
+                             Estação de recarga<br>
                             <span style="color: #6b7280;">Nó ${node.id}</span>
                         `)
                         .addTo(map);
                     nodeMarkers.push(marker);
                     
                 } else if (node.fuel) {
-                    // Posto de combustível - usar ícone de bomba
+                    // Posto de combustível 
                     const marker = L.marker([node.lat, node.lon], { icon: iconFuel })
                         .bindPopup(`
                             <b>${node.name}</b><br>
-                            ⛽ Posto de combustível<br>
+                             Posto de combustível<br>
                             <span style="color: #6b7280;">Nó ${node.id}</span>
                         `)
                         .addTo(map);
@@ -136,17 +135,14 @@ function loadGraph() {
         });
 }
 
-// ============================================
-// ATUALIZAR VEÍCULOS E ROTAS
-// ============================================
 
 // ============================================
 // SISTEMA DE MOVIMENTO NÓ A NÓ
 // ============================================
 
-let activeRoutes = {};   // rota do veículo {id: [[lat,lon], ...]}
+let activeRoutes = {};   // rota do veículo 
 let routeIndex = {};     // nó atual
-let movementT = {};       // progresso na interpolação (0..1)
+let movementT = {};       // progresso na interpolação 
 let movementSpeed = 0.2; // velocidade de interpolação
 
 function interpolatePosition(a, b, t) {
@@ -165,11 +161,8 @@ function updateVehicles() {
 
                 const icon = (vehicle.type === 'EV') ? iconEV : iconICE;
                 const typeLabel = (vehicle.type === 'EV') ? "Elétrico" : "Combustão";
-                const batteryIcon = (vehicle.type === 'EV') ? "🔋" : "⛽";
+                const batteryIcon = (vehicle.type === 'EV') ? " " : " ";
 
-                // =============================
-                // 1) REGISTAR NOVA ROTA DO JSON
-                // =============================
                 if (vehicle.route && vehicle.route.length > 0) {
 
                     const formattedRoute = vehicle.route.map(p => [p.lat, p.lon]);
@@ -191,9 +184,7 @@ function updateVehicles() {
                     }
                 }
 
-                // =============================
-                // 2) CRIAR MARCADOR SE NÃO EXISTE
-                // =============================
+
                 if (!vehicleMarkers[vehicle.id]) {
                     vehicleMarkers[vehicle.id] = L.marker([vehicle.lat, vehicle.lon], { icon }).addTo(map);
                     routeIndex[vehicle.id] = 0;
@@ -202,9 +193,6 @@ function updateVehicles() {
 
                 const marker = vehicleMarkers[vehicle.id];
 
-                // =============================
-                // 3) MOVER NÓ A NÓ
-                // =============================
                 const route = activeRoutes[vehicle.id];
 
                 if (route && route.length >= 2) {
@@ -216,7 +204,6 @@ function updateVehicles() {
                         const from = route[i];
                         const to   = route[i + 1];
 
-                        // Interpolação suave entre nós
                         movementT[vehicle.id] += movementSpeed;
 
                         if (movementT[vehicle.id] >= 1) {
@@ -232,12 +219,9 @@ function updateVehicles() {
                     }
                 }
 
-                // =============================
-                // 4) ATUALIZAR POPUP
-                // =============================
                 marker.bindPopup(`
                     <b>Táxi ${vehicle.id}</b><br>
-                    🚗 ${typeLabel}<br>
+                    ${typeLabel}<br>
                     ${batteryIcon} ${vehicle.battery.toFixed(1)}%<br>
                     Estado: <b>${vehicle.state}</b>
                 `);
@@ -255,14 +239,12 @@ function updatePath() {
         .then(response => response.json())
         .then(coords => {
 
-            // Remover polylines anteriores
             requestPathLayers.forEach(layer => map.removeLayer(layer));
             requestPathLayers = [];
 
             if (!coords || coords.length < 2)
                 return;
 
-            // Criar polylines nó a nó
             for (let i = 0; i < coords.length - 1; i++) {
                 const A = coords[i];
                 const B = coords[i + 1];
@@ -300,9 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadGraph();
     updateMap();
 
-    // Atualização rápida (20 FPS)
     setInterval(updateVehicles, 50);
 
-    // Atualizar apenas a rota 1x por segundo
     setInterval(updatePath, 1000);
 });

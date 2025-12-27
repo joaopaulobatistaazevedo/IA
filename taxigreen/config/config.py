@@ -1,6 +1,5 @@
 """
 TaxiGreen - Configurações Centralizadas
-Todos os parâmetros do sistema num único lugar
 """
 
 # ===== PARÂMETROS DE VEÍCULOS =====

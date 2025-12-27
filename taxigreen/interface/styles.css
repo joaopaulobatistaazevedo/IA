@@ -1,4 +1,4 @@
-/* Reset e configuração base */
+
 body, html { 
     margin: 0; 
     padding: 0; 
@@ -164,7 +164,7 @@ body, html {
     }
 }
 
-/* Melhorias para os popups do Leaflet */
+
 .leaflet-popup-content-wrapper {
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
